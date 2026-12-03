@@ -3,6 +3,7 @@ import { flattenRamps } from '../core/palette'
 import { mapRgbaToPalette } from '../core/reference'
 import type { Point, Region } from '../core/types'
 import type { StudioState } from './useStudioStore'
+import { playbackDefaults } from './studioPlaybackState'
 
 export type StudioTool = 'pencil' | 'eraser' | 'bucket' | 'line' | 'rect' | 'circle' | 'eyedropper' | 'marquee'
 export type StudioSymmetry = 'none' | 'x-even' | 'x-odd' | 'y'
@@ -38,6 +39,7 @@ export interface StudioUiState {
 }
 
 export const studioUiDefaults = () => ({
+  ...playbackDefaults(),
   activeTool: 'pencil' as const, activeColorIndex: 1, zoom: 12, pan: { x: 0, y: 0 },
   showGrid: true, symmetry: 'none' as const, onionSkin: false, showPivot: true,
   referenceOverlay: null,

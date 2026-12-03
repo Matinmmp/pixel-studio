@@ -70,6 +70,18 @@ const en = {
   studioDocs: 'Back to Studio', referenceReadError: 'Unable to read this image. Choose another image file.',
   pixelCanvas: 'Pixel canvas', canvasStatus: 'Canvas status', coordinates: 'Pixel coordinates', zoomLevel: 'Zoom level',
   canvasGestures: 'Scroll to zoom · Middle drag or Space + drag to pan · Esc cancels a gesture',
+  timeline: 'Timeline', collapseTimeline: 'Collapse timeline', expandTimeline: 'Expand timeline',
+  clip: 'Clip', activeClip: 'Active clip', addClip: '+ Clip', renameClip: 'Rename clip', deleteClip: 'Delete clip',
+  play: 'Play', pause: 'Pause', previousFrame: 'Previous frame', nextFrame: 'Next frame', fps: 'FPS', loop: 'Loop',
+  pivotX: 'Pivot X', pivotY: 'Pivot Y', bottomCenter: 'Bottom-Center',
+  frame: 'Frame', frames: 'frames', frameStrip: 'Frame sequence', addFrame: '+ Frame', cloneFrame: 'Duplicate frame',
+  moveFrameLeft: 'Move frame left', moveFrameRight: 'Move frame right', deleteFrame: 'Delete frame',
+  helpTimeline: 'Select a frame to edit. Frames run from left to right in both languages. Collapse the dock for more canvas space.',
+  helpClips: 'Each clip has its own frames, speed and loop setting. Rename inline; press Enter or leave the field to apply. Keep at least one clip.',
+  helpPlayback: 'Enter plays or pauses outside text fields. Stepping or drawing pauses playback. Speed is 1–60 frames per second.',
+  helpLoop: 'Repeat from the first frame. When off, playback stops on the last frame; Play starts it again from the beginning.',
+  helpPivotEditor: 'Set the asset origin in pixel coordinates, shared by all clips. X runs left to right and Y top to bottom. Bottom-Center uses width ÷ 2 and height.',
+  helpFrames: 'Add a blank frame or duplicate the selected frame with independent layers. Move left/right to change playback order. Keep at least one frame.',
 } as const
 
 export default en

@@ -10,9 +10,11 @@ import { createStudioUi, studioUiDefaults } from './studioUiState'
 import type { StudioUiState } from './studioUiState'
 import { reconcileSelection } from './studioSelection'
 import { scheduleSave } from './projectPersistence'
+import { createStudioPlayback } from './studioPlaybackState'
+import type { StudioPlaybackState } from './studioPlaybackState'
 
 export type ActiveView = 'home' | 'wizard' | 'docs' | 'studio'
-export interface StudioState extends StudioUiState {
+export interface StudioState extends StudioUiState, StudioPlaybackState {
   activeView: ActiveView
   project: Project | null
   activeAssetId: string | null
@@ -50,6 +52,7 @@ export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
     const palette = flattenRamps(project.styleContract.ramps)
     set(state => {
       state.project = project; Object.assign(state, selection)
+      if (previous.activeAssetId !== selection.activeAssetId || previous.activeClipId !== selection.activeClipId) state.isPlaying = false
       state.canUndo = history.canUndo; state.canRedo = history.canRedo
       if (previous.activeAssetId !== selection.activeAssetId) state.selectionBox = null
       if (!palette.colors[state.activeColorIndex]) state.activeColorIndex = palette.colors.findIndex((color, index) => index > 0 && color !== null)
@@ -58,11 +61,12 @@ export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
   }
   return {
     ...createStudioUi(set, get, api),
+    ...createStudioPlayback(set, get, api),
     activeView: 'home', project: null, activeAssetId: null, activeClipId: null,
     activeFrameIndex: 0, activeLayerId: null, selectionBox: null, mcpConnected: false,
     canUndo: false, canRedo: false,
     wizardDraft: { name: '', styleContract: starterStyle, referencePreviewUrl: null },
-    setView: activeView => set(state => { state.activeView = activeView }),
+    setView: activeView => set(state => { state.activeView = activeView; state.isPlaying = false }),
     updateWizardDraft: patch => set(state => { Object.assign(state.wizardDraft, patch) }),
     async createNewProject(name, styleContract) {
       get().clearReference()
@@ -120,7 +124,7 @@ export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
       const project = get().project
       if (!project?.assets.some(asset => asset.id === id)) return
       if (id !== get().activeAssetId) get().clearReference()
-      set(state => { Object.assign(state, reconcileSelection(project, { activeAssetId: id })); state.selectionBox = null })
+      set(state => { Object.assign(state, reconcileSelection(project, { activeAssetId: id })); state.selectionBox = null; state.isPlaying = false })
     },
     setActiveLayer(id) {
       const state = get()
@@ -137,12 +141,14 @@ export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
       adoptProject(result.nextState)
     },
     undo() {
+      get().setIsPlaying(false)
       const project = get().project
       if (!project || !history.canUndo) return
       const next = history.undo(project)
       adoptProject(next)
     },
     redo() {
+      get().setIsPlaying(false)
       const project = get().project
       if (!project || !history.canRedo) return
       const next = history.redo(project)

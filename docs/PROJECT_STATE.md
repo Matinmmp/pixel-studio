@@ -1,7 +1,7 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-Phase 1 — Milestone 3 Complete (3A Studio Workspace + 3B Pixel Canvas, Overlays & Manual Drawing Tools)
+Phase 1 — Milestone 4A Complete (Animation Timeline, Multi-Clip Manager & Live Playback)
 Last verified: December 3, 2026.
 
 ## Completed
@@ -17,7 +17,7 @@ Last verified: December 3, 2026.
 - [x] Immutable raster operations, locked-layer enforcement, exact inverse patches, and bounded shared Undo/Redo
 - [x] Raster primitives, even/odd symmetry, selective outline, region shifting, and visible-layer compositing
 - [x] Four advisory linter rules, absolute ASCII ROI rulers/legend pages, and nearest-neighbor RGBA reference mapping
-- [x] Thirteen focused Vitest suites, each under 150 lines; 221 passing tests
+- [x] Fifteen focused Vitest suites, each under 150 lines; 229 passing tests
 - [x] ES-only core type boundary and production TypeScript/Vite build
 - [x] Permanent Small Atomic Edits (Anti-Timeout) rule in `AGENTS.md`, mirrored in `CLAUDE.md`
 - [x] IndexedDB project persistence with native structured-clone `Uint8Array` buffers and Zustand + Immer command/history store
@@ -42,6 +42,11 @@ Last verified: December 3, 2026.
 - [x] All eight manual tools through serializable commands, interpolated one-command strokes, shape previews, flood fill, visible-layer sampling, and marquee selection
 - [x] Physical LTR pixel coordinates in both languages, cursor-centered 2x..48x wheel zoom, middle/Space pan, guarded shortcuts, layer locks, and gesture cancellation
 - [x] Volatile reference overlay aligned to asset bounds with opacity/visibility controls and pointer passthrough; DPR-aware viewport buffers
+- [x] Collapsible 160px timeline with command-backed multi-clip creation, inline rename, deletion, FPS/loop controls, and bounded fractional pivot editing
+- [x] Palette-aware indexed composite canvas thumbnails, physical left-to-right frame sequence in EN/FA, blank/duplicate/delete/reorder actions, and last-clip/frame guards
+- [x] Volatile playback state, fractional-time requestAnimationFrame clock, 1..60 FPS, loop/non-loop behavior, previous/next stepping, and guarded Enter shortcut
+- [x] Playback pauses on asset/clip/manual-frame changes, drawing, history, and navigation; layer targets remain valid as frames advance
+- [x] Stable canvas viewport across animation frames, cancellation of gestures on frame/layer changes, and portalled timeline help above scrollable controls
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -52,10 +57,12 @@ Last verified: December 3, 2026.
 - `src/core/linter.ts`, `src/core/ascii.ts`, `src/core/reference.ts`: agent inspection and reference preprocessing
 - `src/store/db.ts`, `src/store/useStudioStore.ts`: IndexedDB project persistence and command/history-backed app store
 - `src/store/studioUiState.ts`, `studioSelection.ts`, `projectPersistence.ts`: volatile UI/reference slice, selection reconciliation, and per-project autosave scheduling
+- `src/store/studioPlaybackState.ts`: volatile playback, clip/frame selection, and history-free animation advancement
 - `src/i18n/en.ts`, `src/i18n/fa.ts`, `src/i18n/index.ts`: typed bilingual dictionaries, locale persistence, and RTL/font synchronization
 - `src/ui/`: Global Header, Home, Docs with return-to-Studio navigation, Saved Projects, tooltips, and AI connection modal
 - `src/ui/studio/`: StudioWorkspace, TopBar and viewport/reference controls, recursive ProjectTree and asset dialog, ToolsPanel, PaletteRampsPanel, and LayersPanel
 - `src/ui/studio/canvas/`: PixelCanvas, canvasRenderer, canvasBuffer, canvasOverlays, canvasGeometry, canvasCommands, and small interaction/navigation/paint hooks
+- `src/ui/studio/timeline/`: TimelinePanel, clip/transport/pivot controls, frame toolbar/thumbnails, bounded numeric fields, and playback clock/timer
 - `src/ui/wizard/`: two wizard tabs, shared controls, reference extraction, palette/preview panel, and wizard container
 - `src/styles/`: small focused dark-theme base, shared components, Homepage, wizard, Docs, and Studio layout/panel styles
 - `src/core/__tests__/core.test.ts`, `palette-presets.test.ts`, `presets.test.ts`: schema, quantization, stable palette allocations, and all 21 presets
@@ -63,12 +70,13 @@ Last verified: December 3, 2026.
 - `src/core/__tests__/command-bus.test.ts`, `command-validation.test.ts`, `agent-tools.test.ts`: structural/drawing inverses, invalid command isolation, multi-asset recolor history, all 255 ASCII indices, and 128px reference mapping; `fixtures.ts` supplies shared data
 - `tsconfig.core.json`: ES2023-only libraries, no ambient browser/Node types; included in the build script
 - `src/store/__tests__/studio.test.ts`: command/history, stable palette, volatile references, indexed saves, and cross-project save isolation
+- `src/store/__tests__/playback.test.ts`, `src/ui/studio/timeline/__tests__/playbackClock.test.ts`: playback boundaries, valid selection, immutable clones/history/persistence, fractional timing, delayed callbacks, and FPS bounds
 - `src/ui/studio/canvas/__tests__/`: RGBA/opacity/onion/ghost/recolor, fractional viewport geometry, and JSON command/preview/history/sampling regression suites
 - `vitest.config.ts`: Node test environment scoped to core, store, and pure canvas helpers
 
 ## Verification
 - `npm ls vitest --depth=0`: Vitest 5.1.2 installed and declared in devDependencies
-- `npx vitest run`: 13 files, 221 tests passing
+- `npx vitest run`: 15 files, 229 tests passing
 - `npm run build`: ES-only core check, application TypeScript check, and production Vite bundle passing
 - `npm run lint`: passing
 - Playwright: English default `en/ltr`; Persian `fa/rtl` and Vazirmatn verified on Home, Wizard, Docs, and Studio; all 21 presets, 128 option, six help buttons, live color preview, and MCP modal verified with no console errors
@@ -84,10 +92,16 @@ Last verified: December 3, 2026.
 - Milestone 3B Playwright: FA drawing retained physical left-origin coordinates; all six painting tools respected locks; input shortcut guards, both pan gestures, zoom bounds/anchor, Escape, and pointer cancellation verified
 - Milestone 3B Playwright: all symmetry modes, animated marquee, reference bounds/opacity/visibility/passthrough, exact 25% onion RGBA, partial layer opacity, and eraser ghosts revealing lower layers verified
 - Milestone 3B Playwright: grid threshold, pivot toggle, independent 128x8 dimensions, DPR 2 backing buffers, and disabled image smoothing verified; zero runtime console errors after clean navigation
+- Milestone 4A Playwright: created/renamed `idle`/`walk`, drew on frame 0, cloned to frame 1, edited independently, and confirmed previous-frame onion ghosts and unsmoothed thumbnails
+- Milestone 4A Playwright: add/delete/reorder selection, last-frame/clip guards, clip deletion/history, FPS/pivot clamping, fractional pivot, Bottom-Center, stepping, and Enter input guards verified
+- Milestone 4A Playwright: 2 FPS produced 500ms frame intervals; looping, non-loop stops/replay, manual-stroke/clip/asset pauses, and playback while collapsed verified
+- Milestone 4A Playwright: 60 FPS retained one full-size canvas through 90 animation callbacks with no 1x1 buffers; switching frames cancelled pencil/marquee gestures without committing stale pixels or carrying selections
+- Milestone 4A Playwright: EN/LTR and FA/RTL controls, physical LTR frames, six unclipped help tooltips, and 760/1024/1440px layouts verified without page overflow; zero runtime console errors after clean navigation
+- Milestone 4A Playwright: independent 128x8 thumbnail dimensions preserved; IndexedDB reload restored the exact project including clips, frame bytes, FPS and pivot as native Uint8Array buffers, with playback/history reset
 - Every new or edited source/config/documentation file remains below 180 lines; browser verification artifacts stay local in ignored `.playwright-mcp/`
 
 ## Next Milestone
-Milestone 4: Animation Timeline & Export Pipeline. Add clip/frame controls, FPS/playback, and frame cloning/reordering; implement on-demand PNG/sprite-sheet/ZIP exports and indexed `.pxproj` archives. Keep EN/FA coverage, exact palette indices, and command-backed edits.
+Milestone 4B: Export Pipeline. Implement on-demand PNG/sprite-sheet/ZIP exports and indexed `.pxproj` archives with byte/palette/dimension round trips. Keep EN/FA coverage, exact palette indices, and command-backed edits.
 
 ## Open Bugs / Notes
-- No known Milestone 3 blockers. Animation/export, MCP bridge, and final documentation remain in their scheduled milestones. Canvas zoom is consistently constrained to 2x..48x, including toolbar controls.
+- No known Milestone 4A blockers. Export, MCP bridge, and final documentation remain in their scheduled milestones. Canvas zoom is 2x..48x; UI playback is 1..60 FPS. Browser verification artifacts remain ignored in `.playwright-mcp/`.

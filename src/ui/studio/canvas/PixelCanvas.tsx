@@ -56,7 +56,7 @@ export function PixelCanvas() {
   return <main className="studio-viewport pixel-viewport" data-studio-viewport aria-label={t('viewport')}>
     <div className="viewport-heading"><span><FrameIcon size={16} />{asset?.name ?? t('noActiveAsset')}</span>
       <span className="studio-dimensions">{t(s.activeTool)}</span></div>
-    {asset && clip && frame ? <CanvasSurface key={`${s.project?.id}:${asset.id}:${asset.width}:${asset.height}:${clip.id}:${frame.id}:${s.activeLayerId}`}
+    {asset && clip && frame ? <CanvasSurface key={`${s.project?.id}:${asset.id}:${asset.width}:${asset.height}:${clip.id}`}
       asset={asset} clip={clip} frame={frame} /> : <div className="canvas-empty">{t('noActiveAsset')}</div>}
   </main>
 }

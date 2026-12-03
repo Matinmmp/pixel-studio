@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MouseEvent, PointerEvent, RefObject } from 'react'
 import type { Asset, Frame, Point, Region } from '../../../core/types'
 import { useStudioStore } from '../../../store/useStudioStore'
@@ -24,10 +24,13 @@ export function useCanvasInteraction(stage: RefObject<HTMLDivElement | null>, si
   const cancel = useCallback(() => {
     const current = gesture.current
     gesture.current = null
-    if (current?.kind === 'marquee') useStudioStore.getState().setSelectionBox(current.previous)
+    const s = useStudioStore.getState()
+    const selectedFrame = s.project?.assets.find(a => a.id === s.activeAssetId)?.clips.find(c => c.id === s.activeClipId)?.frames[s.activeFrameIndex]
+    if (current?.kind === 'marquee' && s.activeAssetId === asset.id && s.activeClipId === clipId && selectedFrame?.id === frame.id) s.setSelectionBox(current.previous)
     if (current && stage.current?.hasPointerCapture(current.pointerId)) stage.current.releasePointerCapture(current.pointerId)
     setGhost(null); setPanning(false)
-  }, [stage])
+  }, [stage, asset.id, clipId, frame.id])
+  useEffect(() => cancel, [cancel, layerId])
   const space = useCanvasKeys(cancel)
   useWheelZoom(stage, size, asset)
   const screenPoint = (event: PointerEvent<HTMLDivElement>): Point => {
@@ -75,6 +78,7 @@ export function useCanvasInteraction(stage: RefObject<HTMLDivElement | null>, si
     } else {
       const layer = frame.layers.find(item => item.id === layerId)
       if (!layer || layer.locked) return
+      s.setIsPlaying(false)
       const target = { assetId: asset.id, clipId, frameIndex: s.activeFrameIndex, layerId: layer.id }
       const symmetry = symmetryConfig(s.symmetry)
       if (s.activeTool === 'bucket') {
