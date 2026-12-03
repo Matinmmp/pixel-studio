@@ -12,5 +12,13 @@
 .agent-config { max-height: 220px; overflow: auto; margin: 0; border: 1px solid var(--line); border-radius: 7px; padding: 12px; background: #0c0f15; text-align: left; font: 12px/1.6 'JetBrains Mono', monospace; }
 .agent-config-hint, .agent-copy-status { margin: 0; font-size: 12px; line-height: 1.6; }
 .agent-copy-status:empty { display: none; }
+.bridge-settings, .agent-config-panel { display: grid; gap: 10px; margin-top: 14px; }
+.bridge-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.bridge-settings [role="status"]:empty { display: none; }
+.agent-config-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.agent-config-tabs button { min-height: 38px; border: 1px solid var(--line); border-radius: 7px; padding: 7px; color: var(--muted); background: var(--bg); font-size: 13px; }
+.agent-config-tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--text); background: #b6f36a0b; }
+.agent-config-panel { margin-top: 0; min-width: 0; }
+.agent-config-panel .button { justify-self: start; }
 @keyframes agent-pulse { 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .online .agent-status-dot, .status-pill.online > svg { animation: none; } }

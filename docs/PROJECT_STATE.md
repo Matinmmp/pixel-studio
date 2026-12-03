@@ -1,7 +1,7 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-**Phase 1 (Milestones 1–5) Complete** — including Milestone 5B live browser/MCP integration and E2E QA.
+**Phase 1 (Milestones 1–5) and Phase 1 — Patch 1 Complete** — including Milestone 5B live browser/MCP integration and E2E QA. Patch 1 unifies the wizard with an optional AI toggle and preset-note preservation; adds four-client MCP configs, a configurable WebSocket bridge URL, any-Origin server support, and a global Vazirmatn font fix.
 Last verified: December 3, 2026.
 
 ## Completed
@@ -22,10 +22,10 @@ Last verified: December 3, 2026.
 - [x] Permanent Small Atomic Edits (Anti-Timeout) rule in `AGENTS.md`, mirrored in `CLAUDE.md`
 - [x] IndexedDB project persistence with native structured-clone `Uint8Array` buffers and Zustand + Immer command/history store
 - [x] Starter project creation with `icons`, `environment`, `characters`, a tile-sized asset, `idle` clip, and blank layer
-- [x] Persisted EN/FA language selection, RTL/LTR document direction, and Inter/Vazirmatn typography
+- [x] Persisted EN/FA language selection, RTL/LTR document direction, Inter typography, and global Vazirmatn font coverage
 - [x] Shared bilingual Global Header, MCP connection information modal, and directional help tooltips
 - [x] Dark bilingual Homepage with capability cards and open/delete Saved Projects; bilingual Docs shell
-- [x] Two-tab AI Agent/Manual Style Wizard with 21 searchable presets, reference palette extraction, contract controls, stable ramp editing, and deterministic live preview
+- [x] Unified bilingual Style Wizard with 21 searchable presets, optional AI toggle, preserved preset notes, reference palette extraction, contract controls, stable ramp editing, and deterministic live preview
 - [x] Bilingual temporary Studio shell with Style Contract summary and global undo/redo keyboard shortcuts
 - [x] Tailwind CSS v4 Vite plugin and CSS import configured; loaded Inter, Vazirmatn, and JetBrains Mono fonts
 - [x] Full-screen StudioWorkspace with a compact 52px TopBar, mirrored EN/LTR and FA/RTL sidebars, and legible 13–14px controls
@@ -59,10 +59,10 @@ Last verified: December 3, 2026.
 - [x] CWD-independent agent workflow manual resource and session initialization, including manual access without a connected browser
 - [x] Stdio MCP entrypoint with stderr-only diagnostics, EOF/signal cleanup, and documented browser RPC contract for Milestone 5B
 - [x] Nine real-socket bridge tests and 28 MCP protocol tests covering schemas, tools, manual, partial wizard edits, actor enforcement, and browser errors
-- [x] Reference-counted browser WebSocket lifecycle with worker transport, validated correlated replies, capped retries, configurable loopback port, and cleanup
+- [x] Reference-counted browser WebSocket lifecycle with worker transport, validated correlated replies, capped retries, configurable bridge URL and port, and cleanup
 - [x] Detached lightweight project/context/manifest results, partial wizard updates, absolute ASCII regions, volatile reference drafts, and core linter handlers
 - [x] Agent-only command dispatch with active target resolution, immediate live canvas rendering, playback pause, and exact shared undo/redo
-- [x] Bilingual MCP connection modal with live status, Reconnect, absolute repository path, OpenCode V1/V2 config selection, and build/config clipboard controls
+- [x] Bilingual MCP connection setup with live status, Reconnect, configurable bridge URL, absolute repository path, four-client config selection, and build/config clipboard controls
 - [x] Live compiled-server Playwright QA for disconnect/reconnect, wizard previews, agent drawing/history, EN/FA, timeline playback, and real export downloads
 - [x] Root README replaced with project overview, features, local commands, quality gates, and OpenCode V2 MCP setup; server RPC documentation matches browser results
 
@@ -84,7 +84,7 @@ Last verified: December 3, 2026.
 - `src/ui/studio/export/`: exportEngine, disposable exportCanvas, exportLayout metadata/paths, exportDownload, ExportModal and ExportPreview
 - `src/ui/studio/export/projectArchive.ts`, `archiveShape.ts`: validated Base64 archive boundary and schema-only portable project shape
 - `src/ui/components/ProjectImportButton.tsx`: shared Home/Studio file picker, validation, indexed save and navigation
-- `src/ui/wizard/`: two wizard tabs, shared controls, reference extraction, palette/preview panel, and wizard container
+- `src/ui/wizard/`: unified wizard, optional AI panel, shared controls, preset selection, reference extraction, palette/preview panel, and wizard container
 - `src/styles/`: small focused dark-theme base, shared components, Homepage, wizard, Docs, and Studio layout/panel styles
 - `src/core/__tests__/core.test.ts`, `palette-presets.test.ts`, `presets.test.ts`: schema, quantization, stable palette allocations, and all 21 presets
 - `src/core/__tests__/dsl.test.ts`, `regions.test.ts`, `dsl-linter.test.ts`: exact raster coverage, symmetry, region transforms, compositing, and diagnostics
@@ -101,12 +101,12 @@ Last verified: December 3, 2026.
 - `src/bridge/mcpClient.ts`, `mcpTransport.ts`, `mcpSocket.worker.ts`: singleton browser lifecycle, worker socket transport, live status, reconnect and retry cleanup
 - `src/bridge/mcpProtocol.ts`, `mcpHandlers.ts`, `mcpTargets.ts`: validated JSON RPC, detached context/wizard results, and active/explicit target resolution
 - `src/bridge/mcpCommands.ts`, `mcpInspection.ts`: agent command-bus dispatch, compact manifests, palette legend, ASCII/reference inspection, and linter results
-- `src/bridge/mcpConfig.ts`, `src/ui/components/AgentSetup.tsx`, `AgentModal.tsx`, `src/styles/agent.css`: bilingual setup, copyable configuration and connection controls
+- `src/bridge/mcpConfig.ts`, `src/ui/components/AgentSetup.tsx`, `BridgeSettings.tsx`, `AgentModal.tsx`, `src/styles/agent.css`: bilingual four-client configuration and bridge controls
 - `src/bridge/__tests__/`: 12 lifecycle, worker transport, handler/history, and config tests; `src/App.tsx` mounts the bridge across application views
 
 ## Verification
 - `npm ls vitest --depth=0`: Vitest 5.1.2 installed and declared in devDependencies
-- `npx vitest run`: 24 files, 307 tests passing
+- `npx vitest run`: 26 files, 321 tests passing
 - `npm run build`: ES-only core check, application TypeScript check, and production Vite bundle passing
 - `npm run lint`: passing
 - Playwright: English default `en/ltr`; Persian `fa/rtl` and Vazirmatn verified on Home, Wizard, Docs, and Studio; all 21 presets, 128 option, six help buttons, live color preview, and MCP modal verified with no console errors
@@ -137,7 +137,7 @@ Last verified: December 3, 2026.
 - Milestone 5A: `npm run mcp:build`, full Vitest suite, app build, and lint pass; root test discovery includes the isolated Node server
 - Milestone 5A stdio smoke: compiled server launched from an external working directory; initialize, ten-tool discovery, manual, disconnected session, mock-browser agent execution, JSON-only stdout, and clean EOF exit verified
 - Milestone 5A RPC: ephemeral ports, out-of-order replies, string/object browser errors, malformed replies, timeouts, disconnects, reconnect replacement, repeat shutdown and port conflicts verified
-- Milestone 5B quality gates: full 307-test suite, `npm run lint`, `npm run build` (including worker bundle), and `npm run mcp:build` all pass
+- Phase 1 — Patch 1 final quality gates: 26 Vitest files / 321 tests, `npm run lint`, `npm run build`, and `npm run mcp:build` pass
 - Milestone 5B Playwright: stopped/restarted the compiled MCP server on 43110; offline status, silent retries, automatic/manual reconnect, and EN/FA build/config clipboard controls verified
 - Milestone 5B Playwright: real MCP stdio -> compiled server -> WebSocket updates changed both wizard-tab previews and created the expected Studio project
 - Milestone 5B Playwright: `actor: agent` DRAW_RECT rendered 48 exact #0088ff pixels; ASCII matched; one Ctrl+Z restored every indexed byte and the full rendered canvas, and redo restored both exactly

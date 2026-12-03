@@ -21,8 +21,6 @@ export function ContractControls({ contract, onChange }: Props) {
         {field.options.map(option => <option key={option.value} value={option.value}>{field.key === 'baseTileSize' ? option.label : t(option.label as TranslationKey)}</option>)}
       </select>
     </div>)}
-      <div className="field-group field-notes"><label className="field-label" htmlFor="contract-notes">{t('promptNotes')} <HelpTooltip helpKey="promptNotesHelp" /></label>
-        <textarea id="contract-notes" rows={4} value={contract.promptNotes} onChange={event => onChange({ ...contract, promptNotes: event.target.value })} /></div>
     </div>
   )
 }

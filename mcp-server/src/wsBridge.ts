@@ -24,8 +24,10 @@ export class WsBridge {
   private closed = false
   private closing?: Promise<void>
 
-  constructor(port = Number(process.env.PIXEL_STUDIO_PORT) || 43110) {
-    this.server = new WebSocketServer({ host: '127.0.0.1', port })
+  constructor(port = Number(process.env.PIXEL_STUDIO_PORT ?? 43110), host = process.env.PIXEL_STUDIO_HOST || '127.0.0.1') {
+    // ws accepts every Origin by default: hosted sites and local pages share this bridge.
+    // Keep the default listener on loopback; no origin allowlist or verifyClient filter.
+    this.server = new WebSocketServer({ host, port })
     this.ready = new Promise((resolve, reject) => {
       this.server.once('listening', resolve)
       this.server.once('error', reject)

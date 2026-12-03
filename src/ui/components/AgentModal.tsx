@@ -1,8 +1,9 @@
-import { X, Radio, Terminal } from 'lucide-react'
+import { X, Radio } from 'lucide-react'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
-import { getMcpBridgeUrl, reconnectMcpBridge } from '../../bridge/mcpClient'
+import { reconnectMcpBridge } from '../../bridge/mcpClient'
 import { AgentSetup } from './AgentSetup'
+import { BridgeSettings } from './BridgeSettings'
 import '../../styles/agent.css'
 
 interface Props { open: boolean; onClose: () => void }
@@ -22,7 +23,7 @@ export function AgentModal({ open, onClose }: Props) {
         <div className="agent-connection"><span className={`status-pill ${connected ? 'online' : ''}`} role="status">
           <span className="agent-status-dot" />{connected ? t('connected') : t('offline')}</span>
           <button className="button button-secondary" onClick={reconnectMcpBridge}>{t('mcpReconnect')}</button></div>
-        <div className="connection-url" dir="ltr"><Terminal size={16} /><code>{getMcpBridgeUrl()}</code></div>
+        <BridgeSettings />
         <AgentSetup />
         <button className="button button-primary modal-action" onClick={onClose}>{t('close')}</button>
       </section>

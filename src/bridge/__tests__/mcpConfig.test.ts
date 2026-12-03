@@ -1,17 +1,30 @@
 import { expect, it } from 'vitest'
-import { MCP_BUILD_COMMAND, openCodeConfig } from '../mcpConfig'
+import { MCP_BUILD_COMMAND, agentConfig, claudeMcpCommand, openCodeConfig, stdioConfig } from '../mcpConfig'
 
-it('produces the requested enabled local config and safely quotes Windows repository paths', () => {
+it('produces current OpenCode mcp.servers config and safely encodes Windows repository paths', () => {
   const config = JSON.parse(openCodeConfig(' D:\\My Work\\pixel-studio\\ '))
-  expect(config).toEqual({ mcp: { 'pixel-studio': { type: 'local',
-    command: ['node', 'D:/My Work/pixel-studio/mcp-server/dist/index.js'], enabled: true } } })
-  expect(JSON.parse(openCodeConfig('')).mcp['pixel-studio'].command[1]).toBe('<path-to-repo>/mcp-server/dist/index.js')
+  expect(config.mcp.servers['pixel-studio']).toEqual({ type: 'local',
+    command: ['node', 'D:/My Work/pixel-studio/mcp-server/dist/index.js'] })
+  expect(JSON.parse(openCodeConfig('')).mcp.servers['pixel-studio'].command[1]).toBe('<path-to-repo>/mcp-server/dist/index.js')
   expect(MCP_BUILD_COMMAND).toBe('npm run mcp:build')
 })
 
-it('also offers the current V2 shape without deprecated fields', () => {
-  const config = JSON.parse(openCodeConfig('/repo/', 'v2'))
+it('includes the published schema without deprecated fields', () => {
+  const config = JSON.parse(agentConfig('/repo/', 'opencode'))
   expect(config.$schema).toBe('https://opencode.ai/config.json')
   expect(config.mcp.servers['pixel-studio']).toEqual({ type: 'local', command: ['node', '/repo/mcp-server/dist/index.js'] })
   expect(JSON.stringify(config)).not.toContain('enabled')
+})
+
+it.each(['claude', 'cursor'] as const)('generates portable mcpServers JSON for %s', agent => {
+  expect(JSON.parse(agentConfig('/my repo', agent))).toEqual({
+    mcpServers: { 'pixel-studio': { command: 'node', args: ['/my repo/mcp-server/dist/index.js'] } },
+  })
+})
+
+it('exposes exact stdio command/args and quotes CLI paths for each shell', () => {
+  expect(JSON.parse(agentConfig('/repo', 'generic'))).toEqual(stdioConfig('/repo'))
+  expect(claudeMcpCommand('/my repo')).toBe("claude mcp add --transport stdio pixel-studio -- node '/my repo/mcp-server/dist/index.js'")
+  expect(claudeMcpCommand("/it's/$repo", 'powershell')).toContain("'/it''s/$repo/mcp-server/dist/index.js'")
+  expect(claudeMcpCommand("/it's/$repo")).toContain("'/it'\"'\"'s/$repo/mcp-server/dist/index.js'")
 })

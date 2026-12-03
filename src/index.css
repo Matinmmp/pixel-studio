@@ -7,3 +7,16 @@
 @import "./styles/studio-layout.css";
 @import "./styles/studio-panels.css";
 @import "./styles/studio-export.css";
+
+:root {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-ui: var(--font-sans);
+}
+html[lang="fa"], html[dir="rtl"] { --font-sans: "Vazirmatn", system-ui, sans-serif; }
+body, button, input, textarea, select { font-family: var(--font-sans); }
+.eyebrow, .count-badge, .preview-live, .preview-stage > span, .studio-badge, .project-ready, .notice-marker,
+.art-label, .scroll-cue, .section-index, .feature-number, .tool-button kbd, .studio-dimensions,
+.swatch-select span, .timeline-count, .timeline-frame-index, .timeline-number input { font-family: var(--font-sans); }
+code, pre, .font-mono { font-family: var(--font-mono); }
+code, pre, .font-mono, .canvas-numbers, .zoom-value, .studio-dimensions { direction: ltr; unicode-bidi: isolate; }

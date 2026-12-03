@@ -3,20 +3,34 @@ import { mcpReply } from './mcpProtocol'
 import { createMcpTransport } from './mcpTransport'
 import type { McpTransport } from './mcpTransport'
 
-export const MCP_PORT_KEY = 'pixel-studio-mcp-port'
+export const MCP_BRIDGE_URL_KEY = 'pixel_studio_ws_url'
+export const DEFAULT_MCP_BRIDGE_URL = 'ws://127.0.0.1:43110'
 const delays = [2000, 5000, 10000]
 let socket: McpTransport | undefined
 let timer: ReturnType<typeof setTimeout> | undefined
 let attempt = 0
 let mounts = 0
 
+function validateBridgeUrl(value: string): string {
+  const trimmed = value.trim()
+  const url = new URL(trimmed)
+  if (!/^wss?:\/\//i.test(trimmed) || !url.hostname || url.hash || url.username || url.password) {
+    throw new TypeError('Use a ws:// or wss:// URL without credentials or a fragment')
+  }
+  return trimmed
+}
+
 export function getMcpBridgeUrl(): string {
-  let port = 43110
   try {
-    const value = localStorage.getItem(MCP_PORT_KEY)
-    if (value && /^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= 65535) port = Number(value)
-  } catch { /* Storage may be blocked; use the loopback default. */ }
-  return `ws://127.0.0.1:${port}`
+    const value = localStorage.getItem(MCP_BRIDGE_URL_KEY)
+    if (value) return validateBridgeUrl(value)
+  } catch { /* Invalid settings or blocked storage use the loopback default. */ }
+  return DEFAULT_MCP_BRIDGE_URL
+}
+
+export function setMcpBridgeUrl(url: string): void {
+  localStorage.setItem(MCP_BRIDGE_URL_KEY, validateBridgeUrl(url))
+  reconnectMcpBridge()
 }
 
 function offline() { useStudioStore.getState().setMcpConnected(false) }

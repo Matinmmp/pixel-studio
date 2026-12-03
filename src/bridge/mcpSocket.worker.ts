@@ -3,7 +3,9 @@ let socket: WebSocket | undefined
 self.onmessage = (event: MessageEvent<{ type: string; url?: string; data?: string }>) => {
   const message = event.data
   if (message.type === 'connect' && message.url) {
-    const current = new WebSocket(message.url)
+    let current: WebSocket
+    try { current = new WebSocket(message.url) }
+    catch { self.postMessage({ type: 'close' }); return }
     socket = current
     current.onopen = () => self.postMessage({ type: 'open' })
     current.onclose = () => self.postMessage({ type: 'close' })

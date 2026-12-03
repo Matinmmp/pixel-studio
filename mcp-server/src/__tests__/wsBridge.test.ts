@@ -30,6 +30,19 @@ describe('WsBridge', () => {
     await expect(bridge.requestBrowser('get_project_brief')).rejects.toThrow('Open Pixel Studio in your browser')
   })
 
+  it.each(['https://pixel-studio.pages.dev', 'https://art.example.com', 'http://localhost:5173', 'null'])(
+    'accepts and serves browser RPC from Origin %s', async origin => {
+      const client = new WebSocket(`ws://127.0.0.1:${bridge.port}`, { origin })
+      clients.add(client)
+      await once(client, 'open')
+      client.once('message', data => {
+        const { id } = JSON.parse(data.toString())
+        client.send(JSON.stringify({ id, ok: true, result: origin }))
+      })
+      await expect(bridge.requestBrowser('get_active_context')).resolves.toBe(origin)
+    },
+  )
+
   it('correlates concurrent responses even when replies arrive out of order', async () => {
     const client = await connect()
     const requests: { id: string; method: string; params?: unknown }[] = []

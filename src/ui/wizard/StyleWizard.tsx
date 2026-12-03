@@ -1,15 +1,17 @@
 import { useState } from 'react'
-import { Bot, SlidersHorizontal } from 'lucide-react'
+import { Bot } from 'lucide-react'
 import { GlobalHeader } from '../components/GlobalHeader'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
-import { AgentWizardTab } from './AgentWizardTab'
-import { ManualWizardTab } from './ManualWizardTab'
+import { AgentWizardPanel } from './AgentWizardPanel'
+import { PresetPicker } from './PresetPicker'
+import { ContractControls } from './ContractControls'
+import { ReferenceImageInput } from './ReferenceImageInput'
 import { RampPreviewPanel } from './RampPreviewPanel'
 
 export function StyleWizard() {
-  const { t, language } = useTranslation()
-  const [tab, setTab] = useState<'agent' | 'manual'>('agent')
+  const { t } = useTranslation()
+  const [useAgent, setUseAgent] = useState(false)
   const draft = useStudioStore(state => state.wizardDraft)
   const updateDraft = useStudioStore(state => state.updateWizardDraft)
   const createNewProject = useStudioStore(state => state.createNewProject)
@@ -19,20 +21,29 @@ export function StyleWizard() {
   const setPreview = (referencePreviewUrl: string) => updateDraft({ referencePreviewUrl })
   return (
     <div className="app-page wizard-page"><GlobalHeader /><main className="wizard-main">
-      <div className="wizard-title-row"><div><p className="eyebrow">{t('wizardEyebrow')}</p><h1>{t('wizardTitle')}</h1></div><span className="wizard-step">{language === 'fa' ? '۰۱' : '01'} <i>/</i> {language === 'fa' ? '۰۲' : '02'}</span></div>
-      <div className="wizard-name-row"><label className="field-group project-name-field"><span className="field-label">{t('projectName')}</span><input value={draft.name} onChange={event => updateDraft({ name: event.target.value })} placeholder={t('projectNameHint')} /></label></div>
-      <div className="wizard-layout"><section className="wizard-main-card">
-        <div className="wizard-tabs" role="tablist" aria-label={t('wizardTitle')}>
-          <button id="agent-tab" role="tab" aria-selected={tab === 'agent'} className={tab === 'agent' ? 'active' : ''} onClick={() => setTab('agent')}><Bot size={16} />{t('agentTab')}</button>
-          <button id="manual-tab" role="tab" aria-selected={tab === 'manual'} className={tab === 'manual' ? 'active' : ''} onClick={() => setTab('manual')}><SlidersHorizontal size={16} />{t('manualTab')}</button>
-          <span className={`tab-indicator ${tab === 'manual' ? 'to-manual' : ''}`} />
+      <div className="wizard-title-row"><div><p className="eyebrow">{t('wizardEyebrow')}</p><h1>{t('wizardTitle')}</h1></div></div>
+      <div className="wizard-layout"><form className="wizard-main-card" aria-label={t('wizardTitle')}
+        onSubmit={event => { event.preventDefault(); void createNewProject(draft.name, draft.styleContract) }}>
+        <div className="wizard-form-content">
+          <label className="field-group project-name-field"><span className="field-label">{t('projectName')}</span>
+            <input value={draft.name} onChange={event => updateDraft({ name: event.target.value })} placeholder={t('projectNameHint')} /></label>
+          <PresetPicker contract={draft.styleContract} onChange={updateContract} />
+          <ReferenceImageInput onExtract={updateRamps} onPreview={setPreview} previewUrl={draft.referencePreviewUrl} />
+          <div className="contract-divider" /><ContractControls contract={draft.styleContract} onChange={updateContract} />
+          <div className="agent-toggle-card">
+            <label className="agent-toggle"><Bot size={19} /><span>{t('useAiAgent')}</span>
+              <input type="checkbox" role="switch" checked={useAgent} onChange={event => setUseAgent(event.target.checked)}
+                aria-controls="wizard-agent-setup" aria-expanded={useAgent} /><span className="toggle-track" aria-hidden="true" /></label>
+            <p className="muted tiny">{t('manualNotice')}</p>
+          </div>
+          <div id="wizard-agent-setup" className={`agent-expansion ${useAgent ? 'is-open' : ''}`} aria-hidden={!useAgent} inert={!useAgent}>
+            <div className="agent-expansion-inner"><AgentWizardPanel contract={draft.styleContract} onChange={updateContract}
+              hasReference={Boolean(draft.referencePreviewUrl)} /></div>
+          </div>
         </div>
-        <div role="tabpanel" aria-labelledby={tab === 'agent' ? 'agent-tab' : 'manual-tab'}>
-          {tab === 'agent' ? <AgentWizardTab contract={draft.styleContract} onContractChange={updateContract} onRamps={updateRamps} onPreview={setPreview} previewUrl={draft.referencePreviewUrl} /> :
-            <ManualWizardTab contract={draft.styleContract} onContractChange={updateContract} onRamps={updateRamps} onPreview={setPreview} previewUrl={draft.referencePreviewUrl} />}
-        </div>
-        <div className="wizard-footer"><button className="button button-quiet" onClick={() => setView('home')}>{t('cancel')}</button><button className="button button-primary button-large" onClick={() => void createNewProject(draft.name, draft.styleContract)}>{t('createProject')}</button></div>
-      </section><RampPreviewPanel contract={draft.styleContract} onChange={updateContract} /></div>
+        <div className="wizard-footer"><button type="button" className="button button-quiet" onClick={() => setView('home')}>{t('cancel')}</button>
+          <button type="submit" className="button button-primary button-large">{t('createProject')}</button></div>
+      </form><RampPreviewPanel contract={draft.styleContract} onChange={updateContract} /></div>
     </main></div>
   )
 }

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useStudioStore } from '../../store/useStudioStore'
-import { getMcpBridgeUrl, MCP_PORT_KEY, reconnectMcpBridge, startMcpBridge } from '../mcpClient'
+import { getMcpBridgeUrl, MCP_BRIDGE_URL_KEY, reconnectMcpBridge, setMcpBridgeUrl, startMcpBridge } from '../mcpClient'
 
 vi.mock('../../store/db', () => ({ saveProject: vi.fn(), loadProject: vi.fn(), deleteProject: vi.fn() }))
 vi.mock('../mcpTransport', () => ({ createMcpTransport: (url: string) => new WebSocket(url) }))
@@ -27,7 +27,11 @@ beforeEach(() => {
   vi.useFakeTimers()
   FakeSocket.instances = []
   vi.stubGlobal('WebSocket', FakeSocket)
-  vi.stubGlobal('localStorage', { getItem: vi.fn(() => null) })
+  const storage = new Map<string, string>()
+  vi.stubGlobal('localStorage', {
+    getItem: vi.fn((key: string) => storage.get(key) ?? null),
+    setItem: vi.fn((key: string, value: string) => { storage.set(key, value) }),
+  })
 })
 afterEach(() => {
   stops.splice(0).forEach(stop => stop())
@@ -81,12 +85,12 @@ it('correlates replies, reports handler failures and ignores malformed messages'
   expect(latest().send).toHaveBeenCalledTimes(3)
 })
 
-it('honors validated port overrides and manual reconnect cancels pending retries', () => {
+it('honors validated persisted URLs and manual reconnect cancels pending retries', () => {
   const getItem = vi.mocked(localStorage.getItem)
-  getItem.mockReturnValue('43210')
-  expect(getMcpBridgeUrl()).toBe('ws://127.0.0.1:43210')
-  expect(getItem).toHaveBeenCalledWith(MCP_PORT_KEY)
-  for (const value of ['0', '65536', 'NaN', '43110/path', '-2']) {
+  getItem.mockReturnValue('wss://tunnel.example/bridge?project=studio')
+  expect(getMcpBridgeUrl()).toBe('wss://tunnel.example/bridge?project=studio')
+  expect(getItem).toHaveBeenCalledWith(MCP_BRIDGE_URL_KEY)
+  for (const value of ['https://example.com', 'NaN', 'ws://host:65536', 'ws://user:pass@host', 'ws://host/#fragment']) {
     getItem.mockReturnValue(value)
     expect(getMcpBridgeUrl()).toBe('ws://127.0.0.1:43110')
   }
@@ -96,5 +100,42 @@ it('honors validated port overrides and manual reconnect cancels pending retries
   reconnectMcpBridge()
   expect(FakeSocket.instances).toHaveLength(2)
   vi.advanceTimersByTime(2000)
+  expect(FakeSocket.instances).toHaveLength(2)
+})
+
+it('saves ws and wss URLs, retires old sockets, and immediately reconnects without pending retries', () => {
+  mount(); latest().open()
+  const stale = latest()
+  setMcpBridgeUrl(' wss://bridge.example/socket ')
+  expect(localStorage.setItem).toHaveBeenCalledWith('pixel_studio_ws_url', 'wss://bridge.example/socket')
+  expect(stale.readyState).toBe(3)
+  expect(stale.onmessage).toBeNull()
+  expect(useStudioStore.getState().mcpConnected).toBe(false)
+  expect(latest().url).toBe('wss://bridge.example/socket')
+  latest().close()
+  setMcpBridgeUrl('ws://127.0.0.1:43210')
+  expect(latest().url).toBe('ws://127.0.0.1:43210')
+  vi.advanceTimersByTime(2000)
+  expect(FakeSocket.instances).toHaveLength(3)
+})
+
+it('rejects malformed URLs without changing the saved setting or active transport', () => {
+  mount()
+  for (const url of ['', 'https://host', 'ftp://host', 'ws:host', 'ws://', 'wss://host/#x', 'ws://u@host']) {
+    expect(() => setMcpBridgeUrl(url)).toThrow()
+  }
+  expect(localStorage.setItem).not.toHaveBeenCalled()
+  expect(FakeSocket.instances).toHaveLength(1)
+})
+
+it('persists before mount, restores on remount, and surfaces storage failures', () => {
+  setMcpBridgeUrl('wss://bridge.example/ws')
+  expect(FakeSocket.instances).toHaveLength(0)
+  const stop = mount()
+  expect(latest().url).toBe('wss://bridge.example/ws')
+  stop(); mount()
+  expect(latest().url).toBe('wss://bridge.example/ws')
+  vi.mocked(localStorage.setItem).mockImplementation(() => { throw new Error('Storage blocked') })
+  expect(() => setMcpBridgeUrl('ws://localhost:43110')).toThrow('Storage blocked')
   expect(FakeSocket.instances).toHaveLength(2)
 })

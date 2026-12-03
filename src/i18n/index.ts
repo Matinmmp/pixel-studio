@@ -13,19 +13,22 @@ const presetKeys: Record<string, Key> = {
   'nordic-frost': 'presetNordic', 'arabian-nights': 'presetArabian', pirate: 'presetPirate', eldritch: 'presetEldritch',
   'one-bit': 'presetOneBit', 'mountain-platformer': 'presetMountain', 'fantasy-rts': 'presetFantasy',
 }
-let language: Language = typeof localStorage === 'undefined' ? 'en' : localStorage.getItem('pixel-studio-language') === 'fa' ? 'fa' : 'en'
+function savedLanguage(): Language {
+  try { return localStorage.getItem('pixel-studio-language') === 'fa' ? 'fa' : 'en' }
+  catch { return 'en' }
+}
+let language: Language = savedLanguage()
 
 function updateDocument(): void {
   if (typeof document === 'undefined') return
   document.documentElement.lang = language
   document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr'
-  document.documentElement.style.setProperty('--font-ui', language === 'fa' ? '"Vazirmatn", sans-serif' : '"Inter", sans-serif')
 }
 updateDocument()
 
 export function setLanguage(next: Language): void {
   language = next
-  localStorage.setItem('pixel-studio-language', next)
+  try { localStorage.setItem('pixel-studio-language', next) } catch { /* Locale still works when storage is blocked. */ }
   updateDocument()
   listeners.forEach(listener => listener())
 }
