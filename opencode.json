@@ -1,0 +1,15 @@
+﻿{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp@latest", "--headless"],
+      "enabled": true
+    },
+    "codebase-memory": {
+      "type": "local",
+      "command": ["D:/tools/codebase-memory-mcp-windows-amd64/codebase-memory-mcp.exe"],
+      "enabled": true
+    }
+  }
+}
