@@ -1,30 +1,52 @@
-﻿# Pixel Studio — Development Roadmap
+# Pixel Studio — Development Roadmap
 
-## Phase 1 (MVP — LOCKED SCOPE, 4 Prompts)
-- **Milestone 1 (Prompt 1): Headless Core Engine**
-  - Project data schema (`Folder -> Asset -> Clip -> Frame -> Layer` with `Uint8Array`), `StyleContract`, and Palette Ramps.
-  - Pure `Command Bus` with Undo/Redo.
-  - Canvas DSL algorithms (`SET_PIXELS`, `DRAW_LINE`, `DRAW_RECT`, `DRAW_CIRCLE`, `FILL_POLYGON`, `FLOOD_FILL`, `AUTO_OUTLINE`, `CLONE_FRAME`, `SHIFT_REGION`), Symmetry support.
-  - Pixel Linter (`EMPTY_FRAME`, `PIVOT_DRIFT`, `BROKEN_OUTLINE`, `DOUBLES_DETECTED`).
-  - Reference image downscaler & palette-mapper + ASCII ROI serializer with coordinate rulers.
-  - Vitest unit test suite for core engine.
-- **Milestone 2 (Prompt 2): Persistence, Homepage, Style Wizard & Studio UI**
-  - Zustand + Immer store connected to `Command Bus` + IndexedDB auto-save (`idb`).
-  - Minimal Dark-Mode English Homepage (`Launch Studio` CTA + GitHub repo link).
-  - Hybrid New Project & Style Wizard (Presets + Image palette extraction + Camera/Light/Outline controls + Agent notes + Live deterministic preview canvas before creation).
-  - Studio Workspace: Left virtual folder/asset tree, Center Canvas (`Uint32Array`, Zoom/Pan, Grid, Symmetry axis, Pivot marker, Onion Skin, Reference Image overlay), Right panel (Manual tools, Layers, Palette Ramps).
-- **Milestone 3 (Prompt 3): Animation Timeline & Export Pipeline**
-  - Bottom Timeline panel: Clips manager, Frames strip, FPS control, Play/Pause live preview, Add/Clone/Delete/Reorder frames.
-  - On-demand PNG encoder from `Uint8Array`.
-  - Export Sprite Sheet (PNG + `meta.json`), Export ZIP grouped by clips (`fflate`), Save/Load `.pxproj`.
-- **Milestone 4 (Prompt 4): MCP Bridge, Live Sync & Playwright QA**
-  - Node.js MCP Server (`@modelcontextprotocol/sdk` + `ws` on port `43110`).
-  - MCP tools: `init_agent_session`, `get_project_brief`, `get_active_context`, `get_folder_manifest`, `inspect_region_ascii`, `get_reference_draft`, `execute_command`, `lint_asset`.
-  - Topbar MCP status badge + one-click copy OpenCode MCP config.
-  - End-to-end Playwright QA verification, zero console errors, final `README.md`.
+## Phase 1 (MVP — Locked Scope, Five Milestones)
 
-## Phase 2 (Future Backlog — DO NOT IMPLEMENT IN PHASE 1)
-- Procedural VFX engine (Doom Fire, Simplex Noise, Palette Cycling, Dithered Emission).
+All assets support independent dimensions **8..128**; tile sizes are **8 | 16 | 32 | 64 | 128**. All application surfaces support **EN** by default (`dir="ltr"`) and **FA** (`dir="rtl"`) with Dark Mode.
+
+### Milestone 1 — Headless Core Engine, 128x128 Support & 21 Presets
+
+- Pure ES-only TypeScript project schema, indexed layers, style contracts, and live palette ramps with stable indices.
+- 21 curated game style presets with actionable agent notes and deterministic 16x16 sample sprites.
+- Dual-actor serializable command bus, structural operations, immutable execution, bounded exact Undo/Redo, and project-wide live recolor.
+- Raster DSL: pixels, Bresenham lines, rectangles, Midpoint circles, scanline polygons, flood fill, selective outline, region shift, compositing, and even/odd symmetry.
+- Linter (`EMPTY_FRAME`, `PIVOT_DRIFT`, `BROKEN_OUTLINE`, `DOUBLES_DETECTED`), ASCII ROI rulers, and pure reference RGBA mapping.
+- Thorough Vitest coverage including 128x128 buffers and an ES-only core type check.
+
+### Milestone 2 — Store, i18n, Homepage, Docs Shell & Two-Tab Wizard
+
+- Zustand + Immer command integration and IndexedDB auto-save using index buffers.
+- Shared EN/FA translations, persistent locale, LTR/RTL layout, accessible labels, and navigation.
+- Dark Homepage with Launch Studio and GitHub links, plus bilingual Docs shell.
+- Two-tab New Project/Style Wizard: 21 presets and reference/custom palette extraction. Shared camera/light/outline/shading/tile controls, agent notes, and live deterministic preview.
+
+### Milestone 3 — Studio Canvas & Live Palette Workspace
+
+- Virtual folder/asset tree, canvas, manual tools, layer controls, and editable live palette ramps.
+- Canvas RGBA resolution from indices, no smoothing, zoom/pan/grid, symmetry axis, pivot, onion skin, and volatile reference overlay.
+- Human edits through commands; instant global swatch recolor and stable appended colors. EN/FA coverage throughout.
+
+### Milestone 4 — Animation Timeline & Export Pipeline
+
+- Clips manager, frames strip, FPS, playback, Add/Clone/Delete/Reorder frames.
+- On-demand PNG encoding, sprite sheet + `meta.json`, clip-grouped ZIP with `fflate`, and indexed `.pxproj` Save/Load.
+- Round-trip verification of bytes, palette indices, and asset sizes through 128x128. Bilingual timeline/export controls.
+
+### Milestone 5 — MCP Server, Live WebSocket Bridge & Playwright QA
+
+- Node MCP server (`@modelcontextprotocol/sdk` + `ws`, port `43110`) and live selection/command synchronization.
+- Tools: `init_agent_session`, `get_project_brief`, `get_active_context`, `get_folder_manifest`, `inspect_region_ascii`, `get_reference_draft`, `execute_command`, `lint_asset`.
+- MCP status badge and copyable OpenCode config.
+- End-to-end EN/FA and LTR/RTL Playwright QA, global recolor/animation/export/agent workflows, and zero console errors.
+
+### Final Pass — Docs + Screenshots
+
+- Complete bilingual user/agent documentation and README, covering presets, palette indices, commands, workflows, setup, and exports.
+- Capture final EN/FA screenshots of Homepage, Wizard, Docs, and Studio after Milestone 5 verification.
+
+## Phase 2 (Future Backlog — Do Not Implement in Phase 1)
+
+- Procedural VFX (Doom Fire, Simplex Noise, Palette Cycling, Dithered Emission).
 - Advanced DSL (`DITHER_FILL` Bayer 2x2/4x4, `AUTO_SHADE`).
-- Atlas Overview tab & Golden Anchor side-by-side comparison view.
-- Parameterized Seed Templates (`chibi_16x16`, `char_32x32`, etc.) with named region boxes.
+- Atlas Overview and Golden Anchor comparison.
+- Parameterized seed templates with named region boxes.

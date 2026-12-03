@@ -1,16 +1,20 @@
 ﻿# AGENTS.md — Pixel Studio Governance
 
 ## Mandatory Session Startup
-1. Read ONLY `docs/PROJECT_STATE.md` and `docs/ARCHITECTURE.md`. Do NOT scan the entire repository.
+1. Read `AGENTS.md`, `docs/PROJECT_STATE.md`, and `docs/ARCHITECTURE.md` first. Do NOT scan the entire repository.
 2. Use `codebase-memory` MCP for symbol/file lookups instead of blind directory traversal.
 3. Track atomic tasks using `beads` (`bd` CLI). Mark tasks in-progress before coding and closed after verification.
 
 ## Hard Architectural Rules (Never Violate)
+- **Small Atomic Edits (Anti-Timeout):** Never write a single file or patch exceeding ~200 lines in one tool call. Split large modules, presets, UI panels, and test suites into small focused files.
 - **Headless Core:** `src/core` must have ZERO imports from React, DOM, or browser APIs.
 - **Single Mutation Path:** Neither UI buttons nor MCP tools may mutate pixel buffers directly. Every change must pass through `src/core/command-bus.ts` as a serializable JSON Command.
 - **No Image Storage:** Pixel art frames MUST be stored strictly as `Uint8Array` palette indices (`0` = transparent, `1..255` = palette index). Never store PNG/WebP/Base64 images in state or IndexedDB. Render to PNG ONLY at export time.
-- **UI Language & Theme:** The application UI and Homepage must be strictly **English** and **Dark Mode** (professional game-dev studio aesthetic).
+- **Dimensions:** Asset width and height are independent integers in `8..128`; tile sizes are `8 | 16 | 32 | 64 | 128`.
+- **Live Palette:** Preserve allocated `1..255` indices when editing swatches or appending ramps/colors. Palette changes recolor project-wide references without rewriting pixel buffers.
+- **UI Language & Theme:** The entire application (Homepage, Wizard, Docs, Studio) supports **EN** by default (`dir="ltr"`) and **FA** (`dir="rtl"`), in **Dark Mode** with a professional game-dev studio aesthetic. Keep canvas coordinates independent of document direction.
 - **Scope Lock:** Implement ONLY Phase 1 features defined in `docs/ROADMAP.md`. Do not build Phase 2 features prematurely.
+- **Phase 1 Sequence:** (1) Headless Core; (2) Store/i18n/Homepage/Docs Shell/Two-Tab Wizard; (3) Studio Canvas & Live Palette Workspace; (4) Animation Timeline & Export Pipeline; (5) MCP Server/Live WebSocket Bridge/Playwright QA; then final Docs + Screenshots.
 
 ## Verification & Git Protocol
 - Run `npm run build` (and `npx vitest run` for core logic) before finishing any task.

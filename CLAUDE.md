@@ -60,18 +60,19 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 
 ## Build & Test
 
-_Add your build and test commands here_
-
 ```bash
-# Example:
-# npm install
-# npm test
+npx vitest run
+npm run build
 ```
 
 ## Architecture Overview
 
-_Add a brief overview of your project architecture_
+Read `AGENTS.md`, `docs/PROJECT_STATE.md`, and `docs/ARCHITECTURE.md` first. Follow the governance and five-milestone Phase 1 scope in those documents and `docs/ROADMAP.md`.
+
+`src/core` is pure TypeScript with no React, DOM, Canvas, or browser globals. All mutations pass through serializable commands. Layers store only `Uint8Array` palette indices; assets support `8..128` dimensions and tiles support `8 | 16 | 32 | 64 | 128`. Preserve palette indices during global recolor and append operations.
 
 ## Conventions & Patterns
 
-_Add your project-specific conventions here_
+**Small Atomic Edits (Anti-Timeout):** Never write a single file or patch exceeding ~200 lines in one tool call. Split large modules, presets, UI panels, and test suites into small focused files.
+
+The entire application (Homepage, Wizard, Docs, Studio) is bilingual: EN is default with `dir="ltr"`; FA uses `dir="rtl"`. Use Dark Mode throughout. Use Beads for atomic tasks and codebase-memory for targeted lookups. Verify tests and build, update project state, and follow the active authorization for commits and pushes.
