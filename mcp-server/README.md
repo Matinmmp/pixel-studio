@@ -1,9 +1,9 @@
 # Pixel Studio local MCP server
 
-Milestone 5A provides the Node.js stdio MCP server and loopback WebSocket RPC hub.
-The browser connection and handlers are the next Milestone 5B deliverable.
-Until those handlers ship, the manual resource and disconnected session initialization work;
-browser tools return instructions to open Pixel Studio.
+Milestone 5 is complete: the Node.js stdio MCP server forwards tools through a
+loopback WebSocket hub to the active browser. The browser connects automatically,
+retries after disconnects, and executes agent edits through shared command history.
+The manual resource and session initialization also work without a connected tab.
 
 ## Install and run
 
@@ -21,6 +21,13 @@ Launch Node directly for MCP stdio; npm's script banners also write to stdout.
 The server reserves stdout for JSON-RPC and sends diagnostics to stderr.
 One process owns the hub. Set `PIXEL_STUDIO_PORT` to override the default `43110`.
 The hub binds only to `127.0.0.1`.
+
+See the root [README](../README.md#local-mcp-server-and-opencode) for OpenCode V2
+configuration. The browser MCP badge provides live status, Reconnect, and config
+and build-command copy controls in EN/FA. Choose OpenCode V2 in its format selector.
+If overriding the server port, set the browser's `pixel-studio-mcp-port`
+localStorage value to the same port, then reconnect. One active browser owns RPC;
+opening another app tab transfers ownership to that tab.
 
 ## Browser RPC contract
 
@@ -59,11 +66,11 @@ tool results with `isError: true`.
 | `get_project_brief` | none | Active StyleContract, flattened palette ramp legend, Folder -> Asset tree with IDs/names/dimensions/clip names; no pixel buffers |
 | `get_active_context` | none | `{ activeView, activeAssetId, activeClipId, activeFrameIndex, activeLayerId, selectionBox }` |
 | `get_folder_manifest` | `{ folderId? }` | Compact `id \| name \| WxH \| clips \| summary` entries; no pixels |
-| `get_wizard_draft` | none | `{ name, styleContract, promptNotes, referenceImageLoaded }` |
+| `get_wizard_draft` | none | `{ name, styleContract, hasReferenceImage }`; notes are in `styleContract.promptNotes` |
 | `update_wizard_draft` | `{ name?, styleContract? }` | Updated live wizard draft; merge supplied contract fields and redraw preview |
 | `inspect_region_ascii` | `{ assetId?, clipId?, frameIndex?, layerId?, roi? }` | Coordinate-ruler ASCII and palette legend |
-| `get_reference_draft` | none | Palette-mapped reference ASCII from the volatile browser session |
-| `execute_command` | `{ command }` | `{ ok, summary, asciiPreview? }` |
+| `get_reference_draft` | none | `{ available, asciiDraft }` from the volatile browser session |
+| `execute_command` | `{ command }` | `{ ok: true, id }`; inspect regions separately for ASCII |
 | `lint_asset` | `{ assetId?, clipId?, frameIndex? }` | Structured core linter findings |
 
 For manifests, omitted `folderId` means all assets and `null` means root assets.
@@ -94,6 +101,7 @@ Preserve stable palette allocations and keep uploaded references volatile.
 ```sh
 npm run mcp:build
 npx vitest run
+npm run lint
 npm run build
 ```
 

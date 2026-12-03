@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: [
-      'src/{core,store}/__tests__/**/*.test.ts',
+      'src/{core,store,bridge}/__tests__/**/*.test.ts',
       'src/ui/studio/{canvas,timeline,export}/__tests__/**/*.test.ts',
       'mcp-server/src/__tests__/**/*.test.ts',
     ],

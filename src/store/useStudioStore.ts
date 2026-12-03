@@ -27,6 +27,7 @@ export interface StudioState extends StudioUiState, StudioPlaybackState {
   canRedo: boolean
   wizardDraft: { name: string; styleContract: StyleContract; referencePreviewUrl: string | null }
   setView(view: ActiveView): void
+  setMcpConnected(connected: boolean): void
   updateWizardDraft(patch: Partial<StudioState['wizardDraft']>): void
   createNewProject(name: string, styleContract: StyleContract): Promise<void>
   openProject(id: string): Promise<void>
@@ -66,7 +67,8 @@ export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
     activeFrameIndex: 0, activeLayerId: null, selectionBox: null, mcpConnected: false,
     canUndo: false, canRedo: false,
     wizardDraft: { name: '', styleContract: starterStyle, referencePreviewUrl: null },
-    setView: activeView => set(state => { state.activeView = activeView; state.isPlaying = false }),
+      setView: activeView => set(state => { state.activeView = activeView; state.isPlaying = false }),
+      setMcpConnected: mcpConnected => set({ mcpConnected }),
     updateWizardDraft: patch => set(state => { Object.assign(state.wizardDraft, patch) }),
     async createNewProject(name, styleContract) {
       get().clearReference()

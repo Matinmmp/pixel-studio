@@ -15,7 +15,7 @@ const fa: Record<keyof typeof en, string> = {
   wizardTitle: 'ساخت پروژه', projectName: 'نام پروژه', projectNameHint: 'برای دنیای خود نامی انتخاب کنید',
   agentTab: 'شروع با عامل هوشمند', manualTab: 'تنظیم دستی', agentReady: 'عامل شما آماده همکاری است',
   agentSteps: 'OpenCode را به پل محلی MCP وصل کنید و برای ساخت سبک بصری از عامل کمک بگیرید.',
-  setupStepOne: '۱. اتصال OpenCode به ws://localhost:43110', setupStepTwo: '۲. توضیح بازی و جهت بصری',
+  setupStepOne: '۱. برای راه‌اندازی OpenCode، وضعیت MCP را باز کنید', setupStepTwo: '۲. توضیح بازی و جهت بصری',
   setupStepThree: '۳. عامل می‌تواند رمپ‌ها و قوانین سبک را تغییر دهد', referenceImage: 'تصویر مرجع (اختیاری)',
   uploadReference: 'انتخاب تصویر', promptNotes: 'یادداشت برای عامل', promptHelp: 'درباره سیلوئت، کنتراست، سایه‌زنی و تراکم پیکسل بنویسید.',
   copyPrompt: 'کپی متن برای عامل', copied: 'کپی شد!', manualNotice: 'بعداً هم می‌توانید عامل هوشمند را در استودیو متصل کنید.',
@@ -98,6 +98,14 @@ const fa: Record<keyof typeof en, string> = {
   importProject: 'ورود .pxproj', importFile: 'انتخاب پروژه .pxproj', importing: 'در حال ورود…',
   importError: 'ورود پروژه ممکن نیست. یک پشتیبان معتبر .pxproj انتخاب و دوباره امتحان کنید.',
   helpImportProject: 'پشتیبان .pxproj را به‌عنوان پروژه ذخیره‌شده جدید باز می‌کند. بایت‌های پیکسل شاخص‌دار، ابعاد، کلیپ‌ها و تخصیص پالت حفظ می‌شوند. پروژه‌های قبلی در دسترس می‌مانند.',
+  mcpReconnect: 'اتصال مجدد', mcpCopyConfig: 'کپی پیکربندی MCP برای OpenCode', mcpCopyBuild: 'کپی فرمان ساخت',
+  mcpRepoPath: 'مسیر مطلق پوشه مخزن Pixel Studio', mcpConfigVersion: 'قالب پیکربندی OpenCode',
+  mcpLegacyConfig: 'قالب OpenCode V1 / سازگار',
+  mcpInstallStep: 'در پوشه مخزن، npm ci و سپس npm --prefix mcp-server ci را اجرا کنید؛ سپس سرور MCP را با فرمان زیر بسازید.',
+  mcpConfigStep: 'مسیر مطلق مخزن را وارد کنید، نسخه OpenCode را انتخاب کنید و پیکربندی را در opencode.json کپی کنید.',
+  mcpConnectStep: 'OpenCode سرور محلی را اجرا می‌کند. این تب مرورگر را باز نگه دارید؛ وضعیت اتصال خودکار نمایش داده می‌شود. سرور را با /mcps بررسی کنید.',
+  mcpMergeHint: 'این ورودی را با تنظیمات MCP موجود ادغام کنید. تنها یک سرور محلی می‌تواند از درگاه 43110 استفاده کند. مسیر نمونه باید جایگزین شود.',
+  mcpCopyError: 'کلیپ‌بورد در دسترس نیست. فرمان یا پیکربندی بالا را انتخاب و دستی کپی کنید.',
 }
 
 export default fa

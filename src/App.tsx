@@ -4,8 +4,10 @@ import { HomePage } from './ui/HomePage'
 import { StudioWorkspace } from './ui/studio/StudioWorkspace'
 import { StyleWizard } from './ui/wizard/StyleWizard'
 import { useStudioStore } from './store/useStudioStore'
+import { startMcpBridge } from './bridge/mcpClient'
 
 export default function App() {
+  useEffect(() => startMcpBridge(), [])
   const activeView = useStudioStore(state => state.activeView)
   const undo = useStudioStore(state => state.undo)
   const redo = useStudioStore(state => state.redo)

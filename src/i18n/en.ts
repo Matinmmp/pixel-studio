@@ -13,7 +13,7 @@ const en = {
   wizardTitle: 'Create a project', projectName: 'Project name', projectNameHint: 'Give your world a name',
   agentTab: 'Start with AI Agent', manualTab: 'Manual Setup', agentReady: 'Your agent is ready when you are',
   agentSteps: 'Connect OpenCode to the local MCP bridge, then let your agent help shape a visual style.',
-  setupStepOne: '1. OpenCode connects to ws://localhost:43110', setupStepTwo: '2. Describe your game and visual direction',
+  setupStepOne: '1. Open the MCP status pill for OpenCode setup', setupStepTwo: '2. Describe your game and visual direction',
   setupStepThree: '3. The agent can update ramps and style rules', referenceImage: 'Reference image (optional)',
   uploadReference: 'Choose an image', promptNotes: 'Agent prompt notes', promptHelp: 'Tell your agent about silhouettes, contrast, shading, and pixel density.',
   copyPrompt: 'Copy Prompt for Agent', copied: 'Copied!', manualNotice: 'AI agents can be connected any time later from the Studio.',
@@ -96,6 +96,14 @@ const en = {
   importProject: 'Import .pxproj', importFile: 'Choose a .pxproj project', importing: 'Importing…',
   importError: 'Unable to import this project. Choose a valid .pxproj backup and try again.',
   helpImportProject: 'Open a .pxproj backup as a new saved project. Indexed pixel bytes, dimensions, clips and palette allocations are preserved. Existing saved projects stay available.',
+  mcpReconnect: 'Reconnect', mcpCopyConfig: 'Copy OpenCode MCP Config', mcpCopyBuild: 'Copy build command',
+  mcpRepoPath: 'Absolute path to the Pixel Studio repository', mcpConfigVersion: 'OpenCode config format',
+  mcpLegacyConfig: 'OpenCode V1 / compatible format',
+  mcpInstallStep: 'In the repository, run npm ci and npm --prefix mcp-server ci, then build the MCP server below.',
+  mcpConfigStep: 'Enter the absolute repository path, choose your OpenCode version, and copy the config into opencode.json.',
+  mcpConnectStep: 'OpenCode starts the local server. Keep this browser tab open; Connected appears automatically. Use /mcps to check the server.',
+  mcpMergeHint: 'Merge this entry with existing MCP settings. Only one local server can use port 43110. The path placeholder must be replaced.',
+  mcpCopyError: 'Clipboard unavailable. Select and copy the command or config above manually.',
 } as const
 
 export default en

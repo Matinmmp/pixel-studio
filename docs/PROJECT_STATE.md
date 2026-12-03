@@ -1,12 +1,12 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-Phase 1 — Milestone 5A Complete (Local Node.js MCP Server & WebSocket RPC Hub)
+**Phase 1 (Milestones 1–5) Complete** — including Milestone 5B live browser/MCP integration and E2E QA.
 Last verified: December 3, 2026.
 
 ## Completed
 - [x] Vite + React + TypeScript project scaffolded
-- [x] React/Vite/TypeScript and Vitest installed; store, persistence, and export dependencies belong to later milestones
+- [x] React/Vite/TypeScript, Vitest, store, persistence, export, and isolated MCP server dependencies installed
 - [x] Governance and architecture documented in `AGENTS.md`, `CLAUDE.md`, `docs/ARCHITECTURE.md`, and `docs/ROADMAP.md`
 - [x] Git repository initialized and connected to `https://github.com/Matinmmp/pixel-studio.git`
 - [x] `beads` (`bd`) initialized
@@ -17,7 +17,7 @@ Last verified: December 3, 2026.
 - [x] Immutable raster operations, locked-layer enforcement, exact inverse patches, and bounded shared Undo/Redo
 - [x] Raster primitives, even/odd symmetry, selective outline, region shifting, and visible-layer compositing
 - [x] Four advisory linter rules, absolute ASCII ROI rulers/legend pages, and nearest-neighbor RGBA reference mapping
-- [x] Twenty focused Vitest suites, each under 180 lines; 295 passing tests
+- [x] Twenty-four focused Vitest suites, each under 180 lines; 307 passing tests
 - [x] ES-only core type boundary and production TypeScript/Vite build
 - [x] Permanent Small Atomic Edits (Anti-Timeout) rule in `AGENTS.md`, mirrored in `CLAUDE.md`
 - [x] IndexedDB project persistence with native structured-clone `Uint8Array` buffers and Zustand + Immer command/history store
@@ -59,6 +59,12 @@ Last verified: December 3, 2026.
 - [x] CWD-independent agent workflow manual resource and session initialization, including manual access without a connected browser
 - [x] Stdio MCP entrypoint with stderr-only diagnostics, EOF/signal cleanup, and documented browser RPC contract for Milestone 5B
 - [x] Nine real-socket bridge tests and 28 MCP protocol tests covering schemas, tools, manual, partial wizard edits, actor enforcement, and browser errors
+- [x] Reference-counted browser WebSocket lifecycle with worker transport, validated correlated replies, capped retries, configurable loopback port, and cleanup
+- [x] Detached lightweight project/context/manifest results, partial wizard updates, absolute ASCII regions, volatile reference drafts, and core linter handlers
+- [x] Agent-only command dispatch with active target resolution, immediate live canvas rendering, playback pause, and exact shared undo/redo
+- [x] Bilingual MCP connection modal with live status, Reconnect, absolute repository path, OpenCode V1/V2 config selection, and build/config clipboard controls
+- [x] Live compiled-server Playwright QA for disconnect/reconnect, wizard previews, agent drawing/history, EN/FA, timeline playback, and real export downloads
+- [x] Root README replaced with project overview, features, local commands, quality gates, and OpenCode V2 MCP setup; server RPC documentation matches browser results
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -92,10 +98,15 @@ Last verified: December 3, 2026.
 - `mcp-server/src/wsBridge.ts`: loopback browser socket ownership, request correlation, cancellation, timeout and shutdown
 - `mcp-server/src/index.ts`, `server.ts`, `manual.ts`: stdio lifecycle, MCP registration, and workflow resource loaded relative to the module
 - `mcp-server/src/tools/`, `schemas/`, `__tests__/`: ten tools, core-compatible input envelopes, and 37 socket/protocol tests; `mcp-server/README.md` documents installation and browser methods
+- `src/bridge/mcpClient.ts`, `mcpTransport.ts`, `mcpSocket.worker.ts`: singleton browser lifecycle, worker socket transport, live status, reconnect and retry cleanup
+- `src/bridge/mcpProtocol.ts`, `mcpHandlers.ts`, `mcpTargets.ts`: validated JSON RPC, detached context/wizard results, and active/explicit target resolution
+- `src/bridge/mcpCommands.ts`, `mcpInspection.ts`: agent command-bus dispatch, compact manifests, palette legend, ASCII/reference inspection, and linter results
+- `src/bridge/mcpConfig.ts`, `src/ui/components/AgentSetup.tsx`, `AgentModal.tsx`, `src/styles/agent.css`: bilingual setup, copyable configuration and connection controls
+- `src/bridge/__tests__/`: 12 lifecycle, worker transport, handler/history, and config tests; `src/App.tsx` mounts the bridge across application views
 
 ## Verification
 - `npm ls vitest --depth=0`: Vitest 5.1.2 installed and declared in devDependencies
-- `npx vitest run`: 20 files, 295 tests passing
+- `npx vitest run`: 24 files, 307 tests passing
 - `npm run build`: ES-only core check, application TypeScript check, and production Vite bundle passing
 - `npm run lint`: passing
 - Playwright: English default `en/ltr`; Persian `fa/rtl` and Vazirmatn verified on Home, Wizard, Docs, and Studio; all 21 presets, 128 option, six help buttons, live color preview, and MCP modal verified with no console errors
@@ -126,10 +137,17 @@ Last verified: December 3, 2026.
 - Milestone 5A: `npm run mcp:build`, full Vitest suite, app build, and lint pass; root test discovery includes the isolated Node server
 - Milestone 5A stdio smoke: compiled server launched from an external working directory; initialize, ten-tool discovery, manual, disconnected session, mock-browser agent execution, JSON-only stdout, and clean EOF exit verified
 - Milestone 5A RPC: ephemeral ports, out-of-order replies, string/object browser errors, malformed replies, timeouts, disconnects, reconnect replacement, repeat shutdown and port conflicts verified
+- Milestone 5B quality gates: full 307-test suite, `npm run lint`, `npm run build` (including worker bundle), and `npm run mcp:build` all pass
+- Milestone 5B Playwright: stopped/restarted the compiled MCP server on 43110; offline status, silent retries, automatic/manual reconnect, and EN/FA build/config clipboard controls verified
+- Milestone 5B Playwright: real MCP stdio -> compiled server -> WebSocket updates changed both wizard-tab previews and created the expected Studio project
+- Milestone 5B Playwright: `actor: agent` DRAW_RECT rendered 48 exact #0088ff pixels; ASCII matched; one Ctrl+Z restored every indexed byte and the full rendered canvas, and redo restored both exactly
+- Milestone 5B Playwright: EN/LTR and FA/RTL switching, physical LTR canvas/frame order, 4 FPS Play/Pause advancement and stable pause, and no page overflow verified
+- Milestone 5B Playwright: both locales downloaded valid 2x 64x64 PNGs, ZIPs with two frame PNGs/metadata, and .pxproj backups restoring 48 painted pixels and native Uint8Array layers; backup scale disabled
+- Milestone 5B Playwright: zero browser console errors throughout fresh-page live QA; canvas readback performance warnings came only from QA pixel inspection
 - Every new or edited source/config/documentation file remains below 180 lines; browser verification artifacts stay local in ignored `.playwright-mcp/`
 
-## Next Milestone
-Milestone 5B: implement the browser WebSocket client and handlers documented in `mcp-server/README.md`, connect live project/context/wizard/reference/ASCII/linter tools and command dispatch through shared history, then add connection status/configuration and end-to-end EN/FA Playwright QA. Final bilingual Docs + Screenshots follow Milestone 5.
+## Next Pass
+**Final Docs & Screenshots Pass**: complete bilingual user/agent documentation and capture final EN/FA Homepage, Wizard, Docs, and Studio screenshots. The five Phase 1 implementation milestones are complete; Phase 2 remains outside the current scope.
 
 ## Open Bugs / Notes
-- No known Milestone 5A blockers. Browser handlers ship in 5B; until then browser tools report a disconnected tab while session initialization/manual remain available. Sprite sheets download PNG and JSON separately; oversized sheets offer a translated error. Canvas zoom is 2x..48x; UI playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.
+- No known Phase 1 blockers. The local MCP server owns loopback port 43110; the newest browser tab owns RPC, and disconnected sessions retain manual access. Sprite sheets download PNG and JSON separately; oversized sheets offer a translated error. Canvas zoom is 2x..48x; playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.
