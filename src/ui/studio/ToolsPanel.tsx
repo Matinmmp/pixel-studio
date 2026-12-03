@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Circle, Eraser, PaintBucket, Pencil, Pipette, RectangleHorizontal, Scan, Slash, WandSparkles } from 'lucide-react'
 import { useTranslation } from '../../i18n'
 import { HelpTooltip } from '../components/HelpTooltip'
@@ -14,19 +13,6 @@ const tools = [
 export function ToolsPanel() {
   const { t } = useTranslation()
   const { state: s, layer, target } = useActiveContext()
-  const setActiveTool = s.setActiveTool
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return
-      const element = event.target
-      if (element instanceof HTMLElement && (element.isContentEditable || element.closest('input, textarea, select, dialog, [role="dialog"]'))) return
-      if (document.querySelector('dialog[open], [role="dialog"]')) return
-      const tool = tools.find(item => item.key.toLowerCase() === event.key.toLowerCase())
-      if (tool) { event.preventDefault(); setActiveTool(tool.id) }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [setActiveTool])
   const rule = s.project?.styleContract.outlineRule
   return <section className="studio-panel tools-panel" aria-label={t('tools')}>
     <header className="studio-panel-title"><h2><Pencil size={17} />{t('tools')}</h2><span className="studio-badge" title={t('toolShortcuts')}>B—M</span></header>

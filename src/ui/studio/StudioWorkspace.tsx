@@ -4,7 +4,7 @@ import { PaletteRampsPanel } from './PaletteRampsPanel'
 import { ProjectTree } from './ProjectTree'
 import { ToolsPanel } from './ToolsPanel'
 import { TopBar } from './TopBar'
-import { ViewportPlaceholder } from './ViewportPlaceholder'
+import { PixelCanvas } from './canvas/PixelCanvas'
 
 export function StudioWorkspace() {
   const { t, language } = useTranslation()
@@ -12,7 +12,7 @@ export function StudioWorkspace() {
     <TopBar />
     <div className="studio-body">
       <ProjectTree />
-      <ViewportPlaceholder />
+      <PixelCanvas />
       <aside className="studio-end-column" aria-label={t('tools')}><ToolsPanel /><PaletteRampsPanel /><LayersPanel /></aside>
     </div>
   </div>

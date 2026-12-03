@@ -66,7 +66,9 @@ it('keeps live recolors and appended colors on commands with identical pixel byt
 it('maps volatile references, clamps controls, and persists only indexed project data', async () => {
   const project = state().project!
   state().setZoom(1000); state().setPan({ x: 20, y: -5 }); state().setActiveTool('bucket')
-  expect(state().zoom).toBe(64)
+  expect(state().zoom).toBe(48)
+  state().setZoom(-100)
+  expect(state().zoom).toBe(2)
   state().setReferenceFromImage(new Uint8ClampedArray([255, 255, 255, 255]), 1, 1, 'https://example.test/reference')
   expect(state().referenceOverlay?.draftPixels).toBeInstanceOf(Uint8Array)
   expect(state().referenceOverlay?.draftPixels?.length).toBe(project.assets[0].width * project.assets[0].height)

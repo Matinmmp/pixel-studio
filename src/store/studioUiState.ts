@@ -1,7 +1,7 @@
 import type { StateCreator } from 'zustand'
 import { flattenRamps } from '../core/palette'
 import { mapRgbaToPalette } from '../core/reference'
-import type { Point } from '../core/types'
+import type { Point, Region } from '../core/types'
 import type { StudioState } from './useStudioStore'
 
 export type StudioTool = 'pencil' | 'eraser' | 'bucket' | 'line' | 'rect' | 'circle' | 'eyedropper' | 'marquee'
@@ -27,6 +27,7 @@ export interface StudioUiState {
   setActiveColorIndex(index: number): void
   setZoom(zoom: number): void
   setPan(pan: Point): void
+  setSelectionBox(box: Region | null): void
   setShowGrid(show: boolean): void
   setSymmetry(symmetry: StudioSymmetry): void
   setOnionSkin(show: boolean): void
@@ -49,8 +50,9 @@ export const createStudioUi: StateCreator<StudioState, [['zustand/immer', never]
     const ramps = get().project?.styleContract.ramps
     if (Number.isInteger(activeColorIndex) && ramps && flattenRamps(ramps).colors[activeColorIndex]) set({ activeColorIndex })
   },
-  setZoom: zoom => { if (Number.isFinite(zoom)) set({ zoom: Math.max(0.25, Math.min(64, zoom)) }) },
+  setZoom: zoom => { if (Number.isFinite(zoom)) set({ zoom: Math.max(2, Math.min(48, zoom)) }) },
   setPan: pan => { if (Number.isFinite(pan.x) && Number.isFinite(pan.y)) set({ pan }) },
+  setSelectionBox: selectionBox => set({ selectionBox }),
   setShowGrid: showGrid => set({ showGrid }),
   setSymmetry: symmetry => set({ symmetry }),
   setOnionSkin: onionSkin => set({ onionSkin }),

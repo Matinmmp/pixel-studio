@@ -8,7 +8,7 @@ export function ViewportControls() {
   const { t } = useTranslation()
   const s = useStudioStore()
   const fit = () => {
-    const viewport = document.querySelector('[data-studio-viewport]')
+    const viewport = document.querySelector('[data-canvas-stage]')
     const asset = s.project?.assets.find(item => item.id === s.activeAssetId)
     if (!viewport || !asset) return
     s.setZoom(Math.min((viewport.clientWidth - 64) / asset.width, (viewport.clientHeight - 64) / asset.height))
@@ -19,7 +19,7 @@ export function ViewportControls() {
       <button className="studio-icon" aria-label={t('zoomOut')} title={t('zoomOut')} onClick={() => s.setZoom(s.zoom / 1.25)}><Minus size={16} /></button>
       <output className="zoom-value" dir="ltr" aria-live="polite">{Math.round(s.zoom * 100)}%</output>
       <button className="studio-icon" aria-label={t('zoomIn')} title={t('zoomIn')} onClick={() => s.setZoom(s.zoom * 1.25)}><Plus size={16} /></button>
-      <button className="studio-button" onClick={() => { s.setZoom(1); s.setPan({ x: 0, y: 0 }) }}>{t('actualSize')}</button>
+      <button className="studio-button" onClick={() => { s.setZoom(2); s.setPan({ x: 0, y: 0 }) }}>{t('actualSize')}</button>
       <button className="studio-button" onClick={fit} disabled={!s.activeAssetId}>{t('fit')}</button>
       <HelpTooltip helpKey="helpZoom" />
     </div>
