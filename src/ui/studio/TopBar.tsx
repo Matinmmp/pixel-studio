@@ -1,15 +1,18 @@
 import { useState } from 'react'
-import { ArrowLeft, BookOpen, Hexagon, Radio, Redo2, Undo2 } from 'lucide-react'
+import { ArrowLeft, BookOpen, Download, Hexagon, Radio, Redo2, Undo2 } from 'lucide-react'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
 import { AgentModal } from '../components/AgentModal'
 import { ReferenceControls } from './ReferenceControls'
 import { ViewportControls } from './ViewportControls'
+import { ProjectImportButton } from '../components/ProjectImportButton'
+import { ExportModal } from './export/ExportModal'
 
 export function TopBar() {
   const { t, language, setLanguage } = useTranslation()
   const s = useStudioStore()
   const [showAgent, setShowAgent] = useState(false)
+  const [showExport, setShowExport] = useState(false)
   return <>
     <header className="studio-topbar h-13">
       <div className="toolbar-group studio-project-heading">
@@ -24,6 +27,10 @@ export function TopBar() {
       </div>
       <ViewportControls />
       <ReferenceControls />
+      <div className="toolbar-group export-actions">
+        <ProjectImportButton studio />
+        <button className="studio-button primary" disabled={!s.project} onClick={() => { s.setIsPlaying(false); setShowExport(true) }}><Download size={16} />{t('export')}</button>
+      </div>
       <div className="studio-global-actions">
         <div className="language-toggle" role="group" aria-label={t('languageLabel')} dir="ltr">
           <button aria-pressed={language === 'en'} className={language === 'en' ? 'selected' : ''} onClick={() => setLanguage('en')}>EN</button>
@@ -34,5 +41,6 @@ export function TopBar() {
       </div>
     </header>
     <AgentModal open={showAgent} onClose={() => setShowAgent(false)} />
+    {showExport && s.project && <ExportModal onClose={() => setShowExport(false)} />}
   </>
 }

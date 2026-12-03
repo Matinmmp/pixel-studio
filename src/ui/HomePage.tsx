@@ -3,6 +3,7 @@ import { GlobalHeader } from './components/GlobalHeader'
 import { SavedProjects } from './SavedProjects'
 import { useStudioStore } from '../store/useStudioStore'
 import { useTranslation } from '../i18n'
+import { ProjectImportButton } from './components/ProjectImportButton'
 
 const features = [
   { icon: Layers3, key: 'capabilityHierarchy', number: '01' },
@@ -20,7 +21,7 @@ export function HomePage() {
       <main>
         <section className="hero-section">
           <div className="hero-copy"><p className="eyebrow"><span className="live-dot" />{t('heroEyebrow')}</p><h1>{t('heroTitle')}</h1><p className="hero-body">{t('heroBody')}</p>
-            <div className="hero-actions"><button className="button button-primary button-large" onClick={() => setView('wizard')}>{t('startCreating')} <ArrowRight size={17} /></button><button className="button button-quiet" onClick={() => setView('docs')}>{t('viewDocs')}</button></div>
+            <div className="hero-actions"><button className="button button-primary button-large" onClick={() => setView('wizard')}>{t('newProject')} <ArrowRight size={17} /></button><ProjectImportButton /><button className="button button-quiet" onClick={() => setView('docs')}>{t('viewDocs')}</button></div>
             <div className="hero-footnote"><Sparkles size={14} /><span>{t('heroFootnote')}</span></div>
           </div>
           <div className="hero-art" aria-hidden="true"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" /><div className="art-island"><span /><i /><b /></div><div className="art-spark spark-a">✦</div><div className="art-spark spark-b">✧</div><div className="art-label">{t('styleStudy')}</div></div>

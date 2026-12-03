@@ -1,7 +1,7 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-Phase 1 — Milestone 4A Complete (Animation Timeline, Multi-Clip Manager & Live Playback)
+Phase 1 — Milestone 4B Complete (On-Demand Export & Portable Project Archives)
 Last verified: December 3, 2026.
 
 ## Completed
@@ -17,7 +17,7 @@ Last verified: December 3, 2026.
 - [x] Immutable raster operations, locked-layer enforcement, exact inverse patches, and bounded shared Undo/Redo
 - [x] Raster primitives, even/odd symmetry, selective outline, region shifting, and visible-layer compositing
 - [x] Four advisory linter rules, absolute ASCII ROI rulers/legend pages, and nearest-neighbor RGBA reference mapping
-- [x] Fifteen focused Vitest suites, each under 150 lines; 229 passing tests
+- [x] Seventeen focused Vitest suites, each under 150 lines; 258 passing tests
 - [x] ES-only core type boundary and production TypeScript/Vite build
 - [x] Permanent Small Atomic Edits (Anti-Timeout) rule in `AGENTS.md`, mirrored in `CLAUDE.md`
 - [x] IndexedDB project persistence with native structured-clone `Uint8Array` buffers and Zustand + Immer command/history store
@@ -47,6 +47,12 @@ Last verified: December 3, 2026.
 - [x] Volatile playback state, fractional-time requestAnimationFrame clock, 1..60 FPS, loop/non-loop behavior, previous/next stepping, and guarded Enter shortcut
 - [x] Playback pauses on asset/clip/manual-frame changes, drawing, history, and navigation; layer targets remain valid as frames advance
 - [x] Stable canvas viewport across animation frames, cancellation of gestures on frame/layer changes, and portalled timeline help above scrollable controls
+- [x] Disposable canvas PNG exports at 1x/2x/4x/8x with smoothing disabled, exact transparency, palette alpha, and visible-layer opacity compositing
+- [x] Active-clip horizontal and full-asset row sprite sheets with scaled frame rectangles, FPS/loop metadata, original dimensions and fractional pivot
+- [x] fflate clip-folder ZIPs with numbered PNGs, root animation_meta.json, Unicode filenames, and safe unique paths
+- [x] Versioned formatted .pxproj JSON with compact Base64 only at the file boundary, strict schema/reference/palette validation, and exact native Uint8Array restoration
+- [x] Bilingual Studio Export modal with five formats, live canvas previews, scale/help controls, and immediate downloads; project backups disable scale
+- [x] Shared Home/Studio .pxproj import saves a fresh project identity, protects existing projects, and opens Studio with reset history/playback
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -63,6 +69,9 @@ Last verified: December 3, 2026.
 - `src/ui/studio/`: StudioWorkspace, TopBar and viewport/reference controls, recursive ProjectTree and asset dialog, ToolsPanel, PaletteRampsPanel, and LayersPanel
 - `src/ui/studio/canvas/`: PixelCanvas, canvasRenderer, canvasBuffer, canvasOverlays, canvasGeometry, canvasCommands, and small interaction/navigation/paint hooks
 - `src/ui/studio/timeline/`: TimelinePanel, clip/transport/pivot controls, frame toolbar/thumbnails, bounded numeric fields, and playback clock/timer
+- `src/ui/studio/export/`: exportEngine, disposable exportCanvas, exportLayout metadata/paths, exportDownload, ExportModal and ExportPreview
+- `src/ui/studio/export/projectArchive.ts`, `archiveShape.ts`: validated Base64 archive boundary and schema-only portable project shape
+- `src/ui/components/ProjectImportButton.tsx`: shared Home/Studio file picker, validation, indexed save and navigation
 - `src/ui/wizard/`: two wizard tabs, shared controls, reference extraction, palette/preview panel, and wizard container
 - `src/styles/`: small focused dark-theme base, shared components, Homepage, wizard, Docs, and Studio layout/panel styles
 - `src/core/__tests__/core.test.ts`, `palette-presets.test.ts`, `presets.test.ts`: schema, quantization, stable palette allocations, and all 21 presets
@@ -72,11 +81,12 @@ Last verified: December 3, 2026.
 - `src/store/__tests__/studio.test.ts`: command/history, stable palette, volatile references, indexed saves, and cross-project save isolation
 - `src/store/__tests__/playback.test.ts`, `src/ui/studio/timeline/__tests__/playbackClock.test.ts`: playback boundaries, valid selection, immutable clones/history/persistence, fractional timing, delayed callbacks, and FPS bounds
 - `src/ui/studio/canvas/__tests__/`: RGBA/opacity/onion/ghost/recolor, fractional viewport geometry, and JSON command/preview/history/sampling regression suites
-- `vitest.config.ts`: Node test environment scoped to core, store, and pure canvas helpers
+- `src/ui/studio/export/__tests__/`: rectangular/128px byte round trips, stable palette slots, malformed archive rejection, sheet coordinates and safe filenames
+- `vitest.config.ts`: Node test environment scoped to core, store, canvas/timeline helpers, and export/archive logic
 
 ## Verification
 - `npm ls vitest --depth=0`: Vitest 5.1.2 installed and declared in devDependencies
-- `npx vitest run`: 15 files, 229 tests passing
+- `npx vitest run`: 17 files, 258 tests passing
 - `npm run build`: ES-only core check, application TypeScript check, and production Vite bundle passing
 - `npm run lint`: passing
 - Playwright: English default `en/ltr`; Persian `fa/rtl` and Vazirmatn verified on Home, Wizard, Docs, and Studio; all 21 presets, 128 option, six help buttons, live color preview, and MCP modal verified with no console errors
@@ -98,10 +108,16 @@ Last verified: December 3, 2026.
 - Milestone 4A Playwright: 60 FPS retained one full-size canvas through 90 animation callbacks with no 1x1 buffers; switching frames cancelled pencil/marquee gestures without committing stale pixels or carrying selections
 - Milestone 4A Playwright: EN/LTR and FA/RTL controls, physical LTR frames, six unclipped help tooltips, and 760/1024/1440px layouts verified without page overflow; zero runtime console errors after clean navigation
 - Milestone 4A Playwright: independent 128x8 thumbnail dimensions preserved; IndexedDB reload restored the exact project including clips, frame bytes, FPS and pivot as native Uint8Array buffers, with playback/history reset
+- Milestone 4B Playwright: all four scales produced exact preview dimensions with smoothing disabled; downloaded 4x PNG decoded to crisp blocks, transparent pixels, 128 alpha, and exact half-opacity red/blue blending
+- Milestone 4B Playwright: downloaded active/full sheets preserved uneven clip rows, scaled coordinates, FPS/loop, 64.5px pivot, and transparent unused cells; non-first active clip rendered correctly
+- Milestone 4B Playwright: downloaded ZIP contained Hero/idle/idle_00.png, idle_01.png, Hero/walk/walk_00.png and root animation_meta.json; every PNG decoded at 256x16 for 2x
+- Milestone 4B Playwright: downloaded .pxproj imported from Home and Studio; all assets, frames, bytes, dimensions and palette slots 1/7/100/255 matched in memory and IndexedDB, including after reload
+- Milestone 4B Playwright: backups disabled scale, imports received fresh IDs and reset history/playback; invalid files showed translated errors without changing active/saved projects
+- Milestone 4B Playwright: EN/LTR and FA/RTL, centered modal at 760/1024/1440px, directional help, downloads and previews verified; zero runtime console errors after clean navigation
 - Every new or edited source/config/documentation file remains below 180 lines; browser verification artifacts stay local in ignored `.playwright-mcp/`
 
 ## Next Milestone
-Milestone 4B: Export Pipeline. Implement on-demand PNG/sprite-sheet/ZIP exports and indexed `.pxproj` archives with byte/palette/dimension round trips. Keep EN/FA coverage, exact palette indices, and command-backed edits.
+Milestone 5: MCP Server, Live WebSocket Bridge & Playwright QA. Add the local headless MCP server, dual-actor command synchronization and inspection tools, then complete end-to-end QA. Final bilingual Docs + Screenshots follow Milestone 5.
 
 ## Open Bugs / Notes
-- No known Milestone 4A blockers. Export, MCP bridge, and final documentation remain in their scheduled milestones. Canvas zoom is 2x..48x; UI playback is 1..60 FPS. Browser verification artifacts remain ignored in `.playwright-mcp/`.
+- No known Milestone 4B blockers. Sprite sheets download PNG and JSON separately; browsers may request permission for multiple downloads. Oversized sheets offer a translated error; reduce scale or use frame-folder ZIP. Canvas zoom is 2x..48x; UI playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.

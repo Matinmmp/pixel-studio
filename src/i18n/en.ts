@@ -82,6 +82,20 @@ const en = {
   helpLoop: 'Repeat from the first frame. When off, playback stops on the last frame; Play starts it again from the beginning.',
   helpPivotEditor: 'Set the asset origin in pixel coordinates, shared by all clips. X runs left to right and Y top to bottom. Bottom-Center uses width ÷ 2 and height.',
   helpFrames: 'Add a blank frame or duplicate the selected frame with independent layers. Move left/right to change playback order. Keep at least one frame.',
+  export: 'Export', exportTitle: 'Export artwork', exportFormat: 'Format', exportScale: 'Scale', download: 'Download',
+  formatFrame: 'Current Frame (PNG)', formatClip: 'Active Clip Sprite Sheet (PNG + JSON)',
+  formatSheet: 'Full Asset Sprite Sheet (PNG + JSON)', formatZip: 'Full Asset Folder ZIP (.zip)', formatProject: 'Project Backup (.pxproj)',
+  exportPreview: 'Export preview', exporting: 'Exporting…', downloadStarted: 'Download started.',
+  exportError: 'Unable to export. Try a smaller scale or the folder ZIP.', exportPreviewError: 'Preview unavailable. Try a smaller scale.',
+  helpExportFormat: 'Export the selected frame, the active clip, or every clip in the selected asset. Project Backup includes all assets, indexed layers and palette settings.',
+  helpExportScale: 'Enlarge each pixel by exactly 1, 2, 4 or 8 with no smoothing. Metadata rectangles use scaled PNG pixels; dimensions and pivot use original pixels. Project backups keep original data.',
+  frameDownloadHint: 'Transparent PNG of the selected frame with visible layers and their opacity.',
+  sheetDownloadHint: 'Downloads a PNG and animation_meta.json. Each clip occupies one row; frames run left to right. Allow multiple downloads if prompted by your browser.',
+  zipDownloadHint: 'One ZIP with a folder per clip, numbered PNG frames and animation_meta.json at the root. Preview shows the selected frame.',
+  projectBackupHint: 'All project assets, clips, layers and palette indices in a portable .pxproj file. Scale does not apply.',
+  importProject: 'Import .pxproj', importFile: 'Choose a .pxproj project', importing: 'Importing…',
+  importError: 'Unable to import this project. Choose a valid .pxproj backup and try again.',
+  helpImportProject: 'Open a .pxproj backup as a new saved project. Indexed pixel bytes, dimensions, clips and palette allocations are preserved. Existing saved projects stay available.',
 } as const
 
 export default en

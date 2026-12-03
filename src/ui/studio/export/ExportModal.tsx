@@ -1,0 +1,54 @@
+import { useMemo, useState } from 'react'
+import { Download } from 'lucide-react'
+import { flattenRamps } from '../../../core/palette'
+import { useTranslation, type TranslationKey } from '../../../i18n'
+import { useStudioStore } from '../../../store/useStudioStore'
+import { HelpTooltip } from '../../components/HelpTooltip'
+import { StudioDialog } from '../StudioDialog'
+import { ExportPreview } from './ExportPreview'
+import { downloadExport, EXPORT_FORMATS, type ExportFormat } from './exportDownload'
+import { EXPORT_SCALES, type ExportScale } from './exportLayout'
+
+const labels: Record<ExportFormat, TranslationKey> = {
+  frame: 'formatFrame', clip: 'formatClip', sheet: 'formatSheet', zip: 'formatZip', project: 'formatProject',
+}
+
+export function ExportModal({ onClose }: { onClose(): void }) {
+  const { t } = useTranslation()
+  const s = useStudioStore()
+  const project = s.project!
+  const asset = project.assets.find(item => item.id === s.activeAssetId)
+  const [format, setFormat] = useState<ExportFormat>(asset ? 'frame' : 'project')
+  const [scale, setScale] = useState<ExportScale>(1)
+  const [status, setStatus] = useState<'idle' | 'busy' | 'done' | 'error'>('idle')
+  const palette = useMemo(() => flattenRamps(project.styleContract.ramps), [project.styleContract.ramps])
+  const request = { project, asset, clipId: s.activeClipId, frameIndex: s.activeFrameIndex, palette, scale, format }
+  const busy = status === 'busy'
+  return <StudioDialog title={t('exportTitle')} onClose={onClose}>
+    <form className="studio-form export-form" onSubmit={event => {
+      event.preventDefault()
+      if (busy) return
+      setStatus('busy')
+      void downloadExport(request).then(() => setStatus('done')).catch(() => setStatus('error'))
+    }}>
+      <div className="field-group">
+        <div className="export-field-label"><label htmlFor="export-format">{t('exportFormat')}</label><HelpTooltip helpKey="helpExportFormat" /></div>
+        <select id="export-format" value={format} disabled={busy} onChange={event => { setFormat(event.target.value as ExportFormat); setStatus('idle') }}>
+          {EXPORT_FORMATS.map(value => <option key={value} value={value} disabled={!asset && value !== 'project'}>{t(labels[value])}</option>)}
+        </select>
+      </div>
+      <div className="field-group">
+        <div className="export-field-label"><label htmlFor="export-scale">{t('exportScale')}</label><HelpTooltip helpKey="helpExportScale" /></div>
+        <select id="export-scale" dir="ltr" value={scale} disabled={busy || format === 'project'} onChange={event => { setScale(Number(event.target.value) as ExportScale); setStatus('idle') }}>
+          {EXPORT_SCALES.map(value => <option key={value} value={value}>{value}x</option>)}
+        </select>
+      </div>
+      <ExportPreview {...request} />
+      <p className="export-note">{t(format === 'clip' || format === 'sheet' ? 'sheetDownloadHint' : format === 'zip' ? 'zipDownloadHint' : format === 'project' ? 'projectBackupHint' : 'frameDownloadHint')}</p>
+      {status === 'error' && <p className="export-error" role="alert">{t('exportError')}</p>}
+      <div className="export-status" role="status">{status === 'done' ? t('downloadStarted') : busy ? t('exporting') : ''}</div>
+      <footer><button type="button" className="studio-button" onClick={onClose}>{t('close')}</button>
+        <button className="studio-button primary" disabled={busy || (!asset && format !== 'project')}><Download size={16} />{t(busy ? 'exporting' : 'download')}</button></footer>
+    </form>
+  </StudioDialog>
+}

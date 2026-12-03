@@ -12,7 +12,7 @@ Project -> Folders / Assets -> Clips -> Frames -> Layers.
 - Clip: `id`, `name`, positive `fps`, `loop`, `frames`; static assets start with a default clip and one frame.
 - Frame: `id`, ordered `layers` (bottom to top).
 - Layer: `id`, `name`, `visible`, `opacity` in `0..1`, `locked`, `pixels: Uint8Array` of exactly `width * height` bytes. Index `0` is transparent, `1..255` references the project palette.
-- JSON command/archive boundaries serialize pixel bytes to number arrays and hydrate them back into `Uint8Array`. Never store PNG/WebP/Base64 in project state or IndexedDB.
+- JSON commands serialize pixel bytes to number arrays; portable `.pxproj` files use compact Base64 pixel strings. Both hydrate native `Uint8Array` buffers. Never store PNG/WebP/Base64 in project state or IndexedDB.
 
 ## 2. Live Style Contract and Palette
 
@@ -58,7 +58,9 @@ Zustand + Immer connects commands to selection and project state. IndexedDB (`id
 
 React/Vite/TypeScript/Tailwind/Lucide provide the workspace. Canvas 2D resolves the active palette on every redraw using RGBA `ImageData` and disables image smoothing. The workspace includes folder/assets, tools, layers, editable ramps, zoom/pan/grid/symmetry/pivot, onion skin, and volatile references.
 
-The timeline manages clips, frames, FPS, playback, cloning, and reordering. Encode PNG only on export. Use `fflate` for sprite sheets + metadata, clip-grouped ZIP (`<asset>/<clip>/<clip>_00.png`), and `.pxproj` JSON archives. Archive round trips preserve indexed bytes and palette allocations.
+The timeline manages clips, frames, FPS, playback, cloning, and reordering. Export uses disposable canvases with smoothing disabled at 1x/2x/4x/8x, including layer opacity and palette alpha. PNG encoding happens only on download; live export previews remain canvases. Active clips pack horizontally; full assets pack clips as rows, leaving unused cells transparent. `animation_meta.json` records scaled PNG rectangles, original dimensions/pivot, FPS and loop settings.
+
+`fflate` bundles clip-grouped PNGs (`<asset>/<clip>/<clip>_00.png`) and root metadata into ZIPs. Filenames preserve Unicode and avoid unsafe paths/collisions. Versioned `.pxproj` JSON archives use Base64 only at the file boundary; validated imports restore native index buffers and retain palette allocations. Home/Studio imports receive fresh project identities, save directly through IndexedDB, and open with reset history/playback.
 
 ## 7. MCP and Live Bridge
 
