@@ -1,0 +1,37 @@
+import { ArrowDown, ArrowRight, Bot, Braces, Layers3, Palette, Sparkles } from 'lucide-react'
+import { GlobalHeader } from './components/GlobalHeader'
+import { SavedProjects } from './SavedProjects'
+import { useStudioStore } from '../store/useStudioStore'
+import { useTranslation } from '../i18n'
+
+const features = [
+  { icon: Layers3, key: 'capabilityHierarchy', number: '01' },
+  { icon: Palette, key: 'capabilityPalette', number: '02' },
+  { icon: Braces, key: 'capabilityStyle', number: '03' },
+  { icon: Bot, key: 'capabilityAgents', number: '04' },
+] as const
+
+export function HomePage() {
+  const { t } = useTranslation()
+  const setView = useStudioStore(state => state.setView)
+  return (
+    <div className="app-page home-page">
+      <GlobalHeader />
+      <main>
+        <section className="hero-section">
+          <div className="hero-copy"><p className="eyebrow"><span className="live-dot" />{t('heroEyebrow')}</p><h1>{t('heroTitle')}</h1><p className="hero-body">{t('heroBody')}</p>
+            <div className="hero-actions"><button className="button button-primary button-large" onClick={() => setView('wizard')}>{t('startCreating')} <ArrowRight size={17} /></button><button className="button button-quiet" onClick={() => setView('docs')}>{t('viewDocs')}</button></div>
+            <div className="hero-footnote"><Sparkles size={14} /><span>{t('heroFootnote')}</span></div>
+          </div>
+          <div className="hero-art" aria-hidden="true"><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><div className="art-sun" /><div className="art-island"><span /><i /><b /></div><div className="art-spark spark-a">✦</div><div className="art-spark spark-b">✧</div><div className="art-label">{t('styleStudy')}</div></div>
+          <a className="scroll-cue" href="#capabilities"><ArrowDown size={14} />{t('scrollExplore')}</a>
+        </section>
+        <section className="capabilities-section" id="capabilities"><div className="section-heading"><div><p className="eyebrow">{t('toolsEyebrow')}</p><h2>{t('capabilities')}</h2></div><span className="section-index">01 — 04</span></div>
+          <div className="feature-grid">{features.map(({ icon: Icon, key, number }) => <article className="feature-card" key={key}><div className="feature-top"><span className="feature-icon"><Icon size={18} /></span><span className="feature-number">{number}</span></div><h3>{t(key)}</h3><span className="feature-line" /></article>)}</div>
+        </section>
+        <SavedProjects />
+      </main>
+      <footer className="site-footer"><span>{t('brand')} <i>·</i> {t('footerTagline')}</span><span>{t('footerIndex')}</span></footer>
+    </div>
+  )
+}

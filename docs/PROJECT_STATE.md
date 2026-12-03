@@ -1,7 +1,7 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-Phase 1 — Milestone 1 (Headless Core Complete)
+Phase 1 — Milestone 2 (Store, i18n, Homepage, Docs Shell & Style Wizard Complete)
 Last verified: December 3, 2026.
 
 ## Completed
@@ -20,6 +20,14 @@ Last verified: December 3, 2026.
 - [x] Nine focused Vitest suites, each under 150 lines; 203 passing tests
 - [x] ES-only core type boundary and production TypeScript/Vite build
 - [x] Permanent Small Atomic Edits (Anti-Timeout) rule in `AGENTS.md`, mirrored in `CLAUDE.md`
+- [x] IndexedDB project persistence with native structured-clone `Uint8Array` buffers and Zustand + Immer command/history store
+- [x] Starter project creation with `icons`, `environment`, `characters`, a tile-sized asset, `idle` clip, and blank layer
+- [x] Persisted EN/FA language selection, RTL/LTR document direction, and Inter/Vazirmatn typography
+- [x] Shared bilingual Global Header, MCP connection information modal, and directional help tooltips
+- [x] Dark bilingual Homepage with capability cards and open/delete Saved Projects; bilingual Docs shell
+- [x] Two-tab AI Agent/Manual Style Wizard with 21 searchable presets, reference palette extraction, contract controls, stable ramp editing, and deterministic live preview
+- [x] Bilingual temporary Studio shell with Style Contract summary and global undo/redo keyboard shortcuts
+- [x] Tailwind CSS v4 Vite plugin and CSS import configured; loaded Inter, Vazirmatn, and JetBrains Mono fonts
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -28,6 +36,11 @@ Last verified: December 3, 2026.
 - `src/core/command-bus.ts`: validated mutations, inverse patches, and shared history
 - `src/core/dsl.ts`: pure indexed raster operations and compositing
 - `src/core/linter.ts`, `src/core/ascii.ts`, `src/core/reference.ts`: agent inspection and reference preprocessing
+- `src/store/db.ts`, `src/store/useStudioStore.ts`: IndexedDB project persistence and command/history-backed app store
+- `src/i18n/en.ts`, `src/i18n/fa.ts`, `src/i18n/index.ts`: typed bilingual dictionaries, locale persistence, and RTL/font synchronization
+- `src/ui/`: Global Header, Home, Docs, Saved Projects, temporary Studio shell, tooltips, and AI connection modal
+- `src/ui/wizard/`: two wizard tabs, shared controls, reference extraction, palette/preview panel, and wizard container
+- `src/styles/`: small focused dark-theme base, shared components, Homepage, wizard, and Docs/Studio styles
 - `src/core/__tests__/core.test.ts`, `palette-presets.test.ts`, `presets.test.ts`: schema, quantization, stable palette allocations, and all 21 presets
 - `src/core/__tests__/dsl.test.ts`, `regions.test.ts`, `dsl-linter.test.ts`: exact raster coverage, symmetry, region transforms, compositing, and diagnostics
 - `src/core/__tests__/command-bus.test.ts`, `command-validation.test.ts`, `agent-tools.test.ts`: structural/drawing inverses, invalid command isolation, multi-asset recolor history, all 255 ASCII indices, and 128px reference mapping; `fixtures.ts` supplies shared data
@@ -39,10 +52,12 @@ Last verified: December 3, 2026.
 - `npx vitest run`: 9 files, 203 tests passing
 - `npm run build`: ES-only core check, application TypeScript check, and production Vite bundle passing
 - `npm run lint`: passing
+- Playwright: English default `en/ltr`; Persian `fa/rtl` and Vazirmatn verified on Home, Wizard, Docs, and Studio; all 21 presets, 128 option, six help buttons, live color preview, and MCP modal verified with no console errors
+- Playwright + IndexedDB: created and reopened a 128×128 project after reload; confirmed three starter folders, `idle` clip, and a 16,384-byte `Uint8Array` layer
 - Preset preview buffers explicitly use `Uint8Array` annotations to match raster return types
 
 ## Next Milestone
-Milestone 2: command-integrated store and indexed persistence; shared EN/FA i18n; dark Homepage and Docs shell; two-tab project/style wizard with live previews. Follow `docs/ROADMAP.md` and track implementation tasks in Beads.
+Milestone 3: Studio Canvas & Live Palette Workspace. Implement the virtual folder/asset tree, canvas rendering, editing tools, layer controls, live palette editing, zoom/pan/grid, symmetry, pivot, onion skin, and volatile reference overlay. Keep all mutations on the command bus and continue EN/FA coverage.
 
 ## Open Bugs / Notes
-- No known Milestone 1 blockers. UI, animation/export, MCP bridge, and final documentation remain in their scheduled milestones.
+- No known Milestone 2 blockers. Animation/export, MCP bridge, and final documentation remain in their scheduled milestones.
