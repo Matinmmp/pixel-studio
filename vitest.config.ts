@@ -1,5 +1,12 @@
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  test: { environment: 'node', include: ['src/{core,store}/__tests__/**/*.test.ts', 'src/ui/studio/{canvas,timeline,export}/__tests__/**/*.test.ts'] },
+  test: {
+    environment: 'node',
+    include: [
+      'src/{core,store}/__tests__/**/*.test.ts',
+      'src/ui/studio/{canvas,timeline,export}/__tests__/**/*.test.ts',
+      'mcp-server/src/__tests__/**/*.test.ts',
+    ],
+  },
 })

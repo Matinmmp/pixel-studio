@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -p tsconfig.core.json && tsc -b && vite build",
     "test": "vitest run",
+    "mcp:build": "npm --prefix mcp-server run build",
+    "mcp:start": "node mcp-server/dist/index.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
