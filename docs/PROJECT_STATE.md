@@ -1,7 +1,7 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-**Phase 1 (Milestones 1–5), Patch 1 and Patch 2A Complete** — including live browser/MCP integration, unified wizard, four-client MCP setup, configurable bridge and Vazirmatn coverage. Patch 2A adds the bilingual desktop menu bar, persisted dock layout, shortcuts dialog and compact quick toolbar.
+**Phase 1 (Milestones 1–5), Patch 1 and Patches 2A–2B Complete** — including live browser/MCP integration, unified wizard, four-client MCP setup, configurable bridge and Vazirmatn coverage. Patch 2B adds resizable, tabbed, drag-and-drop docks atop Patch 2A's persisted bilingual workspace controls.
 Last verified: December 3, 2026.
 
 ## Completed
@@ -69,6 +69,7 @@ Last verified: December 3, 2026.
 - [x] Persisted `pixel_studio_layout_v1` workspace: dock tabs, panel visibility/focus, moves, pointer/keyboard resizing, validated hydration, default/focus/animation presets and reset
 - [x] Awaited IndexedDB Save Now / Ctrl+S with saved/error toast; Ctrl+E and shared export/agent/shortcuts dialogs; 100% zoom and guarded canvas/playback shortcuts
 - [x] Uncluttered 44px quick toolbar with project badge, history, viewport/reference actions, export, language and MCP status; inline toolbar help icons removed
+- [x] Patch 2B: icon-labeled panel registry, RTL-aware pointer/keyboard splitters, tab close/move controls, native drag-and-drop docking, collapsed-zone drop strips, and canvas auto-expansion
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -85,7 +86,8 @@ Last verified: December 3, 2026.
 - `src/ui/`: Global Header, Home, Docs with return-to-Studio navigation, Saved Projects, tooltips, and AI connection modal
 - `src/ui/studio/`: StudioWorkspace, TopBar and viewport/reference controls, recursive ProjectTree and asset dialog, ToolsPanel, PaletteRampsPanel, and LayersPanel
 - `src/ui/studio/MenuBar.tsx`, `MenuDropdown.tsx`, `studioMenus.ts`, `useStudioActions.ts`, `ShortcutsModal.tsx`: desktop menus, shared modal/navigation actions, immediate saves and shortcuts
-- `src/ui/studio/DockZone.tsx`, `DockResizeHandle.tsx`, `panelLabels.ts`, `studioViewport.ts`: panel tabs/moves/resizing and shared fit/100% viewport actions; `studio-menu.css` / `studio-docks.css` style them
+- `src/ui/studio/layout/`: panel registry, tabbed drop-aware dock zones, and RTL-aware resize handles; `useLayoutStore.ts` / `layoutState.ts` persist and validate dock state
+- `src/ui/studio/MenuBar.tsx`, `studioMenus.ts`, `panelLabels.ts`, `studioViewport.ts`: bilingual window actions, dock labels, and shared fit/100% viewport actions; `studio-menu.css` / `studio-docks.css` style them
 - `src/ui/studio/canvas/`: PixelCanvas, canvasRenderer, canvasBuffer, canvasOverlays, canvasGeometry, canvasCommands, and small interaction/navigation/paint hooks
 - `src/ui/studio/timeline/`: TimelinePanel, clip/transport/pivot controls, frame toolbar/thumbnails, bounded numeric fields, and playback clock/timer
 - `src/ui/studio/export/`: exportEngine, disposable exportCanvas, exportLayout metadata/paths, exportDownload, ExportModal and ExportPreview
@@ -155,9 +157,10 @@ Last verified: December 3, 2026.
 - Patch 2A quality gates: 27 Vitest files / 329 tests, lint and production build pass; layout and immediate-save regressions included
 - Patch 2A Playwright: EN/LTR and FA/RTL at 1280×720 and 1440×900; all five menus, hover/keyboard/Escape/outside dismissal, checkmarks, presets, exact IndexedDB saves/toasts, export and shortcuts dialogs pass
 - Patch 2A Playwright: panel moves, pointer/keyboard resizing, layout persistence after reload, reference-loaded toolbar, selection clear, dialog shortcut guards, Docs/Wizard/Home/Close navigation verified in both languages; zero console errors and no toolbar/page overflow
+- Patch 2B: 27 Vitest files / 329 tests, lint and production build pass; Playwright verified EN/LTR and FA/RTL tabs, dock move menu and HTML drag/drop (including empty zones), timeline close/reopen, Focus Canvas/Reset Layout, all three resize directions, localStorage reload persistence, and zero console errors
 
 ## Next Pass
-**Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2A menus and dock controls. Phase 2 remains outside the current scope.
+**Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2B dock controls. Phase 2 remains outside the current scope.
 
 ## Open Bugs / Notes
 - No known Phase 1 blockers. The local MCP server owns loopback port 43110; the newest browser tab owns RPC, and disconnected sessions retain manual access. Sprite sheets download PNG and JSON separately; oversized sheets offer a translated error. Canvas zoom is 1x..48x; playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.
