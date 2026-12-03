@@ -1,0 +1,28 @@
+.studio-body { overflow: hidden; }
+.studio-body > .studio-viewport { min-width: 0; overflow: hidden; }
+.studio-dock { position: relative; display: flex; flex: 0 0 auto; flex-direction: column; min-width: 0; min-height: 0; background: #11151e; }
+.studio-dock-left { border-inline-end: 1px solid #303849; }
+.studio-dock-right { border-inline-start: 1px solid #303849; }
+.studio-dock-bottom { border-top: 1px solid #303849; }
+.dock-header { display: flex; flex: 0 0 29px; align-items: stretch; min-width: 0; height: 29px; border-bottom: 1px solid #2a3241; background: #121722; }
+.dock-tabs { display: flex; flex: 1; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
+.dock-tabs > button { min-width: 0; flex: 0 1 auto; overflow: hidden; border: 0; border-inline-end: 1px solid #262e3c; border-top: 1px solid transparent; padding: 4px 10px; color: #7788a0; background: #10141d; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.dock-tabs > button[aria-selected="true"] { border-top-color: var(--accent); color: #c9d6e8; background: #1b2230; }
+.dock-tabs > button:hover { color: #d5e1f4; }
+.dock-header .dock-close { width: 24px; height: 28px; border-radius: 0; }
+.dock-move { flex: 0 0 26px; width: 26px; border: 0; border-radius: 0; padding: 0 3px; appearance: none; color: #8a9bb3; background: #121722; text-align: center; font-size: 16px; cursor: pointer; }
+.dock-move option { color: #c4d0e2; font-size: 13px; }
+.dock-content { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #35435a #11151e; }
+.dock-content > .project-tree { flex: 1; min-height: 240px; border: 0; }
+.dock-content > .studio-panel { min-height: min-content; border: 0; }
+.dock-content .tree-actions { flex-wrap: wrap; }
+.dock-content .tree-actions .studio-button { white-space: normal; }
+.dock-content > .timeline-panel { flex: 1 0 auto; height: 100%; min-height: 140px; border: 0; box-shadow: none; }
+.dock-content .timeline-header { flex-basis: 30px; }
+.dock-content .timeline-clip-bar { flex-basis: 38px; }
+.dock-content .help-popover { inset-inline-start: auto; inset-inline-end: 0; }
+.dock-resizer { position: absolute; z-index: 8; touch-action: none; }
+.dock-resizer-left { inset-inline-end: -3px; top: 0; bottom: 0; width: 6px; cursor: col-resize; }
+.dock-resizer-right { inset-inline-start: -3px; top: 0; bottom: 0; width: 6px; cursor: col-resize; }
+.dock-resizer-bottom { top: -3px; inset-inline: 0; height: 6px; cursor: row-resize; }
+.dock-resizer:hover, .dock-resizer:focus-visible { outline: none; background: #b6f36a50; }

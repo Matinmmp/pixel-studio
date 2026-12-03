@@ -1,7 +1,7 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-**Phase 1 (Milestones 1–5) and Phase 1 — Patch 1 Complete** — including Milestone 5B live browser/MCP integration and E2E QA. Patch 1 unifies the wizard with an optional AI toggle and preset-note preservation; adds four-client MCP configs, a configurable WebSocket bridge URL, any-Origin server support, and a global Vazirmatn font fix.
+**Phase 1 (Milestones 1–5), Patch 1 and Patch 2A Complete** — including live browser/MCP integration, unified wizard, four-client MCP setup, configurable bridge and Vazirmatn coverage. Patch 2A adds the bilingual desktop menu bar, persisted dock layout, shortcuts dialog and compact quick toolbar.
 Last verified: December 3, 2026.
 
 ## Completed
@@ -65,6 +65,10 @@ Last verified: December 3, 2026.
 - [x] Bilingual MCP connection setup with live status, Reconnect, configurable bridge URL, absolute repository path, four-client config selection, and build/config clipboard controls
 - [x] Live compiled-server Playwright QA for disconnect/reconnect, wizard previews, agent drawing/history, EN/FA, timeline playback, and real export downloads
 - [x] Root README replaced with project overview, features, local commands, quality gates, and OpenCode V2 MCP setup; server RPC documentation matches browser results
+- [x] Patch 2A: 32px desktop menus with click/hover switching, keyboard navigation, Escape/outside dismissal, EN/FA mirroring and complete File/Edit/View/Window/Help actions
+- [x] Persisted `pixel_studio_layout_v1` workspace: dock tabs, panel visibility/focus, moves, pointer/keyboard resizing, validated hydration, default/focus/animation presets and reset
+- [x] Awaited IndexedDB Save Now / Ctrl+S with saved/error toast; Ctrl+E and shared export/agent/shortcuts dialogs; 100% zoom and guarded canvas/playback shortcuts
+- [x] Uncluttered 44px quick toolbar with project badge, history, viewport/reference actions, export, language and MCP status; inline toolbar help icons removed
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -76,9 +80,12 @@ Last verified: December 3, 2026.
 - `src/store/db.ts`, `src/store/useStudioStore.ts`: IndexedDB project persistence and command/history-backed app store
 - `src/store/studioUiState.ts`, `studioSelection.ts`, `projectPersistence.ts`: volatile UI/reference slice, selection reconciliation, and per-project autosave scheduling
 - `src/store/studioPlaybackState.ts`: volatile playback, clip/frame selection, and history-free animation advancement
+- `src/store/useLayoutStore.ts`, `layoutState.ts`: persisted dock actions, panel types, defaults, size bounds and saved-layout validation
 - `src/i18n/en.ts`, `src/i18n/fa.ts`, `src/i18n/index.ts`: typed bilingual dictionaries, locale persistence, and RTL/font synchronization
 - `src/ui/`: Global Header, Home, Docs with return-to-Studio navigation, Saved Projects, tooltips, and AI connection modal
 - `src/ui/studio/`: StudioWorkspace, TopBar and viewport/reference controls, recursive ProjectTree and asset dialog, ToolsPanel, PaletteRampsPanel, and LayersPanel
+- `src/ui/studio/MenuBar.tsx`, `MenuDropdown.tsx`, `studioMenus.ts`, `useStudioActions.ts`, `ShortcutsModal.tsx`: desktop menus, shared modal/navigation actions, immediate saves and shortcuts
+- `src/ui/studio/DockZone.tsx`, `DockResizeHandle.tsx`, `panelLabels.ts`, `studioViewport.ts`: panel tabs/moves/resizing and shared fit/100% viewport actions; `studio-menu.css` / `studio-docks.css` style them
 - `src/ui/studio/canvas/`: PixelCanvas, canvasRenderer, canvasBuffer, canvasOverlays, canvasGeometry, canvasCommands, and small interaction/navigation/paint hooks
 - `src/ui/studio/timeline/`: TimelinePanel, clip/transport/pivot controls, frame toolbar/thumbnails, bounded numeric fields, and playback clock/timer
 - `src/ui/studio/export/`: exportEngine, disposable exportCanvas, exportLayout metadata/paths, exportDownload, ExportModal and ExportPreview
@@ -106,7 +113,7 @@ Last verified: December 3, 2026.
 
 ## Verification
 - `npm ls vitest --depth=0`: Vitest 5.1.2 installed and declared in devDependencies
-- `npx vitest run`: 26 files, 321 tests passing
+- `npx vitest run`: 27 files, 329 tests passing
 - `npm run build`: ES-only core check, application TypeScript check, and production Vite bundle passing
 - `npm run lint`: passing
 - Playwright: English default `en/ltr`; Persian `fa/rtl` and Vazirmatn verified on Home, Wizard, Docs, and Studio; all 21 presets, 128 option, six help buttons, live color preview, and MCP modal verified with no console errors
@@ -145,9 +152,12 @@ Last verified: December 3, 2026.
 - Milestone 5B Playwright: both locales downloaded valid 2x 64x64 PNGs, ZIPs with two frame PNGs/metadata, and .pxproj backups restoring 48 painted pixels and native Uint8Array layers; backup scale disabled
 - Milestone 5B Playwright: zero browser console errors throughout fresh-page live QA; canvas readback performance warnings came only from QA pixel inspection
 - Every new or edited source/config/documentation file remains below 180 lines; browser verification artifacts stay local in ignored `.playwright-mcp/`
+- Patch 2A quality gates: 27 Vitest files / 329 tests, lint and production build pass; layout and immediate-save regressions included
+- Patch 2A Playwright: EN/LTR and FA/RTL at 1280×720 and 1440×900; all five menus, hover/keyboard/Escape/outside dismissal, checkmarks, presets, exact IndexedDB saves/toasts, export and shortcuts dialogs pass
+- Patch 2A Playwright: panel moves, pointer/keyboard resizing, layout persistence after reload, reference-loaded toolbar, selection clear, dialog shortcut guards, Docs/Wizard/Home/Close navigation verified in both languages; zero console errors and no toolbar/page overflow
 
 ## Next Pass
-**Final Docs & Screenshots Pass**: complete bilingual user/agent documentation and capture final EN/FA Homepage, Wizard, Docs, and Studio screenshots. The five Phase 1 implementation milestones are complete; Phase 2 remains outside the current scope.
+**Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2A menus and dock controls. Phase 2 remains outside the current scope.
 
 ## Open Bugs / Notes
-- No known Phase 1 blockers. The local MCP server owns loopback port 43110; the newest browser tab owns RPC, and disconnected sessions retain manual access. Sprite sheets download PNG and JSON separately; oversized sheets offer a translated error. Canvas zoom is 2x..48x; playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.
+- No known Phase 1 blockers. The local MCP server owns loopback port 43110; the newest browser tab owns RPC, and disconnected sessions retain manual access. Sprite sheets download PNG and JSON separately; oversized sheets offer a translated error. Canvas zoom is 1x..48x; playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.

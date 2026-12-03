@@ -27,6 +27,7 @@ export function usePlaybackTimer() {
       if (event.key !== 'Enter' || event.repeat || event.isComposing || event.defaultPrevented
         || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
       const target = event.target
+      if (document.querySelector('dialog[open], [role="dialog"], [role="menu"]')) return
       if (target instanceof Element && target.closest('input, textarea, select, button, [role="textbox"], [contenteditable]:not([contenteditable="false"])')) return
       const state = useStudioStore.getState()
       if (state.activeView !== 'studio') return

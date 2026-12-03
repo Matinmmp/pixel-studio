@@ -4,6 +4,7 @@ import { flattenRamps } from '../../core/palette'
 import { STYLE_PRESETS } from '../../core/presets'
 import { loadProject, saveProject } from '../db'
 import { useStudioStore } from '../useStudioStore'
+import { saveProjectNow } from '../projectPersistence'
 
 vi.mock('../db', () => {
   const records = new Map<string, Project>()
@@ -68,7 +69,7 @@ it('maps volatile references, clamps controls, and persists only indexed project
   state().setZoom(1000); state().setPan({ x: 20, y: -5 }); state().setActiveTool('bucket')
   expect(state().zoom).toBe(48)
   state().setZoom(-100)
-  expect(state().zoom).toBe(2)
+  expect(state().zoom).toBe(1)
   state().setReferenceFromImage(new Uint8ClampedArray([255, 255, 255, 255]), 1, 1, 'https://example.test/reference')
   expect(state().referenceOverlay?.draftPixels).toBeInstanceOf(Uint8Array)
   expect(state().referenceOverlay?.draftPixels?.length).toBe(project.assets[0].width * project.assets[0].height)
@@ -96,4 +97,15 @@ it('does not cancel one project save when another project is edited', async () =
   await vi.runAllTimersAsync()
   expect((await loadProject(firstId))?.folders.some(folder => folder.id === 'first')).toBe(true)
   expect((await loadProject(secondId))?.folders.some(folder => folder.id === 'second')).toBe(true)
+})
+
+it('flushes the latest project immediately without replaying an older pending save', async () => {
+  state().dispatchCommand({ id: 'save-first', type: 'CREATE_FOLDER', actor: 'human', payload: { id: 'a', name: 'A' } })
+  state().dispatchCommand({ id: 'save-latest', type: 'CREATE_FOLDER', actor: 'human', payload: { id: 'b', name: 'B' } })
+  const calls = vi.mocked(saveProject).mock.calls.length
+  await saveProjectNow(state().project!)
+  expect(vi.mocked(saveProject).mock.calls.length).toBe(calls + 1)
+  expect((await loadProject(state().project!.id))?.folders.some(folder => folder.id === 'b')).toBe(true)
+  await vi.runAllTimersAsync()
+  expect(vi.mocked(saveProject).mock.calls.length).toBe(calls + 1)
 })

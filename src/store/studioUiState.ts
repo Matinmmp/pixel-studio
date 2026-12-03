@@ -52,7 +52,7 @@ export const createStudioUi: StateCreator<StudioState, [['zustand/immer', never]
     const ramps = get().project?.styleContract.ramps
     if (Number.isInteger(activeColorIndex) && ramps && flattenRamps(ramps).colors[activeColorIndex]) set({ activeColorIndex })
   },
-  setZoom: zoom => { if (Number.isFinite(zoom)) set({ zoom: Math.max(2, Math.min(48, zoom)) }) },
+  setZoom: zoom => { if (Number.isFinite(zoom)) set({ zoom: Math.max(1, Math.min(48, zoom)) }) },
   setPan: pan => { if (Number.isFinite(pan.x) && Number.isFinite(pan.y)) set({ pan }) },
   setSelectionBox: selectionBox => set({ selectionBox }),
   setShowGrid: showGrid => set({ showGrid }),

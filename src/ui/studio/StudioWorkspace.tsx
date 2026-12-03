@@ -1,23 +1,35 @@
 import { useTranslation } from '../../i18n'
-import { LayersPanel } from './LayersPanel'
-import { PaletteRampsPanel } from './PaletteRampsPanel'
-import { ProjectTree } from './ProjectTree'
-import { ToolsPanel } from './ToolsPanel'
+import { AgentModal } from '../components/AgentModal'
+import { ProjectImportButton } from '../components/ProjectImportButton'
+import { DockZone } from './DockZone'
+import { MenuBar } from './MenuBar'
+import { ShortcutsModal } from './ShortcutsModal'
 import { TopBar } from './TopBar'
 import { PixelCanvas } from './canvas/PixelCanvas'
-import { TimelinePanel } from './timeline/TimelinePanel'
+import { ExportModal } from './export/ExportModal'
 import { usePlaybackTimer } from './timeline/usePlaybackTimer'
+import { useStudioActions } from './useStudioActions'
+import '../../styles/studio-menu.css'
+import '../../styles/studio-docks.css'
 
 export function StudioWorkspace() {
   usePlaybackTimer()
   const { t, language } = useTranslation()
+  const actions = useStudioActions()
   return <div className="studio-workspace h-screen w-screen overflow-hidden flex flex-col" dir={language === 'fa' ? 'rtl' : 'ltr'} aria-label={t('studioTitle')}>
-    <TopBar />
+    <MenuBar actions={actions} />
+    <TopBar openModal={actions.openModal} />
     <div className="studio-body">
-      <ProjectTree />
+      <DockZone zone="left" />
       <PixelCanvas />
-      <aside className="studio-end-column" aria-label={t('tools')}><ToolsPanel /><PaletteRampsPanel /><LayersPanel /></aside>
+      <DockZone zone="right" />
     </div>
-    <TimelinePanel />
+    <DockZone zone="bottom" />
+    <ProjectImportButton menuOnly inputRef={actions.importInput} />
+    {actions.toast && <div className={`studio-save-toast ${actions.toast.key === 'saveFailed' ? 'is-error' : ''}`}
+      role="status" aria-live="polite">{t(actions.toast.key)}</div>}
+    <AgentModal open={actions.modal === 'agent'} onClose={actions.closeModal} />
+    {actions.modal === 'export' && <ExportModal onClose={actions.closeModal} />}
+    {actions.modal === 'shortcuts' && <ShortcutsModal onClose={actions.closeModal} />}
   </div>
 }

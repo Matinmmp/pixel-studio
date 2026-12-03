@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import { Eye, EyeOff, ImagePlus, X } from 'lucide-react'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
-import { HelpTooltip } from '../components/HelpTooltip'
 
 export function ReferenceControls() {
   const { t } = useTranslation()
@@ -41,11 +40,10 @@ export function ReferenceControls() {
     <input ref={input} type="file" accept="image/*" className="sr-only" aria-label={t('uploadReference')}
       onChange={event => { void upload(event.target.files?.[0]); event.target.value = '' }} />
     <button className="studio-icon" aria-label={t('uploadReference')} title={t('reference')} disabled={!s.activeAssetId || loading} onClick={() => input.current?.click()}><ImagePlus size={18} /></button>
-    <HelpTooltip helpKey="helpReference" />
     {overlay && <>
       <input type="range" min="0" max="1" step="0.05" aria-label={t('referenceOpacity')} value={overlay.opacity} onChange={e => s.updateReferenceOverlay({ opacity: Number(e.target.value) })} />
-      <button className="studio-icon" aria-label={t('referenceVisibility')} aria-pressed={overlay.visible} onClick={() => s.updateReferenceOverlay({ visible: !overlay.visible })}>{overlay.visible ? <Eye size={16} /> : <EyeOff size={16} />}</button>
-      <button className="studio-icon" aria-label={t('removeReference')} onClick={s.clearReference}><X size={16} /></button>
+      <button className="studio-icon" title={t('referenceVisibility')} aria-label={t('referenceVisibility')} aria-pressed={overlay.visible} onClick={() => s.updateReferenceOverlay({ visible: !overlay.visible })}>{overlay.visible ? <Eye size={16} /> : <EyeOff size={16} />}</button>
+      <button className="studio-icon" title={t('removeReference')} aria-label={t('removeReference')} onClick={s.clearReference}><X size={16} /></button>
     </>}
     {error && <span className="reference-error" role="alert">{t('referenceReadError')}</span>}
   </div>

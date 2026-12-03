@@ -14,10 +14,11 @@ export function useCanvasKeys(cancel: () => void): boolean {
   useEffect(() => {
     const release = () => { setSpace(false); cancel() }
     const down = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return
       const element = event.target
       if (element instanceof HTMLElement && (element.isContentEditable || element.closest('input, textarea, select, dialog, [role="dialog"]'))) return
-      if (document.querySelector('dialog[open], [role="dialog"]')) return
-      if (event.key === 'Escape') { cancel(); return }
+      if (document.querySelector('dialog[open], [role="dialog"], [role="menu"]')) return
+      if (event.key === 'Escape') { cancel(); useStudioStore.getState().setSelectionBox(null); return }
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return
       if (event.code === 'Space') { event.preventDefault(); setSpace(true) }
       const tool = shortcuts[event.key.toLowerCase()]
@@ -42,7 +43,7 @@ export function useWheelZoom(stage: RefObject<HTMLDivElement | null>, size: Canv
       const bounds = element.getBoundingClientRect()
       const point = { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
       const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? size.height : 1)
-      const zoom = Math.max(2, Math.min(48, s.zoom * Math.exp(-delta * 0.002)))
+      const zoom = Math.max(1, Math.min(48, s.zoom * Math.exp(-delta * 0.002)))
       const pan = zoomAt(point, { ...size, zoom: s.zoom, pan: s.pan }, asset, zoom)
       s.setZoom(zoom); s.setPan(pan)
     }
