@@ -1,0 +1,64 @@
+.studio-panel { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.studio-panel-title { display: flex; min-height: 48px; align-items: center; gap: 9px; padding-inline: 14px; }
+.studio-panel-title h2 { display: flex; flex: 1; align-items: center; gap: 8px; font-size: 14px; font-weight: 550; }
+.studio-panel-title h2 svg { color: #8d9cb2; }
+.studio-badge { display: inline-flex; min-width: 24px; height: 24px; align-items: center; justify-content: center; padding-inline: 5px; border: 1px solid #313a49; border-radius: 4px; color: #9faec4; font: 13px "JetBrains Mono", monospace; }
+.panel-empty { padding: 12px 14px; color: #919eb2; font-size: 13px; }
+.tree-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 13px; border-bottom: 1px solid var(--line-soft); }
+.tree-actions .studio-button { flex: 1; white-space: nowrap; padding-inline: 6px; }
+.tree-scroll { flex: 1; min-height: 80px; overflow: auto; padding: 15px 8px; }
+.tree-root { display: flex; align-items: center; gap: 7px; padding: 0 6px 11px; color: #74869e; font-size: 13px; }
+.tree-root span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.folder-branch { margin: 0; padding: 0; list-style: none; }
+.folder-branch > li { position: relative; }
+.tree-folder > .folder-branch { margin-inline-start: 15px; border-inline-start: 1px solid #283141; padding-inline-start: 5px; }
+.tree-folder > summary { display: flex; min-height: 36px; align-items: center; gap: 6px; padding-inline: 4px 32px; color: #b4c0d2; font-size: 14px; cursor: pointer; list-style: none; }
+.tree-folder > summary::-webkit-details-marker { display: none; }
+.tree-folder > summary > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-folder > summary > svg { flex-shrink: 0; color: #7e91ae; }
+.tree-folder:not([open]) > summary > svg:first-child { transform: rotate(-90deg); }
+[dir="rtl"] .tree-folder:not([open]) > summary > svg:first-child { transform: rotate(90deg); }
+.tree-asset { min-height: 57px; border: 1px solid transparent; border-radius: 5px; }
+.tree-asset:hover { background: #ffffff04; }
+.tree-asset.selected { border-color: #b6f36a22; background: #b6f36a09; }
+.asset-select { display: flex; width: 100%; min-height: 55px; align-items: center; gap: 9px; padding: 7px; padding-inline-end: 32px; border: 0; color: #a8b8ce; background: transparent; text-align: start; }
+.asset-select > svg { flex-shrink: 0; color: #8796ac; }
+.tree-asset.selected .asset-select > svg { color: var(--accent); }
+.asset-select > span { min-width: 0; }
+.asset-select strong { display: block; overflow: hidden; color: #cbd3e0; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.asset-select small { display: block; color: #8392a9; font-size: 13px; }
+.tree-delete { position: absolute; top: 3px; inset-inline-end: 1px; width: 26px; height: 28px; }
+.tree-asset .tree-delete { top: 12px; }
+.tree-footer { display: flex; align-items: center; gap: 8px; padding: 12px; border-top: 1px solid var(--line); color: #8e9cb1; font-size: 13px; }
+.tree-footer .studio-badge { margin-inline-start: auto; }
+.live-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--accent); box-shadow: 0 0 7px #b6f36a50; }
+.folder-form { flex-shrink: 0; max-height: 50vh; overflow-y: auto; padding: 12px; border-bottom: 1px solid var(--line); background: #181e2b; }
+.tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 13px; }
+.tool-button { display: flex; min-width: 0; min-height: 37px; align-items: center; gap: 7px; border: 1px solid #2c3544; border-radius: 5px; padding: 5px 7px; color: #a7b6ca; background: #171d28; font-size: 13px; text-align: start; }
+.tool-button:hover { border-color: #56637a; }
+.tool-button[aria-pressed="true"] { border-color: #b6f36a63; color: #d4efb5; background: #b6f36a0d; }
+.tool-button svg { flex-shrink: 0; }
+.tool-button kbd { margin-inline-start: auto; color: #6f809a; font: 13px "JetBrains Mono", monospace; }
+.outline-action { display: flex; align-items: center; gap: 10px; padding: 12px 14px 0; }
+.outline-action > button { flex: 1; }
+.ramps-list { padding-inline: 14px; }
+.studio-ramp + .studio-ramp { margin-top: 13px; }
+.studio-ramp > header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+.studio-ramp h3 { overflow-wrap: anywhere; font-size: 13px; color: #a8b6ca; font-weight: 500; }
+.studio-ramp > header .studio-icon { width: 24px; height: 24px; }
+.ramp-swatches { display: flex; flex-wrap: wrap; gap: 5px; }
+.palette-swatch { display: flex; width: 37px; flex-direction: column; gap: 3px; padding: 2px; border: 1px solid transparent; border-radius: 4px; }
+.palette-swatch.selected { border-color: var(--accent); background: #b6f36a14; }
+.swatch-select { display: flex; width: 31px; height: 31px; align-items: flex-end; justify-content: center; padding: 0; border: 1px solid #ffffff22; border-radius: 3px; }
+.swatch-select span { width: 100%; border-radius: 0 0 2px 2px; color: #fff; background: #0009; font: 13px/1.25 "JetBrains Mono", monospace; }
+.palette-swatch input[type="color"] { display: block; width: 31px; height: 19px; padding: 0 2px; border: 1px solid #3c485b; border-radius: 3px; background: #222b3a; cursor: pointer; }
+.add-ramp { margin: 16px 14px 0; width: calc(100% - 28px); border-style: dashed; }
+.new-ramp-form { margin: 16px 14px 0; padding: 12px; border: 1px solid #334058; border-radius: 6px; background: #171f2d; }
+.layer-list { display: grid; gap: 4px; margin: 0; padding: 0 8px; list-style: none; }
+.layer-list li { display: flex; min-height: 44px; align-items: center; border: 1px solid transparent; border-radius: 5px; padding: 3px; }
+.layer-list li.selected { border-color: #b6f36a2a; background: #b6f36a08; }
+.layer-list .studio-icon { width: 27px; }
+.layer-select { display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px; border: 0; padding: 0 4px; color: #becbdf; background: transparent; font-size: 14px; text-align: start; }
+.layer-select > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layer-thumbnail { width: 25px; height: 25px; flex-shrink: 0; border: 1px solid #3a465c; border-radius: 3px; background: repeating-conic-gradient(#283144 0% 25%, #1a2231 0% 50%) 0 / 8px 8px; }
+.studio-end-column .help-popover { inset-inline-start: auto; inset-inline-end: 0; }

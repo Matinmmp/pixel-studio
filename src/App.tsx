@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { DocsPage } from './ui/DocsPage'
 import { HomePage } from './ui/HomePage'
-import { StudioShell } from './ui/studio/StudioShell'
+import { StudioWorkspace } from './ui/studio/StudioWorkspace'
 import { StyleWizard } from './ui/wizard/StyleWizard'
 import { useStudioStore } from './store/useStudioStore'
 
@@ -12,7 +12,8 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || activeView !== 'studio') return
-      if (event.target instanceof HTMLElement && ['INPUT', 'TEXTAREA'].includes(event.target.tagName)) return
+      if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest('input, textarea, select, dialog, [role="dialog"]'))) return
+      if (document.querySelector('dialog[open], [role="dialog"]')) return
       if (event.key.toLowerCase() === 'z') {
         event.preventDefault()
         if (event.shiftKey) redo()
@@ -26,6 +27,6 @@ export default function App() {
   }, [activeView, undo, redo])
   if (activeView === 'wizard') return <StyleWizard />
   if (activeView === 'docs') return <DocsPage />
-  if (activeView === 'studio') return <StudioShell />
+  if (activeView === 'studio') return <StudioWorkspace />
   return <HomePage />
 }

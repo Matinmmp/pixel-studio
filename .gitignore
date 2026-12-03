@@ -29,3 +29,6 @@ dist-ssr
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Local browser verification artifacts
+.playwright-mcp/
