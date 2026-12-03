@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "pixel_studio",
+  "project_id": "4318cccf-68f0-4b99-92da-285deca6ac11"
+}
