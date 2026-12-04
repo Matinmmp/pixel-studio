@@ -11,7 +11,7 @@ import { DockResizeHandle } from './DockResizeHandle'
 import { dockLabels, panelLabels } from './panelLabels'
 
 const panels = { project: ProjectTree, tools: ToolsPanel, palette: PaletteRampsPanel, layers: LayersPanel,
-  timeline: () => <TimelinePanel docked /> }
+  timeline: () => <TimelinePanel /> }
 
 export function DockZone({ zone }: { zone: Zone }) {
   const { t } = useTranslation()

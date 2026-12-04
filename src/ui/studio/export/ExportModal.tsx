@@ -20,6 +20,7 @@ export function ExportModal({ onClose }: { onClose(): void }) {
   const asset = project.assets.find(item => item.id === s.activeAssetId)
   const [format, setFormat] = useState<ExportFormat>(asset ? 'frame' : 'project')
   const [scale, setScale] = useState<ExportScale>(1)
+  const [previewZoom, setPreviewZoom] = useState<'fit' | 1 | 2 | 4>('fit')
   const [status, setStatus] = useState<'idle' | 'busy' | 'done' | 'error'>('idle')
   const palette = useMemo(() => flattenRamps(project.styleContract.ramps), [project.styleContract.ramps])
   const request = { project, asset, clipId: s.activeClipId, frameIndex: s.activeFrameIndex, palette, scale, format }
@@ -43,7 +44,13 @@ export function ExportModal({ onClose }: { onClose(): void }) {
           {EXPORT_SCALES.map(value => <option key={value} value={value}>{value}x</option>)}
         </select>
       </div>
-      <ExportPreview {...request} />
+      <div className="export-preview-controls" role="group" aria-label={t('exportPreview')}>
+        <button type="button" className="studio-button" aria-pressed={previewZoom === 'fit'} onClick={() => setPreviewZoom('fit')}>{t('fit')}</button>
+        <button type="button" className="studio-button" aria-pressed={previewZoom === 1} onClick={() => setPreviewZoom(1)}>{t('zoom100')}</button>
+        <button type="button" className="studio-button" aria-pressed={previewZoom === 2} onClick={() => setPreviewZoom(2)}>{t('zoom200')}</button>
+        <button type="button" className="studio-button" aria-pressed={previewZoom === 4} onClick={() => setPreviewZoom(4)}>{t('zoom400')}</button>
+      </div>
+      <ExportPreview {...request} zoom={previewZoom} />
       <p className="export-note">{t(format === 'clip' || format === 'sheet' ? 'sheetDownloadHint' : format === 'zip' ? 'zipDownloadHint' : format === 'project' ? 'projectBackupHint' : 'frameDownloadHint')}</p>
       {status === 'error' && <p className="export-error" role="alert">{t('exportError')}</p>}
       <div className="export-status" role="status">{status === 'done' ? t('downloadStarted') : busy ? t('exporting') : ''}</div>

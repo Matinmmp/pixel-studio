@@ -20,5 +20,5 @@ export const panelRegistry: Record<PanelId, PanelDefinition> = {
   tools: { icon: Pencil, label: 'tools', render: () => <ToolsPanel /> },
   palette: { icon: Palette, label: 'paletteRamps', render: () => <PaletteRampsPanel /> },
   layers: { icon: Layers, label: 'layers', render: () => <LayersPanel /> },
-  timeline: { icon: Film, label: 'panelTimeline', render: () => <TimelinePanel docked /> },
+  timeline: { icon: Film, label: 'panelTimeline', render: () => <TimelinePanel /> },
 }

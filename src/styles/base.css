@@ -12,7 +12,7 @@
   --line-soft: #1e222d;
   --text: #e5e7ee;
   --muted: #9298a8;
-  --quiet: #697184;
+  --quiet: #9da8ba;
   --accent: #b6f36a;
   --accent-strong: #a4e756;
   --purple: #a592ff;
@@ -39,7 +39,8 @@ h2 { font-size: 24px; font-weight: 550; }
 h3 { font-size: 16px; font-weight: 550; }
 .muted { color: var(--muted); }
 .tiny { font-size: 13px; }
-.eyebrow { color: var(--quiet); font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+html[dir="rtl"] .tiny { font-size: 14px; }
+.eyebrow { color: var(--quiet); font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 500; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
 .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 8px; padding: 0 16px; font-size: 14px; font-weight: 600; transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease; }
 .button:hover { transform: translateY(-1px); }
 .button-primary { color: #10150c; background: var(--accent); box-shadow: 0 5px 20px #a4e7561c; }
@@ -54,7 +55,7 @@ h3 { font-size: 16px; font-weight: 550; }
 .icon-button:hover { color: var(--text); background: #ffffff0a; border-color: var(--line); }
 .danger-hover:hover { color: var(--danger); border-color: #ff747e3d; background: #ff747e0c; }
 .accent-hover:hover { color: var(--accent); border-color: #b6f36a40; }
-.count-badge { display: inline-grid; min-width: 26px; height: 25px; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: #afb5c4; background: #ffffff04; font: 12px "JetBrains Mono", monospace; }
+.count-badge { display: inline-grid; min-width: 26px; height: 25px; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: #c4ccda; background: #ffffff04; font: 13px "JetBrains Mono", monospace; }
 .field-group { display: grid; gap: 8px; }
 .field-label { display: flex; min-height: 24px; align-items: center; gap: 8px; color: #c8cbd5; font-size: 14px; font-weight: 550; }
 .field-group input, .field-group textarea, .field-group select, .project-name-field input { width: 100%; min-height: 44px; border: 1px solid #303645; border-radius: 7px; padding: 10px 13px; color: var(--text); background: #0e1118; font-size: 14px; transition: border-color .16s ease, box-shadow .16s ease; }

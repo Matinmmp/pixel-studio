@@ -5,12 +5,13 @@
 .online .agent-status-dot { animation: agent-pulse 1.8s ease-in-out infinite; }
 .status-pill.online > svg { animation: agent-pulse 1.8s ease-in-out infinite; }
 .agent-setup { display: grid; gap: 12px; margin-top: 16px; }
-.agent-steps { margin: 0; padding-inline-start: 22px; color: var(--muted); font-size: 13px; line-height: 1.8; list-style: decimal; }
+.agent-steps { margin: 0; padding-inline-start: 22px; color: var(--muted); font-size: 14px; line-height: 1.8; list-style: decimal; }
 .agent-copy-row { flex-wrap: wrap; border: 1px solid var(--line); border-radius: 7px; padding: 10px; background: #0c0f15; }
 .agent-copy-row code { font: 13px 'JetBrains Mono', monospace; }
 .agent-setup .field-group { min-width: 0; }
-.agent-config { max-height: 220px; overflow: auto; margin: 0; border: 1px solid var(--line); border-radius: 7px; padding: 12px; background: #0c0f15; text-align: left; font: 12px/1.6 'JetBrains Mono', monospace; }
-.agent-config-hint, .agent-copy-status { margin: 0; font-size: 12px; line-height: 1.6; }
+.agent-config { max-height: 220px; overflow: auto; margin: 0; border: 1px solid var(--line); border-radius: 7px; padding: 12px; background: #0c0f15; text-align: left; font: 13px/1.6 'JetBrains Mono', monospace; }
+.agent-config-hint, .agent-copy-status { margin: 0; font-size: 14px; line-height: 1.6; }
+.inline-code { display: inline-block; direction: ltr; color: #d5e8b8; font-family: 'JetBrains Mono', monospace; }
 .agent-copy-status:empty { display: none; }
 .bridge-settings, .agent-config-panel { display: grid; gap: 10px; margin-top: 14px; }
 .bridge-actions { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -9,6 +9,7 @@
 .timeline-header .studio-icon { width: 26px; height: 26px; }
 .timeline-collapse { margin-inline-start: auto; }
 .timeline-content { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.timeline-content[hidden] { display: none; }
 .timeline-clip-bar { display: flex; flex: 0 0 43px; align-items: center; gap: 12px; min-width: 0; padding-inline: 12px; border-bottom: 1px solid #ffffff08; overflow-x: auto; scrollbar-width: thin; }
 .timeline-control-group { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; }
 .timeline-control-group + .timeline-control-group { border-inline-start: 1px solid #303849; padding-inline-start: 12px; }

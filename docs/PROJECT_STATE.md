@@ -1,7 +1,7 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-**Phase 1 (Milestones 1–5), Patch 1, Patches 2A–2B, Patch 3, and Patch 4A Complete** — including live browser/MCP integration, bilingual dock workspace, live preset scene previews, and critical UI audit fixes.
+**Phase 1 (Milestones 1–5), Patch 1, Patches 2A–2B, Patch 3, and Patches 4A–4B Complete** — including live browser/MCP integration, bilingual dock workspace, live preset scene previews, and critical UI audit fixes.
 Last verified: December 4, 2026.
 
 ## Completed
@@ -73,6 +73,7 @@ Last verified: December 4, 2026.
 - [x] Patch 3: Redmean/Bayer area quantization, dynamic 16:9 scene resolutions, smart palette-index cache, Scene/Sprite preview, and live dimension badge
 - [x] Built 21 master and 21 palette-quantized thumbnail WebPs from local raw preset images; raw source folders are ignored by Git
 - [x] Patch 4A: portalled/clamped dock menus and tooltips, unified accessible modals, bilingual delete confirmation, unblocked tool shortcuts, and unclipped timeline frames
+- [x] Patch 4B: bilingual ramp labels and bidi-safe bridge URLs, reference clearing, accessible tree/tool names, singular clip labels, readable typography/contrast, true timeline collapse, and zoomable scrollable export previews
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -87,15 +88,15 @@ Last verified: December 4, 2026.
 - `src/store/studioUiState.ts`, `studioSelection.ts`, `projectPersistence.ts`: volatile UI/reference slice, selection reconciliation, and per-project autosave scheduling
 - `src/store/studioPlaybackState.ts`: volatile playback, clip/frame selection, and history-free animation advancement
 - `src/store/useLayoutStore.ts`, `layoutState.ts`: persisted dock actions, panel types, defaults, size bounds and saved-layout validation
-- `src/i18n/en.ts`, `src/i18n/fa.ts`, `src/i18n/index.ts`: typed bilingual dictionaries, locale persistence, and RTL/font synchronization
+- `src/i18n/en.ts`, `src/i18n/fa.ts`, `src/i18n/index.ts`: typed bilingual dictionaries, locale persistence, RTL/font synchronization, and localized preset ramp names
 - `src/ui/`: Global Header, Home, Docs with return-to-Studio navigation, Saved Projects, portalled help, and shared accessible `BaseModal`/delete confirmation
-- `src/ui/studio/`: StudioWorkspace, TopBar and viewport/reference controls, recursive ProjectTree and asset dialog, ToolsPanel, PaletteRampsPanel, and LayersPanel
+- `src/ui/studio/`: StudioWorkspace, TopBar and viewport/reference controls, accessible recursive ProjectTree, single-column ToolsPanel, PaletteRampsPanel, and LayersPanel
 - `src/ui/studio/MenuBar.tsx`, `MenuDropdown.tsx`, `studioMenus.ts`, `useStudioActions.ts`, `ShortcutsModal.tsx`: desktop menus, shared modal/navigation actions, immediate saves and shortcuts
 - `src/ui/studio/layout/`: panel registry, portalled panel-move menus, tabbed drop-aware dock zones, and RTL-aware resize handles; `useLayoutStore.ts` / `layoutState.ts` persist and validate dock state
 - `src/ui/studio/MenuBar.tsx`, `studioMenus.ts`, `panelLabels.ts`, `studioViewport.ts`: bilingual window actions, dock labels, and shared fit/100% viewport actions; `studio-menu.css` / `studio-docks.css` style them
 - `src/ui/studio/canvas/`: PixelCanvas, canvasRenderer, canvasBuffer, canvasOverlays, canvasGeometry, canvasCommands, and small interaction/navigation/paint hooks
-- `src/ui/studio/timeline/`: TimelinePanel, clip/transport/pivot controls, vertically unclipped frame strip, bounded numeric fields, and playback clock/timer
-- `src/ui/studio/export/`: exportEngine, disposable exportCanvas, exportLayout metadata/paths, exportDownload, ExportModal and ExportPreview
+- `src/ui/studio/timeline/`: collapsible TimelinePanel, clip/transport/pivot controls, vertically unclipped frame strip, bounded numeric fields, and playback clock/timer
+- `src/ui/studio/export/`: exportEngine, disposable exportCanvas, exportLayout metadata/paths, exportDownload, ExportModal, and zoomable scrollable ExportPreview
 - `src/ui/studio/export/projectArchive.ts`, `archiveShape.ts`: validated Base64 archive boundary and schema-only portable project shape
 - `src/ui/components/ProjectImportButton.tsx`: shared Home/Studio file picker, validation, indexed save and navigation
 - `src/ui/wizard/`: unified wizard, optional AI panel, shared controls, preset selection, reference extraction, palette/preview panel, and wizard container
@@ -117,7 +118,7 @@ Last verified: December 4, 2026.
 - `src/bridge/mcpClient.ts`, `mcpTransport.ts`, `mcpSocket.worker.ts`: singleton browser lifecycle, worker socket transport, live status, reconnect and retry cleanup
 - `src/bridge/mcpProtocol.ts`, `mcpHandlers.ts`, `mcpTargets.ts`: validated JSON RPC, detached context/wizard results, and active/explicit target resolution
 - `src/bridge/mcpCommands.ts`, `mcpInspection.ts`: agent command-bus dispatch, compact manifests, palette legend, ASCII/reference inspection, and linter results
-- `src/bridge/mcpConfig.ts`, `src/ui/components/AgentSetup.tsx`, `BridgeSettings.tsx`, `AgentModal.tsx`, `src/styles/agent.css`: bilingual four-client configuration and bridge controls
+- `src/bridge/mcpConfig.ts`, `src/ui/components/AgentSetup.tsx`, `BridgeSettings.tsx`, `AgentModal.tsx`, `src/styles/agent.css`: bilingual four-client configuration and bidi-safe bridge controls
 - `src/bridge/__tests__/`: 12 lifecycle, worker transport, handler/history, and config tests; `src/App.tsx` mounts the bridge across application views
 
 ## Verification
@@ -169,6 +170,8 @@ Last verified: December 4, 2026.
 - Patch 3 Playwright: all 21 thumbnails loaded at 16:9 in EN/LTR and FA/RTL; 128px scene rendered at 480×270 and badge updated at 32px/16px; Sprite badge followed the active tile size
 - Patch 3 Playwright: in-place swatch recolored the cached scene, appended distinct swatch received scene pixels, and clean bilingual QA had zero console errors
 - Patch 4A: 335 tests, lint/build pass; EN/FA at 1440×900 and 1280×720 verified menu portals/dismissal, all tool shortcuts, modal focus/Escape, delete confirmation, tooltip clamping, unclipped frames, and zero console errors
+- Patch 4B quality gates: 337 tests in 29 files, lint, build, and `git diff --check` pass
+- Patch 4B Playwright: EN/LTR and FA/RTL verified wizard labels/ramp names/reference clearing, bridge URL validation and LTR isolation, accessible tree names, singular clip labels, tool shortcuts, readable text, true timeline collapse, and translated preview zoom controls; 400% preview scrolls to all canvas edges with no page overflow and zero console errors
 
 ## Next Pass
 **Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2B docks and Patch 3 scene previews. Phase 2 remains outside the current scope.

@@ -40,10 +40,10 @@ export function AgentWizardPanel({ contract, onChange, hasReference }: Props) {
       <div><dt>{t('perspective')}</dt><dd>{t(perspectiveLabels[contract.perspective])}</dd></div>
       <div><dt>{t('outlineRule')}</dt><dd>{t(outlineLabels[contract.outlineRule])}</dd></div>
     </dl>
-    <div className="field-group"><label className="field-label" htmlFor="agent-notes">{t('promptNotes')}
+    <div className="field-group"><p className="prompt-language-note">{t('promptEnglishNote')}</p><label className="field-label" htmlFor="agent-notes">{t('promptNotes')}
       <HelpTooltip helpKey="promptNotesHelp" /></label><textarea id="agent-notes" rows={5} value={contract.promptNotes}
       onChange={event => { onChange({ ...contract, promptNotes: event.target.value }); setCopied(false) }}
-      placeholder={t('promptNotesHelp')} /></div>
+      placeholder={t('promptNotesHelp')} dir="ltr" /></div>
     <button type="button" className="button button-secondary copy-prompt" onClick={() => void copyPrompt()}>
       {copied ? <Check size={15} /> : <Copy size={15} />}{copied ? t('copied') : t('copyPrompt')}</button>
     {error && <p role="status" className="field-error">{t('mcpCopyError')}</p>}

@@ -5,6 +5,7 @@ import { STYLE_PRESETS } from '../core/presets'
 import { flattenRamps } from '../core/palette'
 import type { Command } from '../core/command-bus'
 import type { Project, Region, StyleContract } from '../core/types'
+import { getLanguage } from '../i18n'
 import { deleteProject as removeSavedProject, loadProject, saveProject } from './db'
 import { createStudioUi, studioUiDefaults } from './studioUiState'
 import type { StudioUiState } from './studioUiState'
@@ -91,6 +92,11 @@ export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
       const asset = project.assets.find(item => item.id === assetId)!
       apply({ id: newId(), type: 'UPDATE_CLIP', actor: 'human', assetId, clipId: asset.clips[0].id, payload: { name: 'idle' } })
       const clip = project.assets.find(item => item.id === assetId)!.clips[0]
+      if (getLanguage() === 'fa') {
+        apply({ id: newId(), type: 'UPDATE_ASSET_META', actor: 'human', assetId, payload: { name: 'تایل آغازین' } })
+        apply({ id: newId(), type: 'UPDATE_LAYER', actor: 'human', assetId, clipId: clip.id, frameIndex: 0,
+          layerId: clip.frames[0].layers[0].id, payload: { name: 'لایه ۱' } })
+      }
       set(state => {
         Object.assign(state, studioUiDefaults())
         state.canUndo = false; state.canRedo = false; state.selectionBox = null

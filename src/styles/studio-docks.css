@@ -5,6 +5,7 @@
 .studio-dock-left { border-inline-end: 1px solid #303849; }
 .studio-dock-right { border-inline-start: 1px solid #303849; }
 .studio-dock-bottom { width: 100%; border-top: 1px solid #303849; }
+.studio-dock-bottom:has(.timeline-panel.is-collapsed) { height: 72px !important; }
 .studio-dock.is-empty-dock { flex: 0 0 10px; border: 0; background: transparent; }
 .studio-dock-bottom.is-empty-dock { width: 100%; height: 10px; }
 .dock-empty-drop { position: absolute; inset: 0; border: 1px dashed #b6f36a55; border-radius: 3px; background: #b6f36a0a; }
@@ -12,7 +13,7 @@
 .dock-header { display: flex; flex: 0 0 32px; align-items: stretch; min-width: 0; height: 32px; border-bottom: 1px solid #2a3241; background: #121722; }
 .dock-tabs { display: flex; flex: 1; min-width: 0; overflow: auto hidden; scrollbar-width: none; }
 .dock-tab { position: relative; display: flex; flex: 0 1 auto; align-items: stretch; min-width: 0; border-inline-end: 1px solid #262e3c; }
-.dock-tab > [role="tab"] { display: flex; flex: 1; align-items: center; gap: 5px; min-width: 0; overflow: hidden; border: 0; border-top: 1px solid transparent; padding: 3px 6px; color: #8291a8; background: #10141d; font-size: 12px; }
+.dock-tab > [role="tab"] { display: flex; flex: 1; align-items: center; gap: 5px; min-width: 0; overflow: hidden; border: 0; border-top: 1px solid transparent; padding: 3px 6px; color: #aab7ca; background: #10141d; font-size: 13px; }
 .dock-tab > [role="tab"] span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dock-tab > [role="tab"] svg { flex: 0 0 auto; }
 .dock-tab > [role="tab"][aria-selected="true"] { border-top-color: var(--accent); color: #d2dfef; background: #1b2230; }
@@ -22,7 +23,7 @@
 .dock-tab-menu { position: relative; display: flex; flex: 0 0 21px; }
 .dock-tab-menu-trigger { font-size: 18px; line-height: 1; }
 .dock-tab-menu-items { z-index: 80; display: grid; min-width: 154px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow: auto; padding: 4px; border: 1px solid #3b4659; border-radius: 5px; background: #171d29; box-shadow: 0 8px 24px #0008; }
-.dock-tab-menu-items button { border: 0; border-radius: 3px; padding: 6px 8px; color: #c3cede; background: transparent; text-align: start; font-size: 12px; white-space: nowrap; }
+.dock-tab-menu-items button { border: 0; border-radius: 3px; padding: 6px 8px; color: #c3cede; background: transparent; text-align: start; font-size: 13px; white-space: nowrap; }
 .dock-tab-menu-items button:hover { color: #e5f3d1; background: #b6f36a12; }
 .dock-panel-body { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #35435a #11151e; }
 .dock-panel-body > .studio-panel { flex: 1 0 100%; width: 100%; min-height: 100%; border: 0; }
@@ -30,6 +31,7 @@
 .dock-panel-body .tree-actions { flex-wrap: wrap; }
 .dock-panel-body .tree-actions .studio-button { white-space: normal; }
 .dock-panel-body > .timeline-panel { flex: 1 0 100%; width: 100%; height: 100%; min-height: 100%; border: 0; box-shadow: none; }
+.dock-panel-body > .timeline-panel.is-collapsed { flex: 0 0 36px; height: 36px; min-height: 36px; }
 .dock-panel-body .timeline-header { flex-basis: 35px; }
 .dock-panel-body .timeline-clip-bar { flex-basis: 43px; }
 .dock-panel-body .help-popover { inset-inline-start: auto; inset-inline-end: 0; }

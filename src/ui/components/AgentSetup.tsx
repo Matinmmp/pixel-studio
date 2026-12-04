@@ -48,7 +48,7 @@ export function AgentSetup() {
           <Copy size={14} />{copied === 'cli' ? t('copied') : t('mcpCopyCli')}</button>
       </>}
     </div>
-    <p className="muted agent-config-hint">{t('mcpMergeHint')}</p>
+    <p className="muted agent-config-hint">{t('mcpMergeHintStart')} <code dir="ltr" className="inline-code">43110</code> {t('mcpMergeHintEnd')}</p>
     <p role="status" aria-live="polite" className="agent-copy-status">{error ? t('mcpCopyError') : copied ? t('copied') : ''}</p>
   </div>
 }

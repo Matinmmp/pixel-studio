@@ -3,7 +3,7 @@ import { Plus, Trash2 } from 'lucide-react'
 import { flattenRamps } from '../../core/palette'
 import { generateStylePreviewPixels } from '../../core/presets'
 import type { PaletteRamp, StyleContract } from '../../core/types'
-import { useTranslation } from '../../i18n'
+import { getRampLabel, useTranslation } from '../../i18n'
 import { renderPreviewCanvas } from './renderPreviewCanvas'
 import { suggestSwatchColor } from './suggestSwatchColor'
 import { useScenePreview } from './useScenePreview'
@@ -81,7 +81,7 @@ export function RampPreviewPanel({ contract, onChange, presetId }: Props) {
           : `${contract.baseTileSize} × ${contract.baseTileSize}`}</span></div>
       <div className="ramp-heading"><h3>{t('paletteRamps')}</h3><button className="icon-button accent-hover" onClick={addRamp} aria-label={t('addRamp')}><Plus size={16} /></button></div>
       <div className="ramp-list">{contract.ramps.map(ramp => <div className="ramp-card" key={ramp.id}>
-        <div className="ramp-name-row"><input className="ramp-name" value={ramp.name} aria-label={t('rampName')} onChange={event => patchRamp(ramp, item => { item.name = event.target.value })} />
+        <div className="ramp-name-row"><input className="ramp-name" value={getRampLabel(ramp.id, ramp.name)} aria-label={t('rampName')} onChange={event => patchRamp(ramp, item => { item.name = event.target.value })} />
           <button className="icon-button danger-hover ramp-remove" onClick={() => change(draft => { if (draft.ramps.length > 1) draft.ramps = draft.ramps.filter(item => item.id !== ramp.id) })} aria-label={t('removeRamp')}><Trash2 size={14} /></button></div>
         <div className="swatch-row">{ramp.colors.map((color, index) => <label className="swatch-control" key={`${ramp.id}-${index}`} title={color}><input type="color" value={/^#[\da-f]{6}$/i.test(color) ? color : color.slice(0, 7)} aria-label={`${ramp.name} ${index + 1}`} onChange={event => patchRamp(ramp, item => { item.colors[index] = event.target.value })} /></label>)}
             <button className="swatch-add" onClick={() => patchRamp(ramp, item => item.colors.push(suggestSwatchColor(item.colors)))} aria-label={t('addRamp')}>+</button></div>

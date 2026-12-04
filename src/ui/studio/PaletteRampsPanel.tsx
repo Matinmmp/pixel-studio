@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Palette, Plus } from 'lucide-react'
 import { flattenRamps } from '../../core/palette'
 import type { PaletteRamp } from '../../core/types'
-import { useTranslation } from '../../i18n'
+import { getRampLabel, useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
 import { HelpTooltip } from '../components/HelpTooltip'
 import { NewRampForm } from './NewRampForm'
@@ -21,8 +21,8 @@ export function PaletteRampsPanel() {
   return <section className="studio-panel palette-panel" aria-label={t('paletteRamps')}>
     <header className="studio-panel-title"><h2><Palette size={17} />{t('paletteRamps')}</h2><HelpTooltip helpKey="helpPaletteLive" /><span className="studio-badge">{count}/255</span></header>
     <div className="ramps-list">
-      {ramps.map(ramp => <section className="studio-ramp" key={ramp.id} aria-label={ramp.name}>
-        <header><h3>{ramp.name}</h3><button className="studio-icon" aria-label={`${t('addColor')}: ${ramp.name}`} title={count === 255 ? t('paletteFull') : t('addColor')} disabled={count === 255}
+      {ramps.map(ramp => <section className="studio-ramp" key={ramp.id} aria-label={getRampLabel(ramp.id, ramp.name)}>
+        <header><h3>{getRampLabel(ramp.id, ramp.name)}</h3><button className="studio-icon" aria-label={`${t('addColor')}: ${getRampLabel(ramp.id, ramp.name)}`} title={count === 255 ? t('paletteFull') : t('addColor')} disabled={count === 255}
           onClick={() => updateRamps(ramps.map(item => item.id === ramp.id ? { ...item, colors: [...item.colors, '#ffffff'] } : item))}><Plus size={16} /></button></header>
         <div className="ramp-swatches" dir="ltr">
           {swatches.filter(swatch => swatch.entry?.ramp.id === ramp.id).sort((a, b) => a.entry!.colorOffset - b.entry!.colorOffset).map(({ index, entry }) => <PaletteSwatch key={index}

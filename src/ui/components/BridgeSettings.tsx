@@ -16,6 +16,9 @@ export function BridgeSettings() {
       setMessage(failure instanceof TypeError ? 'bridgeUrlError' : 'bridgeStorageError')
     }
   }
+  const urlError = message === 'bridgeUrlError' && <>
+    {t('bridgeUrlErrorStart')} <code dir="ltr" className="inline-code">ws://</code> {t('bridgeUrlErrorMiddle')} <code dir="ltr" className="inline-code">wss://</code> {t('bridgeUrlErrorEnd')}
+  </>
   return <div className="bridge-settings">
     <label className="field-group"><span className="field-label">{t('bridgeUrl')}</span>
       <input className="font-mono" dir="ltr" value={url} spellCheck={false} autoCapitalize="none"
@@ -25,7 +28,7 @@ export function BridgeSettings() {
       <button className="button button-secondary" onClick={() => save(url)}>{t('bridgeSave')}</button>
       <button className="button button-quiet" onClick={() => save(DEFAULT_MCP_BRIDGE_URL)}>{t('bridgeReset')}</button>
     </div>
-    <p id="bridge-url-status" role="status" className={error ? 'field-error' : 'muted tiny'}>{message ? t(message) : ''}</p>
-    <p id="bridge-url-note" className="muted agent-config-hint">{t('bridgeHostedNote')}</p>
+    <p id="bridge-url-status" role="status" className={error ? 'field-error' : 'muted tiny'}>{urlError || (message ? t(message) : '')}</p>
+    <p id="bridge-url-note" className="muted agent-config-hint">{t('bridgeHostedStart')} <code dir="ltr" className="inline-code">ws://127.0.0.1:43110</code> {t('bridgeHostedMiddle')} <code dir="ltr" className="inline-code">wss://</code> {t('bridgeHostedEnd')}</p>
   </div>
 }

@@ -20,7 +20,7 @@ export function StyleWizard() {
   const setView = useStudioStore(state => state.setView)
   const updateContract = (styleContract: typeof draft.styleContract) => updateDraft({ styleContract })
   const updateRamps = (ramps: typeof draft.styleContract.ramps) => updateContract({ ...draft.styleContract, ramps })
-  const setPreview = (referencePreviewUrl: string) => updateDraft({ referencePreviewUrl })
+  const setPreview = (referencePreviewUrl: string | null) => updateDraft({ referencePreviewUrl })
   return (
     <div className="app-page wizard-page"><GlobalHeader /><main className="wizard-main">
       <div className="wizard-title-row"><div><p className="eyebrow">{t('wizardEyebrow')}</p><h1>{t('wizardTitle')}</h1></div></div>
