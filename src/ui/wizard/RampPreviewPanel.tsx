@@ -1,11 +1,14 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { flattenRamps } from '../../core/palette'
 import { generateStylePreviewPixels } from '../../core/presets'
 import type { PaletteRamp, StyleContract } from '../../core/types'
 import { useTranslation } from '../../i18n'
+import { renderPreviewCanvas } from './renderPreviewCanvas'
+import { suggestSwatchColor } from './suggestSwatchColor'
+import { useScenePreview } from './useScenePreview'
 
-interface Props { contract: StyleContract; onChange: (contract: StyleContract) => void }
+interface Props { contract: StyleContract; onChange: (contract: StyleContract) => void; presetId: string }
 const clone = (value: StyleContract) => structuredClone(value)
 
 function retainIndices(previous: StyleContract, next: StyleContract): StyleContract {
@@ -27,24 +30,24 @@ function retainIndices(previous: StyleContract, next: StyleContract): StyleContr
   return next
 }
 
-export function RampPreviewPanel({ contract, onChange }: Props) {
-  const canvas = useRef<HTMLCanvasElement>(null)
+export function RampPreviewPanel({ contract, onChange, presetId }: Props) {
+  const sceneCanvas = useRef<HTMLCanvasElement>(null)
+  const spriteCanvas = useRef<HTMLCanvasElement>(null)
+  const [viewChoice, setViewChoice] = useState<{ presetId: string; mode: 'scene' | 'sprite' } | null>(null)
   const { t } = useTranslation()
+  const scene = useScenePreview(presetId, contract)
+  const view = scene.available === false ? 'sprite' : viewChoice?.presetId === presetId ? viewChoice.mode : 'scene'
+  const setView = (mode: 'scene' | 'sprite') => setViewChoice({ presetId, mode })
   useEffect(() => {
-    const node = canvas.current
+    const node = sceneCanvas.current
+    if (!node || !scene.pixels) return
+    renderPreviewCanvas(node, scene.pixels, scene.width, scene.height, flattenRamps(contract.ramps))
+  }, [scene.pixels, scene.width, scene.height, contract.ramps])
+  useEffect(() => {
+    const node = spriteCanvas.current
     if (!node) return
-    const context = node.getContext('2d')
-    if (!context) return
     const pixels = generateStylePreviewPixels(contract)
-    const palette = flattenRamps(contract.ramps)
-    const image = context.createImageData(16, 16)
-    pixels.forEach((index, i) => {
-      if (!index) { image.data.set([0, 0, 0, 0], i * 4); return }
-      const [r, g, b, a] = palette.rgba[index]
-      image.data.set([r, g, b, a], i * 4)
-    })
-    context.imageSmoothingEnabled = false
-    context.putImageData(image, 0, 0)
+    renderPreviewCanvas(node, pixels, 16, 16, flattenRamps(contract.ramps))
   }, [contract])
 
   const change = (update: (draft: StyleContract) => void) => {
@@ -56,17 +59,32 @@ export function RampPreviewPanel({ contract, onChange }: Props) {
     const item = draft.ramps.find(value => value.id === ramp.id)
     if (item) update(item)
   })
-  const addRamp = () => change(draft => draft.ramps.push({ id: crypto.randomUUID(), name: `Ramp ${draft.ramps.length + 1}`, colors: ['#20283b', '#8794ae'], indices: [] }))
+  const addRamp = () => change(draft => {
+    const existing = draft.ramps.flatMap(ramp => ramp.colors)
+    const first = suggestSwatchColor(existing)
+    const second = suggestSwatchColor([...existing, first])
+    draft.ramps.push({ id: crypto.randomUUID(), name: `Ramp ${draft.ramps.length + 1}`, colors: [first, second], indices: [] })
+  })
   return (
     <aside className="preview-panel">
-      <div className="preview-heading"><div><p className="eyebrow">{t('contractRender')}</p><h3>{t('preview')}</h3></div><span className="preview-live"><i /> {t('live')}</span></div>
-      <div className="preview-stage"><canvas ref={canvas} width={16} height={16} aria-label={t('preview')} /><span>16 × 16</span></div>
+      <div className="preview-heading"><div><p className="eyebrow">{t('contractRender')}</p><h3>{t('preview')}</h3></div>
+        <div className="preview-heading-actions"><div className="preview-mode" role="group" aria-label={t('preview')}>
+          <button type="button" aria-pressed={view === 'scene'} disabled={scene.available === false} onClick={() => setView('scene')}>{t('scene')}</button>
+          <button type="button" aria-pressed={view === 'sprite'} onClick={() => setView('sprite')}>{t('sprite')}</button>
+        </div><span className="preview-live"><i /> {t('live')}</span></div></div>
+      <div className={`preview-stage ${view === 'scene' ? 'scene-stage' : 'sprite-stage'}`}>
+        <canvas ref={sceneCanvas} className="scene-preview-canvas" width={scene.width} height={scene.height}
+          aria-label={t('preview')} hidden={view !== 'scene'} />
+        <canvas ref={spriteCanvas} className="sprite-preview-canvas" width={16} height={16}
+          aria-label={t('preview')} hidden={view !== 'sprite'} />
+        <span>{view === 'scene' ? `${scene.width} × ${scene.height} · ${contract.baseTileSize}px`
+          : `${contract.baseTileSize} × ${contract.baseTileSize}`}</span></div>
       <div className="ramp-heading"><h3>{t('paletteRamps')}</h3><button className="icon-button accent-hover" onClick={addRamp} aria-label={t('addRamp')}><Plus size={16} /></button></div>
       <div className="ramp-list">{contract.ramps.map(ramp => <div className="ramp-card" key={ramp.id}>
         <div className="ramp-name-row"><input className="ramp-name" value={ramp.name} aria-label={t('rampName')} onChange={event => patchRamp(ramp, item => { item.name = event.target.value })} />
           <button className="icon-button danger-hover ramp-remove" onClick={() => change(draft => { if (draft.ramps.length > 1) draft.ramps = draft.ramps.filter(item => item.id !== ramp.id) })} aria-label={t('removeRamp')}><Trash2 size={14} /></button></div>
         <div className="swatch-row">{ramp.colors.map((color, index) => <label className="swatch-control" key={`${ramp.id}-${index}`} title={color}><input type="color" value={/^#[\da-f]{6}$/i.test(color) ? color : color.slice(0, 7)} aria-label={`${ramp.name} ${index + 1}`} onChange={event => patchRamp(ramp, item => { item.colors[index] = event.target.value })} /></label>)}
-          <button className="swatch-add" onClick={() => patchRamp(ramp, item => item.colors.push(item.colors.at(-1) ?? '#8892a8'))} aria-label={t('addRamp')}>+</button></div>
+            <button className="swatch-add" onClick={() => patchRamp(ramp, item => item.colors.push(suggestSwatchColor(item.colors)))} aria-label={t('addRamp')}>+</button></div>
       </div>)}</div>
       <p className="ramp-footnote">{t('toolRamp')}</p>
     </aside>

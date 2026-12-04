@@ -16,7 +16,7 @@ const en = {
   referenceImage: 'Reference image (optional)',
   uploadReference: 'Choose an image', promptNotes: 'Agent prompt notes', promptHelp: 'Tell your agent about silhouettes, contrast, shading, and pixel density.',
   copyPrompt: 'Copy Prompt for Agent', copied: 'Copied!', manualNotice: 'AI agents can be connected any time later from the Studio.',
-  chooseStyle: 'Choose a style', noStyleResults: 'No styles match your search.', preview: 'Live preview', paletteRamps: 'Palette Ramps',
+  chooseStyle: 'Choose a style', noStyleResults: 'No styles match your search.', preview: 'Live preview', scene: 'Scene', sprite: 'Sprite', paletteRamps: 'Palette Ramps',
   addRamp: 'Add ramp', removeRamp: 'Remove', rampName: 'Ramp name', selectPreset: 'Select a style preset',
   perspective: 'Perspective', baseTileSize: 'Base tile size', outlineRule: 'Outline rule', lightDirection: 'Light direction',
   shadingStyle: 'Shading style', promptNotesHelp: 'Actionable rules for agents to keep silhouettes and pixel density consistent.',

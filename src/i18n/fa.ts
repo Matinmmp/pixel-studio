@@ -18,7 +18,7 @@ const fa: Record<keyof typeof en, string> = {
   referenceImage: 'تصویر مرجع (اختیاری)',
   uploadReference: 'انتخاب تصویر', promptNotes: 'یادداشت برای عامل', promptHelp: 'درباره سیلوئت، کنتراست، سایه‌زنی و تراکم پیکسل بنویسید.',
   copyPrompt: 'کپی متن برای عامل', copied: 'کپی شد!', manualNotice: 'بعداً هم می‌توانید عامل هوشمند را در استودیو متصل کنید.',
-  chooseStyle: 'انتخاب سبک', noStyleResults: 'سبکی با این جستجو پیدا نشد.', preview: 'پیش‌نمایش زنده', paletteRamps: 'رمپ‌های پالت',
+  chooseStyle: 'انتخاب سبک', noStyleResults: 'سبکی با این جستجو پیدا نشد.', preview: 'پیش‌نمایش زنده', scene: 'صحنه', sprite: 'اسپرایت', paletteRamps: 'رمپ‌های پالت',
   addRamp: 'افزودن رمپ', removeRamp: 'حذف', rampName: 'نام رمپ', selectPreset: 'انتخاب سبک آماده',
   perspective: 'زاویه دید', baseTileSize: 'اندازه پایه کاشی', outlineRule: 'قانون دورخط', lightDirection: 'جهت نور',
   shadingStyle: 'سبک سایه‌زنی', promptNotesHelp: 'قوانین کاربردی برای حفظ یکپارچگی سیلوئت و تراکم پیکسل توسط عامل.',

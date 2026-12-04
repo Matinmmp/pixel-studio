@@ -1,24 +1,24 @@
 import { useState } from 'react'
 import { Check, Search } from 'lucide-react'
 import { STYLE_PRESETS } from '../../core/presets'
+import { getPresetPreviewSlug } from '../../core/presetPreview'
 import type { StyleContract } from '../../core/types'
 import { getPresetLabel, useTranslation } from '../../i18n'
 import { applyStylePreset, hasCustomNotes } from './presetSelection'
 import { perspectiveLabels } from './contractLabels'
 
-interface Props { contract: StyleContract; onChange: (contract: StyleContract) => void }
+interface Props { contract: StyleContract; onChange: (contract: StyleContract) => void; selected: string; onSelect: (id: string) => void }
 
-export function PresetPicker({ contract, onChange }: Props) {
+export function PresetPicker({ contract, onChange, selected, onSelect }: Props) {
   const { t, language } = useTranslation()
   const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState(STYLE_PRESETS[0].id)
   const previous = STYLE_PRESETS.find(preset => preset.id === selected)!
   const custom = hasCustomNotes(contract.promptNotes, previous.styleContract.promptNotes)
   const filtered = STYLE_PRESETS.filter(preset => `${preset.name} ${getPresetLabel(preset.id, preset.name)}`
     .toLocaleLowerCase(language).includes(query.toLocaleLowerCase(language)))
   function apply(preset: typeof STYLE_PRESETS[number]) {
     onChange(applyStylePreset(contract, preset.styleContract, previous.styleContract.promptNotes))
-    setSelected(preset.id)
+    onSelect(preset.id)
   }
   return <div className="preset-picker">
     <div className="field-label-row"><h3>{t('chooseStyle')}</h3><span className="count-badge">{STYLE_PRESETS.length}</span></div>
@@ -27,8 +27,7 @@ export function PresetPicker({ contract, onChange }: Props) {
     <div className="preset-grid">{filtered.map(preset => <button type="button"
       className={`preset-card ${selected === preset.id ? 'selected' : ''}`} key={preset.id} onClick={() => apply(preset)}
       aria-pressed={selected === preset.id} aria-label={`${t('selectPreset')}: ${getPresetLabel(preset.id, preset.name)}`}>
-      <span className="preset-colors">{preset.styleContract.ramps.slice(0, 4).map(ramp =>
-        <i key={ramp.id} style={{ background: ramp.colors[Math.floor(ramp.colors.length / 2)] }} />)}</span>
+      <img className="preset-thumbnail" src={`/presets/thumbs/${getPresetPreviewSlug(preset.id)}.webp`} alt="" />
       <span className="preset-card-name">{getPresetLabel(preset.id, preset.name)}</span>
       <span className="preset-card-size">{preset.styleContract.baseTileSize}px · {t(perspectiveLabels[preset.styleContract.perspective])}</span>
       {selected === preset.id && <span className="preset-check"><Check size={12} /></span>}

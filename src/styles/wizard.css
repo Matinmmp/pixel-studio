@@ -30,11 +30,10 @@
 .search-field input { width: 100%; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 14px; }
 .search-field:focus-within { border-color: #97ce59; box-shadow: 0 0 0 3px #b6f36a14; }
 .preset-grid { display: grid; max-height: 286px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow-y: auto; margin-top: 12px; padding: 1px 3px 3px 1px; }
-.preset-card { position: relative; display: flex; min-height: 75px; flex-direction: column; align-items: start; justify-content: center; gap: 5px; overflow: hidden; border: 1px solid #2a303d; border-radius: 7px; padding: 9px 10px; color: #c8cbd4; background: #151923; text-align: start; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.preset-card { position: relative; display: flex; min-height: 120px; flex-direction: column; align-items: stretch; justify-content: start; gap: 5px; overflow: hidden; border: 1px solid #2a303d; border-radius: 7px; padding: 7px; color: #c8cbd4; background: #151923; text-align: start; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
 .preset-card:hover { transform: translateY(-1px); border-color: #4a5262; background: #191e29; }
 .preset-card.selected { border-color: #a5de64a6; background: #b6f36a0b; box-shadow: inset 0 0 0 1px #b6f36a17; }
-.preset-colors { display: flex; width: 100%; height: 10px; overflow: hidden; border-radius: 4px; }
-.preset-colors i { flex: 1; }
+.preset-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: pixelated; border-radius: 4px; background: #0c0f16; }
 .preset-card-name { overflow: hidden; max-width: 100%; font-size: 12px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
 .preset-card-size { overflow: hidden; max-width: 100%; color: #828a9a; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .preset-check { position: absolute; top: 7px; inset-inline-end: 7px; display: grid; width: 17px; height: 17px; place-items: center; border-radius: 50%; color: #11160c; background: var(--accent); }
@@ -44,13 +43,20 @@
 .contract-controls .field-group { gap: 6px; }
 .contract-controls select { min-height: 41px; padding-block: 7px; }
 .preview-panel { position: sticky; top: 18px; padding: 17px; }
-.preview-heading, .ramp-heading { display: flex; align-items: center; justify-content: space-between; }
+.preview-heading, .ramp-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.preview-heading-actions { display: flex; align-items: center; gap: 8px; }
+.preview-mode { display: flex; border: 1px solid #303645; border-radius: 6px; padding: 2px; background: #0e1118; }
+.preview-mode button { border: 0; border-radius: 4px; padding: 4px 7px; color: #8f97a7; background: transparent; font-size: 11px; cursor: pointer; }
+.preview-mode button[aria-pressed="true"] { color: #14180f; background: var(--accent); }
+.preview-mode button:disabled { opacity: .45; cursor: not-allowed; }
 .preview-heading .eyebrow { margin-bottom: 4px; }
 .preview-heading h3, .ramp-heading h3 { font-size: 14px; }
 .preview-live { display: flex; align-items: center; gap: 6px; color: #9eaa93; font: 10px "JetBrains Mono", monospace; }
 .preview-live i { width: 6px; height: 6px; }
 .preview-stage { position: relative; display: grid; min-height: 198px; place-items: center; overflow: hidden; margin-top: 13px; border: 1px solid #292f3c; border-radius: 8px; background-color: #0c0f16; background-image: linear-gradient(45deg,#171b24 25%,transparent 25%),linear-gradient(-45deg,#171b24 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#171b24 75%),linear-gradient(-45deg,transparent 75%,#171b24 75%); background-position: 0 0,0 8px,8px -8px,-8px 0; background-size: 16px 16px; }
-.preview-stage canvas { width: 160px; height: 160px; image-rendering: pixelated; }
+.preview-stage canvas { image-rendering: pixelated; }
+.preview-stage .scene-preview-canvas { width: min(100%, 284px); height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.preview-stage .sprite-preview-canvas { width: 160px; height: 160px; }
 .preview-stage > span { position: absolute; right: 8px; bottom: 7px; color: #707889; font: 10px "JetBrains Mono", monospace; }
 .ramp-heading { margin-top: 16px; border-bottom: 1px solid #292e3a; padding-bottom: 8px; }
 .ramp-list { display: grid; max-height: 260px; gap: 7px; overflow-y: auto; padding-top: 9px; }

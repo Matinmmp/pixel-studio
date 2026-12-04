@@ -1,8 +1,8 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-**Phase 1 (Milestones 1–5), Patch 1 and Patches 2A–2B Complete** — including live browser/MCP integration, unified wizard, four-client MCP setup, configurable bridge and Vazirmatn coverage. Patch 2B adds resizable, tabbed, drag-and-drop docks atop Patch 2A's persisted bilingual workspace controls.
-Last verified: December 3, 2026.
+**Phase 1 (Milestones 1–5), Patch 1, Patches 2A–2B, and Patch 3 Complete** — including live browser/MCP integration, bilingual dock workspace, and live preset scene previews.
+Last verified: December 4, 2026.
 
 ## Completed
 - [x] Vite + React + TypeScript project scaffolded
@@ -70,11 +70,15 @@ Last verified: December 3, 2026.
 - [x] Awaited IndexedDB Save Now / Ctrl+S with saved/error toast; Ctrl+E and shared export/agent/shortcuts dialogs; 100% zoom and guarded canvas/playback shortcuts
 - [x] Uncluttered 44px quick toolbar with project badge, history, viewport/reference actions, export, language and MCP status; inline toolbar help icons removed
 - [x] Patch 2B: icon-labeled panel registry, RTL-aware pointer/keyboard splitters, tab close/move controls, native drag-and-drop docking, collapsed-zone drop strips, and canvas auto-expansion
+- [x] Patch 3: Redmean/Bayer area quantization, dynamic 16:9 scene resolutions, smart palette-index cache, Scene/Sprite preview, and live dimension badge
+- [x] Built 21 master and 21 palette-quantized thumbnail WebPs from local raw preset images; raw source folders are ignored by Git
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
 - `src/core/palette.ts`: palette allocation, live recolor stabilization, and extraction
 - `src/core/presets.ts`: 21 contracts and deterministic sample generation
+- `src/core/presetPreview.ts`: pure perceptual scene quantization, preview resolutions, and preset-to-asset slugs
+- `scripts/build-preset-previews.mjs`: sharp/Vite preprocessing from local raw inputs to tracked WebP masters and thumbs
 - `src/core/command-bus.ts`: validated mutations, inverse patches, and shared history
 - `src/core/dsl.ts`: pure indexed raster operations and compositing
 - `src/core/linter.ts`, `src/core/ascii.ts`, `src/core/reference.ts`: agent inspection and reference preprocessing
@@ -94,6 +98,8 @@ Last verified: December 3, 2026.
 - `src/ui/studio/export/projectArchive.ts`, `archiveShape.ts`: validated Base64 archive boundary and schema-only portable project shape
 - `src/ui/components/ProjectImportButton.tsx`: shared Home/Studio file picker, validation, indexed save and navigation
 - `src/ui/wizard/`: unified wizard, optional AI panel, shared controls, preset selection, reference extraction, palette/preview panel, and wizard container
+- `src/ui/wizard/useScenePreview.ts`, `scenePreviewAssets.ts`: structure-keyed indexed scene buffers and in-memory master RGBA cache
+- `public/presets/master/`, `public/presets/thumbs/`: 21 source masters and 21 default-palette pixelated thumbnails
 - `src/styles/`: small focused dark-theme base, shared components, Homepage, wizard, Docs, and Studio layout/panel styles
 - `src/core/__tests__/core.test.ts`, `palette-presets.test.ts`, `presets.test.ts`: schema, quantization, stable palette allocations, and all 21 presets
 - `src/core/__tests__/dsl.test.ts`, `regions.test.ts`, `dsl-linter.test.ts`: exact raster coverage, symmetry, region transforms, compositing, and diagnostics
@@ -158,9 +164,12 @@ Last verified: December 3, 2026.
 - Patch 2A Playwright: EN/LTR and FA/RTL at 1280×720 and 1440×900; all five menus, hover/keyboard/Escape/outside dismissal, checkmarks, presets, exact IndexedDB saves/toasts, export and shortcuts dialogs pass
 - Patch 2A Playwright: panel moves, pointer/keyboard resizing, layout persistence after reload, reference-loaded toolbar, selection clear, dialog shortcut guards, Docs/Wizard/Home/Close navigation verified in both languages; zero console errors and no toolbar/page overflow
 - Patch 2B: 27 Vitest files / 329 tests, lint and production build pass; Playwright verified EN/LTR and FA/RTL tabs, dock move menu and HTML drag/drop (including empty zones), timeline close/reopen, Focus Canvas/Reset Layout, all three resize directions, localStorage reload persistence, and zero console errors
+- Patch 3 quality gates: 28 Vitest files / 335 tests, lint and production build pass; `npm run presets:build` generated all 42 WebPs at 480×270 and 160×90
+- Patch 3 Playwright: all 21 thumbnails loaded at 16:9 in EN/LTR and FA/RTL; 128px scene rendered at 480×270 and badge updated at 32px/16px; Sprite badge followed the active tile size
+- Patch 3 Playwright: in-place swatch recolored the cached scene, appended distinct swatch received scene pixels, and clean bilingual QA had zero console errors
 
 ## Next Pass
-**Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2B dock controls. Phase 2 remains outside the current scope.
+**Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2B docks and Patch 3 scene previews. Phase 2 remains outside the current scope.
 
 ## Open Bugs / Notes
 - No known Phase 1 blockers. The local MCP server owns loopback port 43110; the newest browser tab owns RPC, and disconnected sessions retain manual access. Sprite sheets download PNG and JSON separately; oversized sheets offer a translated error. Canvas zoom is 1x..48x; playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.

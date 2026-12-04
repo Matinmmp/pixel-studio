@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Bot } from 'lucide-react'
+import { STYLE_PRESETS } from '../../core/presets'
 import { GlobalHeader } from '../components/GlobalHeader'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
@@ -12,6 +13,7 @@ import { RampPreviewPanel } from './RampPreviewPanel'
 export function StyleWizard() {
   const { t } = useTranslation()
   const [useAgent, setUseAgent] = useState(false)
+  const [selectedPreset, setSelectedPreset] = useState(STYLE_PRESETS[0].id)
   const draft = useStudioStore(state => state.wizardDraft)
   const updateDraft = useStudioStore(state => state.updateWizardDraft)
   const createNewProject = useStudioStore(state => state.createNewProject)
@@ -27,7 +29,8 @@ export function StyleWizard() {
         <div className="wizard-form-content">
           <label className="field-group project-name-field"><span className="field-label">{t('projectName')}</span>
             <input value={draft.name} onChange={event => updateDraft({ name: event.target.value })} placeholder={t('projectNameHint')} /></label>
-          <PresetPicker contract={draft.styleContract} onChange={updateContract} />
+            <PresetPicker contract={draft.styleContract} onChange={updateContract}
+              selected={selectedPreset} onSelect={setSelectedPreset} />
           <ReferenceImageInput onExtract={updateRamps} onPreview={setPreview} previewUrl={draft.referencePreviewUrl} />
           <div className="contract-divider" /><ContractControls contract={draft.styleContract} onChange={updateContract} />
           <div className="agent-toggle-card">
@@ -43,7 +46,7 @@ export function StyleWizard() {
         </div>
         <div className="wizard-footer"><button type="button" className="button button-quiet" onClick={() => setView('home')}>{t('cancel')}</button>
           <button type="submit" className="button button-primary button-large">{t('createProject')}</button></div>
-      </form><RampPreviewPanel contract={draft.styleContract} onChange={updateContract} /></div>
+        </form><RampPreviewPanel contract={draft.styleContract} onChange={updateContract} presetId={selectedPreset} /></div>
     </main></div>
   )
 }
