@@ -60,7 +60,7 @@ export function useStudioMenus(actions: StudioActions): StudioMenu[] {
       { label: 'resetLayout', run: layout.resetLayout },
     ] },
     { label: 'menuHelp', items: [
-      { label: 'menuDocumentation', run: () => s.setView('docs') },
+      { label: 'menuDocumentation', run: () => { void actions.navigate('docs') } },
       { label: 'mcpSetup', run: () => actions.openModal('agent') },
       { label: 'keyboardShortcuts', run: () => actions.openModal('shortcuts') },
     ] },

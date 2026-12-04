@@ -74,6 +74,7 @@ Last verified: December 4, 2026.
 - [x] Built 21 master and 21 palette-quantized thumbnail WebPs from local raw preset images; raw source folders are ignored by Git
 - [x] Patch 4A: portalled/clamped dock menus and tooltips, unified accessible modals, bilingual delete confirmation, unblocked tool shortcuts, and unclipped timeline frames
 - [x] Patch 4B: bilingual ramp labels and bidi-safe bridge URLs, reference clearing, accessible tree/tool names, singular clip labels, readable typography/contrast, true timeline collapse, and zoomable scrollable export previews
+- [x] Modernization Refactor 1: React Router v7 routes, lazy Wizard/Studio/Docs chunks, deep-link IndexedDB restore, route-synced MCP context, native localized document metadata, and SPA redirects; see `src/router.tsx`, `src/ui/studio/StudioRoute.tsx`, and `public/_redirects`
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -172,6 +173,7 @@ Last verified: December 4, 2026.
 - Patch 4A: 335 tests, lint/build pass; EN/FA at 1440×900 and 1280×720 verified menu portals/dismissal, all tool shortcuts, modal focus/Escape, delete confirmation, tooltip clamping, unclipped frames, and zero console errors
 - Patch 4B quality gates: 337 tests in 29 files, lint, build, and `git diff --check` pass
 - Patch 4B Playwright: EN/LTR and FA/RTL verified wizard labels/ramp names/reference clearing, bridge URL validation and LTR isolation, accessible tree names, singular clip labels, tool shortcuts, readable text, true timeline collapse, and translated preview zoom controls; 400% preview scrolls to all canvas edges with no page overflow and zero console errors
+- Refactor 1 verification: 337 tests, lint, build, and separate Wizard/Studio/Docs chunks pass; Playwright verified route titles, header/menu navigation, history, IndexedDB reload, bilingual missing-project fallback, synced MCP active view, and zero current console errors
 
 ## Next Pass
 **Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2B docks and Patch 3 scene previews. Phase 2 remains outside the current scope.

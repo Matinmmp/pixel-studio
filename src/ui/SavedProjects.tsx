@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Clock3, FolderOpen, Trash2 } from 'lucide-react'
 import type { Project } from '../core/types'
-import { useStudioStore } from '../store/useStudioStore'
 import { listProjects } from '../store/db'
 import { useTranslation } from '../i18n'
 
-export function SavedProjects({ refreshKey, onDelete }: { refreshKey: number; onDelete(project: Project): void }) {
+export function SavedProjects({ refreshKey, onDelete, onOpen }: { refreshKey: number; onDelete(project: Project): void; onOpen(id: string): void }) {
   const [projects, setProjects] = useState<Project[]>([])
   const { t, language } = useTranslation()
-  const openProject = useStudioStore(state => state.openProject)
   useEffect(() => {
     let active = true
     void listProjects().then(items => {
@@ -24,7 +22,7 @@ export function SavedProjects({ refreshKey, onDelete }: { refreshKey: number; on
           <article className="project-row" key={project.id}>
             <div className="project-thumb"><span className="thumb-grid" /></div>
             <div className="project-info"><h3>{project.name}</h3><div className="project-meta"><span>{project.assets.length} {t('assets')}</span><span>{project.styleContract.baseTileSize}×{project.styleContract.baseTileSize}</span><span><Clock3 size={12} />{new Date(project.updatedAt).toLocaleDateString(language === 'fa' ? 'fa-IR' : 'en-US')}</span></div></div>
-            <div className="project-actions"><button className="button button-small button-primary" onClick={() => void openProject(project.id)}>{t('open')} <ArrowUpRight size={14} /></button><button className="icon-button danger-hover" aria-label={t('delete')} onClick={() => onDelete(project)}><Trash2 size={16} /></button></div>
+            <div className="project-actions"><button className="button button-small button-primary" onClick={() => onOpen(project.id)}>{t('open')} <ArrowUpRight size={14} /></button><button className="icon-button danger-hover" aria-label={t('delete')} onClick={() => onDelete(project)}><Trash2 size={16} /></button></div>
           </article>
         ))}</div>}
       </section>

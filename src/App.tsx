@@ -1,8 +1,5 @@
 import { useEffect } from 'react'
-import { DocsPage } from './ui/DocsPage'
-import { HomePage } from './ui/HomePage'
-import { StudioWorkspace } from './ui/studio/StudioWorkspace'
-import { StyleWizard } from './ui/wizard/StyleWizard'
+import { AppRouter } from './router'
 import { useStudioStore } from './store/useStudioStore'
 import { startMcpBridge } from './bridge/mcpClient'
 
@@ -27,8 +24,5 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [activeView, undo, redo])
-  if (activeView === 'wizard') return <StyleWizard />
-  if (activeView === 'docs') return <DocsPage />
-  if (activeView === 'studio') return <StudioWorkspace />
-  return <HomePage />
+  return <AppRouter />
 }

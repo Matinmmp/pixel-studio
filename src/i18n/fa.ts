@@ -73,6 +73,7 @@ const fa: Record<keyof typeof en, string> = {
   canvasComingBody: 'دارایی‌ها را مرتب کنید، ابزار برگزینید و پالت زنده خود را تنظیم کنید.', dimensions: 'ابعاد',
   toolShortcuts: 'میانبر ابزارها', saveLocal: 'ذخیره محلی · پالت شاخص‌دار', viewportSettings: 'تنظیمات نمای بوم',
   studioDocs: 'بازگشت به استودیو', referenceReadError: 'خواندن تصویر ممکن نیست. فایل تصویر دیگری انتخاب کنید.',
+  routeLoading: 'در حال بارگذاری پیکسل استودیو…', loadingProject: 'در حال باز کردن پروژه…', projectNotFound: 'پروژه پیدا نشد',
   pixelCanvas: 'بوم پیکسل', canvasStatus: 'وضعیت بوم', coordinates: 'مختصات پیکسل', zoomLevel: 'میزان بزرگ‌نمایی',
   canvasGestures: 'چرخ ماوس برای زوم · کشیدن با دکمه وسط یا فاصله و کشیدن برای جابه‌جایی · Esc برای لغو حرکت',
   timeline: 'خط زمان', collapseTimeline: 'جمع کردن خط زمان', expandTimeline: 'باز کردن خط زمان',

@@ -10,6 +10,7 @@ import { TopBar } from './TopBar'
 import { PixelCanvas } from './canvas/PixelCanvas'
 import { ExportModal } from './export/ExportModal'
 import { usePlaybackTimer } from './timeline/usePlaybackTimer'
+import { useStudioStore } from '../../store/useStudioStore'
 import { useStudioActions } from './useStudioActions'
 import '../../styles/studio-menu.css'
 import '../../styles/studio-docks.css'
@@ -17,10 +18,13 @@ import '../../styles/studio-docks.css'
 export function StudioWorkspace() {
   usePlaybackTimer()
   const { t, language } = useTranslation()
+  const projectName = useStudioStore(state => state.project?.name ?? '')
   const actions = useStudioActions()
   const layout = useLayoutStore()
   const hasPanels = (zone: Zone) => layout[zone].panelIds.some(id => !layout.hiddenPanels.includes(id))
   return <div className="studio-workspace h-screen w-screen overflow-hidden flex flex-col" dir={language === 'fa' ? 'rtl' : 'ltr'} aria-label={t('studioTitle')}>
+    <title>{`${projectName} — Pixel Studio`}</title>
+    <meta name="description" content={`${projectName} — Pixel Studio project workspace.`} />
     <MenuBar actions={actions} />
     <TopBar openModal={actions.openModal} />
     <div className="studio-body">

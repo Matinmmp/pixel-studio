@@ -1,4 +1,5 @@
 import { useRef, useState, type RefObject } from 'react'
+import { useNavigate } from 'react-router'
 import { Upload } from 'lucide-react'
 import { useTranslation } from '../../i18n'
 import { saveProject } from '../../store/db'
@@ -10,6 +11,7 @@ export function ProjectImportButton({ studio = false, inputRef, menuOnly = false
   studio?: boolean; inputRef?: RefObject<HTMLInputElement | null>; menuOnly?: boolean
 }) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const ownInput = useRef<HTMLInputElement>(null)
   const input = inputRef ?? ownInput
   const [busy, setBusy] = useState(false)
@@ -20,7 +22,7 @@ export function ProjectImportButton({ studio = false, inputRef, menuOnly = false
     try {
       const project = deserializePxprojToProject(await file.text())
       await saveProject(project)
-      await useStudioStore.getState().openProject(project.id)
+      navigate(`/studio/${project.id}`)
     } catch { setError(true) }
     finally { setBusy(false) }
   }

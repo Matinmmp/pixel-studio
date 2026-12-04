@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, NavLink } from 'react-router'
 import { ExternalLink, Hexagon, Radio } from 'lucide-react'
 import { useStudioStore } from '../../store/useStudioStore'
 import { useTranslation, setLanguage } from '../../i18n'
@@ -7,18 +8,16 @@ import { AgentModal } from './AgentModal'
 export function GlobalHeader() {
   const { t, language } = useTranslation()
   const [showAgent, setShowAgent] = useState(false)
-  const activeView = useStudioStore(state => state.activeView)
-  const setView = useStudioStore(state => state.setView)
   const mcpConnected = useStudioStore(state => state.mcpConnected)
-  const nav = [{ view: 'home' as const, label: t('home') }, { view: 'wizard' as const, label: t('newProject') }, { view: 'docs' as const, label: t('docs') }]
+  const nav = [{ to: '/', label: t('home') }, { to: '/new', label: t('newProject') }, { to: '/docs', label: t('docs') }]
   return (
     <>
       <header className="global-header">
-        <button className="brand" onClick={() => setView('home')} aria-label={t('home')}>
+        <Link className="brand" to="/" aria-label={t('home')}>
           <span className="brand-mark"><Hexagon size={20} strokeWidth={2.4} /></span><span>{t('brand')}</span>
-        </button>
+        </Link>
         <nav className="main-nav" aria-label={t('mainNavigation')}>
-          {nav.map(item => <button key={item.view} className={`nav-link ${activeView === item.view ? 'active' : ''}`} onClick={() => setView(item.view)}>{item.label}</button>)}
+          {nav.map(item => <NavLink key={item.to} to={item.to} end={item.to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>{item.label}</NavLink>)}
         </nav>
         <div className="header-actions">
           <a className="github-link" href="https://github.com/Matinmmp/pixel-studio" target="_blank" rel="noreferrer"><ExternalLink size={16} /><span>{t('github')}</span></a>

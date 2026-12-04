@@ -7,6 +7,7 @@
 @import "./styles/studio-layout.css";
 @import "./styles/studio-panels.css";
 @import "./styles/studio-export.css";
+@import "./styles/router.css";
 
 :root {
   --font-sans: "Inter", system-ui, sans-serif;

@@ -1,4 +1,5 @@
 import { Download, Hexagon, Radio, Redo2, Undo2 } from 'lucide-react'
+import { Link } from 'react-router'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
 import { ReferenceControls } from './ReferenceControls'
@@ -10,7 +11,7 @@ export function TopBar({ openModal }: { openModal(modal: StudioModal): void }) {
   const s = useStudioStore()
   return <header className="studio-topbar" aria-label={t('quickToolbar')}>
     <div className="toolbar-group studio-project-heading">
-      <Hexagon size={19} className="studio-brand-icon" />
+      <Link to="/" className="studio-home-link" aria-label={t('home')}><Hexagon size={19} className="studio-brand-icon" /></Link>
       <strong title={s.project?.name} aria-label={t('projectName')}>{s.project?.name}</strong>
     </div>
     <div className="toolbar-group history-controls">

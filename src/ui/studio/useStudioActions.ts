@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router'
 import type { TranslationKey } from '../../i18n'
 import { saveProjectNow } from '../../store/projectPersistence'
 import { useStudioStore, type ActiveView } from '../../store/useStudioStore'
@@ -6,6 +7,7 @@ import { useStudioStore, type ActiveView } from '../../store/useStudioStore'
 export type StudioModal = 'export' | 'agent' | 'shortcuts'
 
 export function useStudioActions() {
+  const routeNavigate = useNavigate()
   const [modal, setModal] = useState<StudioModal | null>(null)
   const [toast, setToast] = useState<{ key: TranslationKey } | null>(null)
   const importInput = useRef<HTMLInputElement>(null)
@@ -21,9 +23,12 @@ export function useStudioActions() {
   const navigate = useCallback(async (view: ActiveView | 'close') => {
     if (!await saveNow()) return
     const state = useStudioStore.getState()
-    if (view === 'close') state.closeProject()
-    else state.setView(view)
-  }, [saveNow])
+    if (view === 'close') { state.closeProject(); routeNavigate('/'); return }
+    if (view === 'home') routeNavigate('/')
+    else if (view === 'wizard') routeNavigate('/new')
+    else if (view === 'docs') routeNavigate('/docs')
+    else if (state.project) routeNavigate(`/studio/${state.project.id}`)
+  }, [saveNow, routeNavigate])
   useEffect(() => {
     if (!toast) return
     const timer = window.setTimeout(() => setToast(null), 2400)

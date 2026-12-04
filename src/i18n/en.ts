@@ -71,6 +71,7 @@ const en = {
   canvasComingBody: 'Organize assets, choose tools, and shape your live palette here.', dimensions: 'Dimensions',
   toolShortcuts: 'Tool shortcuts', saveLocal: 'Saved locally · Indexed palette', viewportSettings: 'Viewport settings',
   studioDocs: 'Back to Studio', referenceReadError: 'Unable to read this image. Choose another image file.',
+  routeLoading: 'Loading Pixel Studio…', loadingProject: 'Opening your project…', projectNotFound: 'Project not found',
   pixelCanvas: 'Pixel canvas', canvasStatus: 'Canvas status', coordinates: 'Pixel coordinates', zoomLevel: 'Zoom level',
   canvasGestures: 'Scroll to zoom · Middle drag or Space + drag to pan · Esc cancels a gesture',
   timeline: 'Timeline', collapseTimeline: 'Collapse timeline', expandTimeline: 'Expand timeline',

@@ -31,7 +31,7 @@ export interface StudioState extends StudioUiState, StudioPlaybackState {
   setMcpConnected(connected: boolean): void
   updateWizardDraft(patch: Partial<StudioState['wizardDraft']>): void
   createNewProject(name: string, styleContract: StyleContract): Promise<void>
-  openProject(id: string): Promise<void>
+  openProject(id: string): Promise<boolean>
   closeProject(): void
   selectAsset(id: string): void
   setActiveLayer(id: string): void
@@ -43,6 +43,7 @@ export interface StudioState extends StudioUiState, StudioPlaybackState {
 const history = new HistoryManager()
 const starterStyle = structuredClone(STYLE_PRESETS[0].styleContract)
 const newId = () => crypto.randomUUID()
+let projectLoadToken = 0
 
 export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
   const adoptProject = (project: Project) => {
@@ -72,6 +73,7 @@ export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
       setMcpConnected: mcpConnected => set({ mcpConnected }),
     updateWizardDraft: patch => set(state => { Object.assign(state.wizardDraft, patch) }),
     async createNewProject(name, styleContract) {
+      projectLoadToken++
       get().clearReference()
       const timestamp = new Date().toISOString()
       let project: Project = { id: newId(), name: name.trim() || 'Untitled Project', createdAt: timestamp,
@@ -107,8 +109,9 @@ export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
       await saveProject(project)
     },
     async openProject(id) {
+      const request = ++projectLoadToken
       const project = await loadProject(id)
-      if (!project) return
+      if (request !== projectLoadToken || !project) return false
       get().clearReference()
       history.clear()
       const asset = project.assets[0]; const clip = asset?.clips[0]; const layer = clip?.frames[0]?.layers[0]
@@ -118,8 +121,10 @@ export const useStudioStore = create<StudioState>()(immer((set, get, api) => {
         state.project = project; state.activeView = 'studio'; state.activeAssetId = asset?.id ?? null
         state.activeClipId = clip?.id ?? null; state.activeFrameIndex = 0; state.activeLayerId = layer?.id ?? null
       })
+      return true
     },
     closeProject() {
+      projectLoadToken++
       get().clearReference()
       history.clear()
       set(state => {

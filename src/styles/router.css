@@ -1,0 +1,32 @@
+.route-state {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #e8eaf0;
+  background: #0b0d12;
+}
+.route-loading-card, .project-missing-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px solid #272b36;
+  border-radius: 16px;
+  background: #12151d;
+  padding: 22px 26px;
+  color: #aeb4c2;
+}
+.route-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #343a48;
+  border-top-color: #9b8aff;
+  border-radius: 50%;
+  animation: route-spin 800ms linear infinite;
+}
+.project-missing-card { max-width: 420px; flex-direction: column; text-align: center; padding: 32px; }
+.project-missing-card h1 { margin: 0; color: #f3f4f7; font-size: 1.3rem; }
+.studio-home-link { display: flex; align-items: center; }
+@keyframes route-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .route-spinner { animation-duration: 2s; } }
