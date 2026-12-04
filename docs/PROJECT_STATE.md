@@ -76,6 +76,7 @@ Last verified: December 4, 2026.
 - [x] Patch 4B: bilingual ramp labels and bidi-safe bridge URLs, reference clearing, accessible tree/tool names, singular clip labels, readable typography/contrast, true timeline collapse, and zoomable scrollable export previews
 - [x] Modernization Refactor 1: React Router v7 routes, lazy Wizard/Studio/Docs chunks, deep-link IndexedDB restore, route-synced MCP context, native localized document metadata, and SPA redirects; see `src/router.tsx`, `src/ui/studio/StudioRoute.tsx`, and `public/_redirects`
 - [x] Modernization Refactor 2: Tailwind v4 `@theme` studio tokens and pixelated utility; composable React 19 Button, IconButton, Input, Select, and Badge primitives; targeted bilingual header, home, wizard, and Studio refactors
+- [x] Modernization Refactor 2B-1: Tailwind-only primitives, Home/saved projects, Wizard, Docs, Global Header, Help Tooltip, and shared modal flows; removed Home/Wizard/Docs/Agent-only CSS
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -105,7 +106,7 @@ Last verified: December 4, 2026.
 - `src/ui/wizard/`: unified wizard, optional AI panel, shared controls, preset selection, reference extraction, palette/preview panel, and wizard container
 - `src/ui/wizard/useScenePreview.ts`, `scenePreviewAssets.ts`: structure-keyed indexed scene buffers and in-memory master RGBA cache
 - `public/presets/master/`, `public/presets/thumbs/`: 21 source masters and 21 default-palette pixelated thumbnails
-- `src/styles/`: small focused dark-theme base, shared components, Homepage, wizard, Docs, and Studio layout/panel styles
+- `src/styles/`: shared dark-theme base and remaining Studio/router styles; Home, Wizard, Docs, Header, and shared modal surfaces use Tailwind utilities
 - `src/core/__tests__/core.test.ts`, `palette-presets.test.ts`, `presets.test.ts`: schema, quantization, stable palette allocations, and all 21 presets
 - `src/core/__tests__/dsl.test.ts`, `regions.test.ts`, `dsl-linter.test.ts`: exact raster coverage, symmetry, region transforms, compositing, and diagnostics
 - `src/core/__tests__/command-bus.test.ts`, `command-validation.test.ts`, `agent-tools.test.ts`: structural/drawing inverses, invalid command isolation, multi-asset recolor history, all 255 ASCII indices, and 128px reference mapping; `fixtures.ts` supplies shared data
@@ -121,7 +122,7 @@ Last verified: December 4, 2026.
 - `src/bridge/mcpClient.ts`, `mcpTransport.ts`, `mcpSocket.worker.ts`: singleton browser lifecycle, worker socket transport, live status, reconnect and retry cleanup
 - `src/bridge/mcpProtocol.ts`, `mcpHandlers.ts`, `mcpTargets.ts`: validated JSON RPC, detached context/wizard results, and active/explicit target resolution
 - `src/bridge/mcpCommands.ts`, `mcpInspection.ts`: agent command-bus dispatch, compact manifests, palette legend, ASCII/reference inspection, and linter results
-- `src/bridge/mcpConfig.ts`, `src/ui/components/AgentSetup.tsx`, `BridgeSettings.tsx`, `AgentModal.tsx`, `src/styles/agent.css`: bilingual four-client configuration and bidi-safe bridge controls
+- `src/bridge/mcpConfig.ts`, `src/ui/components/AgentSetup.tsx`, `BridgeSettings.tsx`, `AgentModal.tsx`: bilingual four-client configuration and bidi-safe bridge controls
 - `src/bridge/__tests__/`: 12 lifecycle, worker transport, handler/history, and config tests; `src/App.tsx` mounts the bridge across application views
 
 ## Verification
@@ -165,15 +166,12 @@ Last verified: December 4, 2026.
 - Milestone 5B Playwright: both locales downloaded valid 2x 64x64 PNGs, ZIPs with two frame PNGs/metadata, and .pxproj backups restoring 48 painted pixels and native Uint8Array layers; backup scale disabled
 - Milestone 5B Playwright: zero browser console errors throughout fresh-page live QA; canvas readback performance warnings came only from QA pixel inspection
 - Every new or edited source/config/documentation file remains below 180 lines; browser verification artifacts stay local in ignored `.playwright-mcp/`
-- Patch 2A quality gates: 27 Vitest files / 329 tests, lint and production build pass; layout and immediate-save regressions included
-- Patch 2A Playwright: EN/LTR and FA/RTL at 1280×720 and 1440×900; all five menus, keyboard/Escape/outside dismissal, saves, panel moves/resizing/persistence, reference toolbar, dialogs and navigation pass with zero console errors or overflow
-- Patch 2B: 27 Vitest files / 329 tests, lint and production build pass; Playwright verified EN/LTR and FA/RTL tabs, dock move menu and HTML drag/drop (including empty zones), timeline close/reopen, Focus Canvas/Reset Layout, all three resize directions, localStorage reload persistence, and zero console errors
-- Patch 3 quality gates: 28 Vitest files / 335 tests, lint and production build pass; `npm run presets:build` generated all 42 WebPs at 480×270 and 160×90
-- Patch 3 Playwright: all 21 thumbnails loaded at 16:9 in EN/LTR and FA/RTL; 128px scene and Sprite/tile badges updated correctly; in-place swatch edits recolored cached scenes and appended swatches received scene pixels; zero console errors
-- Patch 4A: 335 tests, lint/build pass; EN/FA at 1440×900 and 1280×720 verified menu portals/dismissal, all tool shortcuts, modal focus/Escape, delete confirmation, tooltip clamping, unclipped frames, and zero console errors
-- Patch 4B quality gates: 337 tests in 29 files, lint, build, and `git diff --check` pass; Playwright EN/FA verified wizard labels, reference clearing, bridge URL isolation, accessible tree, shortcuts, timeline, 400% export preview, and zero overflow/errors
-- Refactor 1 verification: 337 tests, lint/build and separate Wizard/Studio/Docs chunks pass; Playwright verified routes, navigation, history, IndexedDB reload, bilingual fallback, MCP context sync, and zero console errors
-- Refactor 2: 337 tests, lint/build and `git diff --check` pass; Playwright verified `/`, `/new`, and saved `/studio/:projectId`, Agent/Export modals and New Asset form in EN/LTR and FA/RTL, Vazirmatn, ≥13px text/controls, ≥4.5:1 sampled contrast, interactions, and zero console errors
+- Patches 2A–2B: 27 Vitest files / 329 tests, lint/build pass; Playwright EN/FA at 1280×720 and 1440×900 verified menus, saves, persistent docks, drag/drop, resizing, dialogs, and zero console errors
+- Patch 3: 28 Vitest files / 335 tests, lint/build pass; all 42 preview WebPs built; Playwright verified 21 bilingual previews, 128px scene/sprite updates and live palette recoloring without console errors
+- Patches 4A–4B: 337 tests, lint/build and diff checks pass; Playwright EN/FA verified menus, shortcuts, dialogs, tooltips, wizard/reference, timeline and 400% export preview without overflow/errors
+- Refactor 1: 337 tests, lint/build and route chunks pass; Playwright verified navigation, history, IndexedDB reload, bilingual fallback, MCP context sync, and zero console errors
+- Refactor 2 baseline: 337 tests, lint/build and diff checks pass; Playwright verified Home, Wizard, Studio, Agent/Export modals and New Asset form in EN/FA, Vazirmatn, ≥13px text, contrast, interactions, and zero errors
+- Refactor 2B-1: 337 tests, `npm run lint`, `npm run build`, and `git diff --check` pass; Playwright EN/FA on `/`, `/new`, `/docs`, and AgentModal at 1440×900/1280×720 verified Vazirmatn, no text below 13px, no overflow, modal fit, and zero console errors
 
 ## Next Pass
 **Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2B docks and Patch 3 scene previews. Phase 2 remains outside the current scope.

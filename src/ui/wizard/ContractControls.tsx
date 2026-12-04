@@ -15,9 +15,9 @@ export function ContractControls({ contract, onChange }: Props) {
     { key: 'shadingStyle', help: 'toolShading', options: [['flat', 'shadeFlat'], ['cel', 'shadeCel'], ['soft', 'shadeSoft']].map(([value, label]) => ({ value, label: label as TranslationKey })) },
   ]
   return (
-    <div className="contract-controls">{fields.map(field => <div className="field-group" key={field.key}>
-      <label className="field-label" htmlFor={`contract-${field.key}`}>{t(field.key)} <HelpTooltip helpKey={field.help} /></label>
-      <select id={`contract-${field.key}`} value={contract[field.key]} onChange={event => onChange({ ...contract, [field.key]: field.key === 'baseTileSize' ? Number(event.target.value) as StyleContract['baseTileSize'] : event.target.value } as StyleContract)}>
+    <div className="grid grid-cols-2 gap-x-3 gap-y-3.5 max-[460px]:grid-cols-1">{fields.map(field => <div className="grid min-w-0 gap-1.5" key={field.key}>
+      <label className="flex min-h-6 items-center gap-2 text-sm font-medium" htmlFor={`contract-${field.key}`}>{t(field.key)} <HelpTooltip helpKey={field.help} /></label>
+      <select className="min-h-[41px] w-full rounded-md border border-studio-border bg-studio-surface px-3 py-[7px] text-[13px] text-studio-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60" id={`contract-${field.key}`} value={contract[field.key]} onChange={event => onChange({ ...contract, [field.key]: field.key === 'baseTileSize' ? Number(event.target.value) as StyleContract['baseTileSize'] : event.target.value } as StyleContract)}>
         {field.options.map(option => <option key={option.value} value={option.value}>{field.key === 'baseTileSize' ? option.label : t(option.label as TranslationKey)}</option>)}
       </select>
     </div>)}

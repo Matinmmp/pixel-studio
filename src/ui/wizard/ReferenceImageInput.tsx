@@ -40,10 +40,10 @@ export function ReferenceImageInput({ onExtract, onPreview, previewUrl }: Props)
     if (input.current) input.current.value = ''
   }
   return (
-    <div className="reference-upload"><label className="field-label" htmlFor="reference-image">{t('referenceImage')}</label>
-      <label className="upload-control" htmlFor="reference-image">{previewUrl || preview ? <img src={previewUrl || preview || ''} alt={t('referenceAlt')} /> : <span className="upload-icon"><ImagePlus size={18} /></span>}<span>{t('uploadReference')}</span><input ref={input} id="reference-image" type="file" accept="image/*" onChange={handleFile} /></label>
-      {(previewUrl || preview) && <><button type="button" className="button button-quiet clear-reference" onClick={clearReference}>{t('clearReference')}</button><p className="reference-clear-note">{t('clearReferenceNote')}</p></>}
-      {error && <span className="field-error">{t('imageError')}</span>}
+    <div className="grid gap-2"><label className="flex min-h-6 items-center gap-2 text-sm font-medium" htmlFor="reference-image">{t('referenceImage')}</label>
+      <label className="flex min-h-[55px] cursor-pointer items-center gap-3 rounded-md border border-dashed border-studio-border-strong bg-studio-bg px-3 py-2 text-sm text-studio-muted transition-colors hover:border-accent/50 hover:bg-accent/5">{previewUrl || preview ? <img className="size-[42px] rounded border border-studio-border-strong object-cover" src={previewUrl || preview || ''} alt={t('referenceAlt')} /> : <span className="grid size-[34px] place-items-center rounded-md bg-accent/5 text-accent"><ImagePlus size={18} /></span>}<span>{t('uploadReference')}</span><input className="sr-only" ref={input} id="reference-image" type="file" accept="image/*" onChange={handleFile} /></label>
+      {(previewUrl || preview) && <><button type="button" className="min-h-[34px] justify-self-start rounded-md px-2.5 text-[13px] font-medium text-studio-muted transition-colors hover:bg-studio-hover hover:text-studio-text" onClick={clearReference}>{t('clearReference')}</button><p className="text-sm leading-relaxed text-studio-muted">{t('clearReferenceNote')}</p></>}
+      {error && <span className="text-[13px] text-danger">{t('imageError')}</span>}
     </div>
   )
 }

@@ -60,12 +60,12 @@ export function BaseModal({ children, onClose, title, labelledBy, ariaLabel, cla
   }, [])
 
   return createPortal(
-    <div className="base-modal-backdrop" role="presentation" onClick={event => { if (event.target === event.currentTarget) onClose() }}>
-      <section ref={dialogRef} className={`modal-card base-modal-card ${className}`} role="dialog" aria-modal="true"
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#05060b]/75 p-4 backdrop-blur-sm motion-safe:animate-fade-in" role="presentation" onClick={event => { if (event.target === event.currentTarget) onClose() }}>
+      <section ref={dialogRef} className={`relative m-auto max-h-[calc(100dvh-32px)] w-[min(440px,100%)] overscroll-contain overflow-y-auto rounded-[13px] border border-studio-border bg-studio-surface p-[30px] text-studio-text shadow-[0_28px_80px_#0009] motion-safe:animate-modal-in ${className}`} role="dialog" aria-modal="true"
         aria-labelledby={labelledBy ?? (title ? titleId : undefined)} aria-label={ariaLabel} tabIndex={-1}>
-        {title ? <header className="base-modal-header"><h2 id={titleId}>{title}</h2>
-          <button type="button" className="icon-button base-modal-header-close" onClick={onClose} aria-label={t('close')}><X size={18} /></button>
-        </header> : <button type="button" className="icon-button modal-close" onClick={onClose} aria-label={t('close')}><X size={18} /></button>}
+        {title ? <header className="mb-5 flex items-center justify-between gap-3"><h2 id={titleId} className="text-xl font-semibold leading-tight">{title}</h2>
+          <button type="button" className="grid size-8 shrink-0 place-items-center rounded-md text-studio-muted transition-colors hover:bg-studio-hover hover:text-studio-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60" onClick={onClose} aria-label={t('close')}><X size={18} /></button>
+        </header> : <button type="button" className="absolute end-3.5 top-3.5 grid size-8 place-items-center rounded-md text-studio-muted transition-colors hover:bg-studio-hover hover:text-studio-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60" onClick={onClose} aria-label={t('close')}><X size={18} /></button>}
         {children}
       </section>
     </div>, document.body)
