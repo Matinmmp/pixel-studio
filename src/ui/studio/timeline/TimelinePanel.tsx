@@ -13,7 +13,7 @@ export function TimelinePanel({ docked = false }: { docked?: boolean }) {
   const { t } = useTranslation()
   const { state: s, clip } = useActiveContext()
   const [collapsed, setCollapsed] = useState(false)
-  return <section className={`timeline-panel ${collapsed ? 'is-collapsed' : 'h-40'}`} aria-label={t('timeline')}>
+    return <section className={`timeline-panel ${collapsed ? 'is-collapsed' : 'h-48'}`} aria-label={t('timeline')}>
     <header className="timeline-header">
       <h2><Film size={15} />{t('timeline')}</h2><HelpTooltip helpKey="helpTimeline" placement="top" />
       {clip && <span className="timeline-count" dir="ltr">{s.activeFrameIndex + 1} / {clip.frames.length}</span>}

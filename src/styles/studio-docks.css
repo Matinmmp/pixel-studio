@@ -17,13 +17,11 @@
 .dock-tab > [role="tab"] svg { flex: 0 0 auto; }
 .dock-tab > [role="tab"][aria-selected="true"] { border-top-color: var(--accent); color: #d2dfef; background: #1b2230; }
 .dock-tab > [role="tab"]:hover { color: #e0e9f7; }
-.dock-tab-close, .dock-tab-menu > summary { display: grid; width: 21px; flex: 0 0 21px; place-items: center; border: 0; padding: 0; color: #7788a0; background: #10141d; cursor: pointer; }
-.dock-tab-close:hover, .dock-tab-menu > summary:hover { color: #f0a3a3; background: #ffffff0a; }
+.dock-tab-close, .dock-tab-menu-trigger { display: grid; width: 21px; flex: 0 0 21px; place-items: center; border: 0; padding: 0; color: #7788a0; background: #10141d; cursor: pointer; }
+.dock-tab-close:hover, .dock-tab-menu-trigger:hover, .dock-tab-menu-trigger[aria-expanded="true"] { color: #f0a3a3; background: #ffffff0a; }
 .dock-tab-menu { position: relative; display: flex; flex: 0 0 21px; }
-.dock-tab-menu > summary { list-style: none; font-size: 18px; line-height: 1; }
-.dock-tab-menu > summary::-webkit-details-marker { display: none; }
-.dock-tab-menu-items { position: absolute; z-index: 30; top: calc(100% + 3px); inset-inline-end: 0; display: none; min-width: 142px; padding: 4px; border: 1px solid #3b4659; border-radius: 5px; background: #171d29; box-shadow: 0 8px 24px #0008; }
-.dock-tab-menu[open] .dock-tab-menu-items { display: grid; }
+.dock-tab-menu-trigger { font-size: 18px; line-height: 1; }
+.dock-tab-menu-items { z-index: 80; display: grid; min-width: 154px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow: auto; padding: 4px; border: 1px solid #3b4659; border-radius: 5px; background: #171d29; box-shadow: 0 8px 24px #0008; }
 .dock-tab-menu-items button { border: 0; border-radius: 3px; padding: 6px 8px; color: #c3cede; background: transparent; text-align: start; font-size: 12px; white-space: nowrap; }
 .dock-tab-menu-items button:hover { color: #e5f3d1; background: #b6f36a12; }
 .dock-panel-body { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #35435a #11151e; }

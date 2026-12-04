@@ -9,15 +9,22 @@ const shortcuts: Record<string, StudioTool> = {
   b: 'pencil', e: 'eraser', g: 'bucket', l: 'line', r: 'rect', c: 'circle', i: 'eyedropper', m: 'marquee',
 }
 
+function hasVisibleDialogOrMenu(): boolean {
+  return Array.from(document.querySelectorAll<HTMLElement>('dialog[open], [role="dialog"], [role="menu"]'))
+    .some(element => {
+      const style = getComputedStyle(element)
+      return style.display !== 'none' && style.visibility !== 'hidden' && element.getClientRects().length > 0
+    })
+}
+
 export function useCanvasKeys(cancel: () => void): boolean {
   const [space, setSpace] = useState(false)
   useEffect(() => {
     const release = () => { setSpace(false); cancel() }
     const down = (event: KeyboardEvent) => {
-      if (event.defaultPrevented) return
       const element = event.target
-      if (element instanceof HTMLElement && (element.isContentEditable || element.closest('input, textarea, select, dialog, [role="dialog"]'))) return
-      if (document.querySelector('dialog[open], [role="dialog"], [role="menu"]')) return
+      if (element instanceof HTMLElement && (element.isContentEditable || element.closest('input, textarea, select'))) return
+      if (hasVisibleDialogOrMenu()) return
       if (event.key === 'Escape') { cancel(); useStudioStore.getState().setSelectionBox(null); return }
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return
       if (event.code === 'Space') { event.preventDefault(); setSpace(true) }

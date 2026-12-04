@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
-import { StudioDialog } from './StudioDialog'
+import { BaseModal } from '../components/BaseModal'
 
 export function NewAssetModal({ onClose }: { onClose(): void }) {
   const { t } = useTranslation()
@@ -11,7 +11,7 @@ export function NewAssetModal({ onClose }: { onClose(): void }) {
   const [width, setWidth] = useState(String(s.project?.styleContract.baseTileSize ?? 32))
   const [height, setHeight] = useState(width)
   const valid = name.trim() && [width, height].every(value => Number.isInteger(Number(value)) && Number(value) >= 8 && Number(value) <= 128)
-  return <StudioDialog title={t('newAsset')} onClose={onClose}>
+  return <BaseModal title={t('newAsset')} onClose={onClose} className="new-asset-modal">
     <form className="studio-form" onSubmit={event => {
       event.preventDefault()
       if (!valid) return
@@ -20,7 +20,7 @@ export function NewAssetModal({ onClose }: { onClose(): void }) {
         payload: { id, name: name.trim(), folderId: folderId || null, width: Number(width), height: Number(height) } })
       s.selectAsset(id); onClose()
     }}>
-      <label className="field-group"><span>{t('assetName')}</span><input autoFocus required maxLength={100} value={name} onChange={e => setName(e.target.value)} /></label>
+      <label className="field-group"><span>{t('assetName')}</span><input data-autofocus required maxLength={100} value={name} onChange={e => setName(e.target.value)} /></label>
       <label className="field-group"><span>{t('targetFolder')}</span><select value={folderId} onChange={e => setFolderId(e.target.value)}>
         <option value="">{t('rootFolder')}</option>{s.project?.folders.map(folder => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
       </select></label>
@@ -30,5 +30,5 @@ export function NewAssetModal({ onClose }: { onClose(): void }) {
       </div>
       <footer><button type="button" className="studio-button" onClick={onClose}>{t('cancel')}</button><button className="studio-button primary" disabled={!valid}>{t('createAsset')}</button></footer>
     </form>
-  </StudioDialog>
+  </BaseModal>
 }

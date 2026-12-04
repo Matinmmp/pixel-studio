@@ -1,4 +1,4 @@
-.timeline-panel { position: relative; z-index: 4; display: flex; height: 160px; flex: 0 0 auto; flex-direction: column; min-width: 0; border-top: 1px solid #354052; background: #111620; box-shadow: 0 -6px 24px #0002; }
+.timeline-panel { position: relative; z-index: 4; display: flex; height: 192px; flex: 0 0 auto; flex-direction: column; min-width: 0; border-top: 1px solid #354052; background: #111620; box-shadow: 0 -6px 24px #0002; }
 .timeline-panel.is-collapsed { height: 36px; }
 .timeline-header { display: flex; flex: 0 0 35px; align-items: center; gap: 9px; min-width: 0; padding-inline: 13px 8px; border-bottom: 1px solid #ffffff08; overflow-x: auto; scrollbar-width: thin; }
 .timeline-header h2 { display: flex; flex-shrink: 0; align-items: center; gap: 7px; color: #c6d0e0; font-size: 13px; font-weight: 550; }
@@ -24,7 +24,7 @@
 .timeline-loop { display: inline-flex; align-items: center; gap: 5px; color: #b1bfd3; font-size: 13px; white-space: nowrap; }
 .timeline-loop input { accent-color: var(--accent); }
 .timeline-pivot { margin-inline-start: auto; }
-.timeline-frame-scroll { display: flex; flex: 1; align-items: center; gap: 7px; min-height: 0; overflow: auto hidden; padding: 5px 12px; scrollbar-width: thin; scrollbar-color: #3b4a60 #111620; }
+.timeline-frame-scroll { display: flex; flex: 1 0 100px; align-items: center; gap: 7px; min-height: 100px; overflow-x: auto; overflow-y: hidden; padding: 8px 12px; scrollbar-width: thin; scrollbar-color: #3b4a60 #111620; }
 .timeline-frame { position: relative; display: grid; flex: 0 0 64px; height: 62px; place-items: center; border: 1px solid #374154; border-radius: 5px; padding: 0; background: repeating-conic-gradient(#1e2633 0% 25%, #171e29 0% 50%) 0 / 12px 12px; }
 .timeline-frame:hover { border-color: #7c8aa0; }
 .timeline-frame[aria-pressed="true"] { border: 2px solid var(--accent); box-shadow: 0 0 0 1px #b6f36a25; }

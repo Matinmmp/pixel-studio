@@ -1,9 +1,10 @@
-import { X, Radio } from 'lucide-react'
+import { Radio } from 'lucide-react'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
 import { reconnectMcpBridge } from '../../bridge/mcpClient'
 import { AgentSetup } from './AgentSetup'
 import { BridgeSettings } from './BridgeSettings'
+import { BaseModal } from './BaseModal'
 import '../../styles/agent.css'
 
 interface Props { open: boolean; onClose: () => void }
@@ -13,9 +14,7 @@ export function AgentModal({ open, onClose }: Props) {
   const connected = useStudioStore(state => state.mcpConnected)
   if (!open) return null
   return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
-      <section className="modal-card agent-modal" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
-        <button className="icon-button modal-close" onClick={onClose} aria-label={t('close')}><X size={18} /></button>
+    <BaseModal onClose={onClose} labelledBy="agent-modal-title" className="agent-modal">
         <div className="modal-icon"><Radio size={21} /></div>
         <p className="eyebrow">{t('localBridge')}</p>
         <h2 id="agent-modal-title">{t('mcpTitle')}</h2>
@@ -26,7 +25,6 @@ export function AgentModal({ open, onClose }: Props) {
         <BridgeSettings />
         <AgentSetup />
         <button className="button button-primary modal-action" onClick={onClose}>{t('close')}</button>
-      </section>
-    </div>
+    </BaseModal>
   )
 }

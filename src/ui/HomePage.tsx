@@ -1,9 +1,12 @@
+import { useState } from 'react'
 import { ArrowDown, ArrowRight, Bot, Braces, Layers3, Palette, Sparkles } from 'lucide-react'
 import { GlobalHeader } from './components/GlobalHeader'
 import { SavedProjects } from './SavedProjects'
-import { useStudioStore } from '../store/useStudioStore'
+import { deleteSavedProject, useStudioStore } from '../store/useStudioStore'
 import { useTranslation } from '../i18n'
 import { ProjectImportButton } from './components/ProjectImportButton'
+import { ConfirmDeleteModal } from './components/ConfirmDeleteModal'
+import type { Project } from '../core/types'
 
 const features = [
   { icon: Layers3, key: 'capabilityHierarchy', number: '01' },
@@ -15,6 +18,14 @@ const features = [
 export function HomePage() {
   const { t } = useTranslation()
   const setView = useStudioStore(state => state.setView)
+  const [pendingDelete, setPendingDelete] = useState<Project | null>(null)
+  const [savedProjectsVersion, setSavedProjectsVersion] = useState(0)
+  const confirmDelete = async () => {
+    if (!pendingDelete) return
+    await deleteSavedProject(pendingDelete.id)
+    setPendingDelete(null)
+    setSavedProjectsVersion(version => version + 1)
+  }
   return (
     <div className="app-page home-page">
       <GlobalHeader />
@@ -30,9 +41,11 @@ export function HomePage() {
         <section className="capabilities-section" id="capabilities"><div className="section-heading"><div><p className="eyebrow">{t('toolsEyebrow')}</p><h2>{t('capabilities')}</h2></div><span className="section-index">01 — 04</span></div>
           <div className="feature-grid">{features.map(({ icon: Icon, key, number }) => <article className="feature-card" key={key}><div className="feature-top"><span className="feature-icon"><Icon size={18} /></span><span className="feature-number">{number}</span></div><h3>{t(key)}</h3><span className="feature-line" /></article>)}</div>
         </section>
-        <SavedProjects />
+        <SavedProjects refreshKey={savedProjectsVersion} onDelete={setPendingDelete} />
       </main>
       <footer className="site-footer"><span>{t('brand')} <i>·</i> {t('footerTagline')}</span><span>{t('footerIndex')}</span></footer>
+      {pendingDelete && <ConfirmDeleteModal projectName={pendingDelete.name} onCancel={() => setPendingDelete(null)}
+        onConfirm={() => { void confirmDelete() }} />}
     </div>
   )
 }

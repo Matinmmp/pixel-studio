@@ -10,7 +10,7 @@ export function defaultLayout(): WorkspaceLayout {
   return {
     left: { panelIds: ['project', 'tools'], activePanelId: 'project', size: 260 },
     right: { panelIds: ['palette', 'layers'], activePanelId: 'palette', size: 280 },
-    bottom: { panelIds: ['timeline'], activePanelId: 'timeline', size: 170 },
+      bottom: { panelIds: ['timeline'], activePanelId: 'timeline', size: 210 },
     hiddenPanels: [],
   }
 }

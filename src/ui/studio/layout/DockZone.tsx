@@ -1,10 +1,11 @@
-import { useEffect, useState, type DragEvent } from 'react'
+import { useCallback, useEffect, useState, type DragEvent } from 'react'
 import { X } from 'lucide-react'
 import { useTranslation } from '../../../i18n'
-import { DOCK_ZONES, PANEL_IDS } from '../../../store/layoutState'
+import { PANEL_IDS } from '../../../store/layoutState'
 import { useLayoutStore, type DockZone as Zone, type PanelId } from '../../../store/useLayoutStore'
 import { dockLabels } from '../panelLabels'
 import { panelRegistry } from './panelRegistry'
+import { DockMoveMenu } from './DockMoveMenu'
 
 const dragEvent = 'pixel-studio-panel-drag'
 const panelType = 'application/x-pixel-studio-panel'
@@ -19,6 +20,8 @@ export function DockZone({ zone }: { zone: Zone }) {
   const layout = useLayoutStore()
   const [dragging, setDragging] = useState(false)
   const [over, setOver] = useState(false)
+  const [menu, setMenu] = useState<{ panelId: PanelId; anchor: HTMLButtonElement } | null>(null)
+  const closeMenu = useCallback(() => setMenu(null), [])
   useEffect(() => {
     const listen = (event: Event) => setDragging((event as CustomEvent<boolean>).detail)
     window.addEventListener(dragEvent, listen)
@@ -77,21 +80,17 @@ export function DockZone({ zone }: { zone: Zone }) {
                 }}>
                 <Icon size={13} aria-hidden="true" /><span>{t(panel.label)}</span>
               </button>
-              <button type="button" className="dock-tab-close" aria-label={`${t('hidePanel')}: ${t(panel.label)}`}
+              <button id={`${zone}-dock-tab-${id}-close`} type="button" className="dock-tab-close" aria-label={`${t('hidePanel')}: ${t(panel.label)}`}
                 title={t('hidePanel')} onClick={() => layout.togglePanel(id)}><X size={12} /></button>
-              <details className="dock-tab-menu">
-                <summary aria-label={`${t('movePanel')}: ${t(panel.label)}`} title={t('movePanel')}>⋮</summary>
-                <div className="dock-tab-menu-items" role="menu" aria-label={`${t('movePanel')}: ${t(panel.label)}`}>
-                  {DOCK_ZONES.map(target => <button type="button" role="menuitem" key={target}
-                    onClick={event => {
-                      layout.movePanel(id, target)
-                      event.currentTarget.closest('details')?.removeAttribute('open')
-                    }}>
-                    {t(dockLabels[target])}
-                  </button>)}
-                  <button type="button" role="menuitem" onClick={() => layout.togglePanel(id)}>{t('close')}</button>
-                </div>
-              </details>
+              <div className="dock-tab-menu">
+                <button type="button" className="dock-tab-menu-trigger" aria-haspopup="menu"
+                  aria-controls={`move-menu-${zone}-${id}`} aria-expanded={menu?.panelId === id}
+                  aria-label={`${t('movePanel')}: ${t(panel.label)}`} title={t('movePanel')}
+                  onClick={event => {
+                    const anchor = event.currentTarget
+                    setMenu(current => current?.panelId === id ? null : { panelId: id, anchor })
+                  }}>⋮</button>
+              </div>
             </div>
           })}
         </div>
@@ -101,5 +100,7 @@ export function DockZone({ zone }: { zone: Zone }) {
         {panelRegistry[active].render()}
       </div>
     </>}
+    {menu && visible.includes(menu.panelId) && <DockMoveMenu panelId={menu.panelId} zone={zone} anchor={menu.anchor}
+      onMove={target => layout.movePanel(menu.panelId, target)} onHide={() => layout.togglePanel(menu.panelId)} onClose={closeMenu} />}
   </section>
 }
