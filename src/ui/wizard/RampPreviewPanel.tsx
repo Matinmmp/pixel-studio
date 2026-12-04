@@ -7,6 +7,7 @@ import { getRampLabel, useTranslation } from '../../i18n'
 import { renderPreviewCanvas } from './renderPreviewCanvas'
 import { suggestSwatchColor } from './suggestSwatchColor'
 import { useScenePreview } from './useScenePreview'
+import { Button, IconButton, Input } from '../primitives'
 
 interface Props { contract: StyleContract; onChange: (contract: StyleContract) => void; presetId: string }
 const clone = (value: StyleContract) => structuredClone(value)
@@ -69,8 +70,8 @@ export function RampPreviewPanel({ contract, onChange, presetId }: Props) {
     <aside className="preview-panel">
       <div className="preview-heading"><div><p className="eyebrow">{t('contractRender')}</p><h3>{t('preview')}</h3></div>
         <div className="preview-heading-actions"><div className="preview-mode" role="group" aria-label={t('preview')}>
-          <button type="button" aria-pressed={view === 'scene'} disabled={scene.available === false} onClick={() => setView('scene')}>{t('scene')}</button>
-          <button type="button" aria-pressed={view === 'sprite'} onClick={() => setView('sprite')}>{t('sprite')}</button>
+           <Button size="xs" variant="ghost" aria-pressed={view === 'scene'} disabled={scene.available === false} onClick={() => setView('scene')}>{t('scene')}</Button>
+           <Button size="xs" variant="ghost" aria-pressed={view === 'sprite'} onClick={() => setView('sprite')}>{t('sprite')}</Button>
         </div><span className="preview-live"><i /> {t('live')}</span></div></div>
       <div className={`preview-stage ${view === 'scene' ? 'scene-stage' : 'sprite-stage'}`}>
         <canvas ref={sceneCanvas} className="scene-preview-canvas" width={scene.width} height={scene.height}
@@ -79,12 +80,12 @@ export function RampPreviewPanel({ contract, onChange, presetId }: Props) {
           aria-label={t('preview')} hidden={view !== 'sprite'} />
         <span>{view === 'scene' ? `${scene.width} × ${scene.height} · ${contract.baseTileSize}px`
           : `${contract.baseTileSize} × ${contract.baseTileSize}`}</span></div>
-      <div className="ramp-heading"><h3>{t('paletteRamps')}</h3><button className="icon-button accent-hover" onClick={addRamp} aria-label={t('addRamp')}><Plus size={16} /></button></div>
+       <div className="ramp-heading"><h3>{t('paletteRamps')}</h3><IconButton size="xs" variant="ghost" className="icon-button accent-hover" onClick={addRamp} aria-label={t('addRamp')}><Plus size={16} /></IconButton></div>
       <div className="ramp-list">{contract.ramps.map(ramp => <div className="ramp-card" key={ramp.id}>
-        <div className="ramp-name-row"><input className="ramp-name" value={getRampLabel(ramp.id, ramp.name)} aria-label={t('rampName')} onChange={event => patchRamp(ramp, item => { item.name = event.target.value })} />
-          <button className="icon-button danger-hover ramp-remove" onClick={() => change(draft => { if (draft.ramps.length > 1) draft.ramps = draft.ramps.filter(item => item.id !== ramp.id) })} aria-label={t('removeRamp')}><Trash2 size={14} /></button></div>
+         <div className="ramp-name-row"><Input className="ramp-name" value={getRampLabel(ramp.id, ramp.name)} aria-label={t('rampName')} onChange={event => patchRamp(ramp, item => { item.name = event.target.value })} />
+           <IconButton size="xs" variant="ghost" className="icon-button danger-hover ramp-remove" onClick={() => change(draft => { if (draft.ramps.length > 1) draft.ramps = draft.ramps.filter(item => item.id !== ramp.id) })} aria-label={t('removeRamp')}><Trash2 size={14} /></IconButton></div>
         <div className="swatch-row">{ramp.colors.map((color, index) => <label className="swatch-control" key={`${ramp.id}-${index}`} title={color}><input type="color" value={/^#[\da-f]{6}$/i.test(color) ? color : color.slice(0, 7)} aria-label={`${ramp.name} ${index + 1}`} onChange={event => patchRamp(ramp, item => { item.colors[index] = event.target.value })} /></label>)}
-            <button className="swatch-add" onClick={() => patchRamp(ramp, item => item.colors.push(suggestSwatchColor(item.colors)))} aria-label={t('addRamp')}>+</button></div>
+             <Button size="xs" variant="ghost" className="swatch-add" onClick={() => patchRamp(ramp, item => item.colors.push(suggestSwatchColor(item.colors)))} aria-label={t('addRamp')}>+</Button></div>
       </div>)}</div>
       <p className="ramp-footnote">{t('toolRamp')}</p>
     </aside>

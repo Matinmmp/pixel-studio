@@ -5,6 +5,7 @@ import { useStudioStore } from '../../store/useStudioStore'
 import { ReferenceControls } from './ReferenceControls'
 import { ViewportControls } from './ViewportControls'
 import type { StudioModal } from './useStudioActions'
+import { Button, IconButton } from '../primitives'
 
 export function TopBar({ openModal }: { openModal(modal: StudioModal): void }) {
   const { t, language, setLanguage } = useTranslation()
@@ -15,23 +16,23 @@ export function TopBar({ openModal }: { openModal(modal: StudioModal): void }) {
       <strong title={s.project?.name} aria-label={t('projectName')}>{s.project?.name}</strong>
     </div>
     <div className="toolbar-group history-controls">
-      <button className="studio-icon" aria-label={t('undo')} title={`${t('undo')} · Ctrl+Z`} disabled={!s.canUndo} onClick={s.undo}><Undo2 size={17} className="directional-icon" /></button>
-      <button className="studio-icon" aria-label={t('redo')} title={`${t('redo')} · Ctrl+Y`} disabled={!s.canRedo} onClick={s.redo}><Redo2 size={17} className="directional-icon" /></button>
+       <IconButton size="xs" variant="ghost" className="studio-icon" aria-label={t('undo')} title={`${t('undo')} · Ctrl+Z`} disabled={!s.canUndo} onClick={s.undo}><Undo2 size={17} className="directional-icon" /></IconButton>
+       <IconButton size="xs" variant="ghost" className="studio-icon" aria-label={t('redo')} title={`${t('redo')} · Ctrl+Y`} disabled={!s.canRedo} onClick={s.redo}><Redo2 size={17} className="directional-icon" /></IconButton>
     </div>
     <ViewportControls />
     <ReferenceControls />
-    <button className="studio-button primary" title={`${t('export')} · Ctrl+E`} disabled={!s.project}
-      onClick={() => openModal('export')}><Download size={15} />{t('export')}</button>
+     <Button size="xs" variant="primary" className="studio-button primary" title={`${t('export')} · Ctrl+E`} disabled={!s.project}
+       onClick={() => openModal('export')}><Download size={15} />{t('export')}</Button>
     <div className="studio-global-actions">
       <div className="language-toggle" role="group" aria-label={t('languageLabel')} dir="ltr">
-        <button aria-pressed={language === 'en'} className={language === 'en' ? 'selected' : ''} onClick={() => setLanguage('en')}>EN</button>
+         <Button size="xs" variant="ghost" aria-pressed={language === 'en'} className={language === 'en' ? 'selected' : ''} onClick={() => setLanguage('en')}>EN</Button>
         <span aria-hidden="true">|</span>
-        <button aria-pressed={language === 'fa'} className={language === 'fa' ? 'selected' : ''} onClick={() => setLanguage('fa')}>فا</button>
+         <Button size="xs" variant="ghost" aria-pressed={language === 'fa'} className={language === 'fa' ? 'selected' : ''} onClick={() => setLanguage('fa')}>فا</Button>
       </div>
-      <button className={`status-pill ${s.mcpConnected ? 'online' : ''}`} aria-label={t('mcpSetup')}
-        title={`${t('mcpSetup')} · ${s.mcpConnected ? t('connected') : t('offline')}`} onClick={() => openModal('agent')}>
-        <Radio size={14} /><span>MCP</span><span className="mcp-status-dot" aria-hidden="true" />
-      </button>
+       <Button size="xs" variant="ghost" className={`status-pill ${s.mcpConnected ? 'online' : ''}`} aria-label={t('mcpSetup')}
+         title={`${t('mcpSetup')} · ${s.mcpConnected ? t('connected') : t('offline')}`} onClick={() => openModal('agent')}>
+         <Radio size={14} /><span>MCP</span><span className="mcp-status-dot" aria-hidden="true" />
+       </Button>
     </div>
   </header>
 }

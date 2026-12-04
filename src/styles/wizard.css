@@ -46,7 +46,7 @@
 .preview-heading, .ramp-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .preview-heading-actions { display: flex; align-items: center; gap: 8px; }
 .preview-mode { display: flex; border: 1px solid #303645; border-radius: 6px; padding: 2px; background: #0e1118; }
-.preview-mode button { border: 0; border-radius: 4px; padding: 4px 7px; color: #a5afc0; background: transparent; font-size: 13px; cursor: pointer; }
+.preview-mode button { min-height: 0; border: 0; border-radius: 4px; padding: 4px 7px; color: #a5afc0; background: transparent; font-size: 13px; cursor: pointer; }
 .preview-mode button[aria-pressed="true"] { color: #14180f; background: var(--accent); }
 .preview-mode button:disabled { opacity: .45; cursor: not-allowed; }
 .preview-heading .eyebrow { margin-bottom: 4px; }

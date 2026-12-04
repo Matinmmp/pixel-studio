@@ -9,9 +9,31 @@
 @import "./styles/studio-export.css";
 @import "./styles/router.css";
 
-:root {
+@theme {
+  --color-studio-bg: #0b0d12;
+  --color-studio-surface: #11141c;
+  --color-studio-panel: #151923;
+  --color-studio-elevated: #1b202b;
+  --color-studio-hover: #242b38;
+  --color-studio-border: #303747;
+  --color-studio-border-strong: #596276;
+  --color-studio-text: #e5e7ee;
+  --color-studio-muted: #bdc2cf;
+  --color-studio-subtle: #9da8ba;
+  --color-accent: #b6f36a;
+  --color-accent-hover: #c5fb83;
+  --color-accent-ink: #10150c;
+  --color-danger: #f09a9a;
+  --color-danger-hover: #ffb3b3;
+  --color-success: #83d9a5;
+  --color-warning: #eac06b;
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@utility pixelated { image-rendering: pixelated; }
+
+:root {
   --font-ui: var(--font-sans);
 }
 html[lang="fa"], html[dir="rtl"] { --font-sans: "Vazirmatn", system-ui, sans-serif; }
@@ -21,3 +43,8 @@ body, button, input, textarea, select { font-family: var(--font-sans); }
 .swatch-select span, .timeline-count, .timeline-frame-index, .timeline-number input { font-family: var(--font-sans); }
 code, pre, .font-mono { font-family: var(--font-mono); }
 code, pre, .font-mono, .canvas-numbers, .zoom-value, .studio-dimensions { direction: ltr; unicode-bidi: isolate; }
+
+:root { scrollbar-color: #343a49 var(--color-studio-bg); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-studio-bg); }
+::-webkit-scrollbar-thumb { border: 3px solid var(--color-studio-bg); border-radius: 10px; background: #343a49; }

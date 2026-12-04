@@ -8,6 +8,7 @@ import { useTranslation } from '../i18n'
 import { ProjectImportButton } from './components/ProjectImportButton'
 import { ConfirmDeleteModal } from './components/ConfirmDeleteModal'
 import type { Project } from '../core/types'
+import { Badge } from './primitives'
 
 const features = [
   { icon: Layers3, key: 'capabilityHierarchy', number: '01' },
@@ -42,7 +43,7 @@ export function HomePage() {
           <a className="scroll-cue" href="#capabilities"><ArrowDown size={14} />{t('scrollExplore')}</a>
         </section>
         <section className="capabilities-section" id="capabilities"><div className="section-heading"><div><p className="eyebrow">{t('toolsEyebrow')}</p><h2>{t('capabilities')}</h2></div><span className="section-index">01 — 04</span></div>
-          <div className="feature-grid">{features.map(({ icon: Icon, key, number }) => <article className="feature-card" key={key}><div className="feature-top"><span className="feature-icon"><Icon size={18} /></span><span className="feature-number">{number}</span></div><h3>{t(key)}</h3><span className="feature-line" /></article>)}</div>
+           <div className="feature-grid">{features.map(({ icon: Icon, key, number }) => <article className="feature-card" key={key}><div className="feature-top"><span className="feature-icon"><Icon size={18} /></span><Badge className="feature-number">{number}</Badge></div><h3>{t(key)}</h3><span className="feature-line" /></article>)}</div>
         </section>
           <SavedProjects refreshKey={savedProjectsVersion} onDelete={setPendingDelete} onOpen={id => navigate(`/studio/${id}`)} />
       </main>

@@ -10,6 +10,7 @@ import { PresetPicker } from './PresetPicker'
 import { ContractControls } from './ContractControls'
 import { ReferenceImageInput } from './ReferenceImageInput'
 import { RampPreviewPanel } from './RampPreviewPanel'
+import { Button, Input } from '../primitives'
 
 export function StyleWizard() {
   const { t, language } = useTranslation()
@@ -37,7 +38,7 @@ export function StyleWizard() {
         onSubmit={event => { event.preventDefault(); void submitProject() }}>
         <div className="wizard-form-content">
           <label className="field-group project-name-field"><span className="field-label">{t('projectName')}</span>
-            <input value={draft.name} onChange={event => updateDraft({ name: event.target.value })} placeholder={t('projectNameHint')} /></label>
+             <Input value={draft.name} onChange={event => updateDraft({ name: event.target.value })} placeholder={t('projectNameHint')} /></label>
             <PresetPicker contract={draft.styleContract} onChange={updateContract}
               selected={selectedPreset} onSelect={setSelectedPreset} />
           <ReferenceImageInput onExtract={updateRamps} onPreview={setPreview} previewUrl={draft.referencePreviewUrl} />
@@ -53,8 +54,8 @@ export function StyleWizard() {
               hasReference={Boolean(draft.referencePreviewUrl)} /></div>
           </div>
         </div>
-        <div className="wizard-footer"><button type="button" className="button button-quiet" onClick={() => navigate('/')}>{t('cancel')}</button>
-          <button type="submit" className="button button-primary button-large">{t('createProject')}</button></div>
+         <div className="wizard-footer"><Button variant="ghost" className="button button-quiet" onClick={() => navigate('/')}>{t('cancel')}</Button>
+           <Button type="submit" variant="primary" className="button button-primary button-large">{t('createProject')}</Button></div>
         </form><RampPreviewPanel contract={draft.styleContract} onChange={updateContract} presetId={selectedPreset} /></div>
     </main></div>
   )

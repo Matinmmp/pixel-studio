@@ -6,6 +6,7 @@ import { useStudioStore } from '../../../store/useStudioStore'
 import { HelpTooltip } from '../../components/HelpTooltip'
 import { StudioDialog } from '../StudioDialog'
 import { ExportPreview } from './ExportPreview'
+import { Button, Select } from '../../primitives'
 import { downloadExport, EXPORT_FORMATS, type ExportFormat } from './exportDownload'
 import { EXPORT_SCALES, type ExportScale } from './exportLayout'
 
@@ -34,28 +35,28 @@ export function ExportModal({ onClose }: { onClose(): void }) {
     }}>
       <div className="field-group">
         <div className="export-field-label"><label htmlFor="export-format">{t('exportFormat')}</label><HelpTooltip helpKey="helpExportFormat" /></div>
-        <select id="export-format" value={format} disabled={busy} onChange={event => { setFormat(event.target.value as ExportFormat); setStatus('idle') }}>
+        <Select id="export-format" value={format} disabled={busy} onChange={event => { setFormat(event.target.value as ExportFormat); setStatus('idle') }}>
           {EXPORT_FORMATS.map(value => <option key={value} value={value} disabled={!asset && value !== 'project'}>{t(labels[value])}</option>)}
-        </select>
+        </Select>
       </div>
       <div className="field-group">
         <div className="export-field-label"><label htmlFor="export-scale">{t('exportScale')}</label><HelpTooltip helpKey="helpExportScale" /></div>
-        <select id="export-scale" dir="ltr" value={scale} disabled={busy || format === 'project'} onChange={event => { setScale(Number(event.target.value) as ExportScale); setStatus('idle') }}>
+        <Select id="export-scale" dir="ltr" value={scale} disabled={busy || format === 'project'} onChange={event => { setScale(Number(event.target.value) as ExportScale); setStatus('idle') }}>
           {EXPORT_SCALES.map(value => <option key={value} value={value}>{value}x</option>)}
-        </select>
+        </Select>
       </div>
       <div className="export-preview-controls" role="group" aria-label={t('exportPreview')}>
-        <button type="button" className="studio-button" aria-pressed={previewZoom === 'fit'} onClick={() => setPreviewZoom('fit')}>{t('fit')}</button>
-        <button type="button" className="studio-button" aria-pressed={previewZoom === 1} onClick={() => setPreviewZoom(1)}>{t('zoom100')}</button>
-        <button type="button" className="studio-button" aria-pressed={previewZoom === 2} onClick={() => setPreviewZoom(2)}>{t('zoom200')}</button>
-        <button type="button" className="studio-button" aria-pressed={previewZoom === 4} onClick={() => setPreviewZoom(4)}>{t('zoom400')}</button>
+        <Button size="xs" variant="secondary" className="studio-button" aria-pressed={previewZoom === 'fit'} onClick={() => setPreviewZoom('fit')}>{t('fit')}</Button>
+        <Button size="xs" variant="secondary" className="studio-button" aria-pressed={previewZoom === 1} onClick={() => setPreviewZoom(1)}>{t('zoom100')}</Button>
+        <Button size="xs" variant="secondary" className="studio-button" aria-pressed={previewZoom === 2} onClick={() => setPreviewZoom(2)}>{t('zoom200')}</Button>
+        <Button size="xs" variant="secondary" className="studio-button" aria-pressed={previewZoom === 4} onClick={() => setPreviewZoom(4)}>{t('zoom400')}</Button>
       </div>
       <ExportPreview {...request} zoom={previewZoom} />
       <p className="export-note">{t(format === 'clip' || format === 'sheet' ? 'sheetDownloadHint' : format === 'zip' ? 'zipDownloadHint' : format === 'project' ? 'projectBackupHint' : 'frameDownloadHint')}</p>
       {status === 'error' && <p className="export-error" role="alert">{t('exportError')}</p>}
       <div className="export-status" role="status">{status === 'done' ? t('downloadStarted') : busy ? t('exporting') : ''}</div>
-      <footer><button type="button" className="studio-button" onClick={onClose}>{t('close')}</button>
-        <button className="studio-button primary" disabled={busy || (!asset && format !== 'project')}><Download size={16} />{t(busy ? 'exporting' : 'download')}</button></footer>
+      <footer><Button size="xs" variant="secondary" className="studio-button" onClick={onClose}>{t('close')}</Button>
+        <Button size="xs" variant="primary" className="studio-button primary" disabled={busy || (!asset && format !== 'project')}><Download size={16} />{t(busy ? 'exporting' : 'download')}</Button></footer>
     </form>
   </StudioDialog>
 }

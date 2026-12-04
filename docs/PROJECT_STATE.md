@@ -75,6 +75,7 @@ Last verified: December 4, 2026.
 - [x] Patch 4A: portalled/clamped dock menus and tooltips, unified accessible modals, bilingual delete confirmation, unblocked tool shortcuts, and unclipped timeline frames
 - [x] Patch 4B: bilingual ramp labels and bidi-safe bridge URLs, reference clearing, accessible tree/tool names, singular clip labels, readable typography/contrast, true timeline collapse, and zoomable scrollable export previews
 - [x] Modernization Refactor 1: React Router v7 routes, lazy Wizard/Studio/Docs chunks, deep-link IndexedDB restore, route-synced MCP context, native localized document metadata, and SPA redirects; see `src/router.tsx`, `src/ui/studio/StudioRoute.tsx`, and `public/_redirects`
+- [x] Modernization Refactor 2: Tailwind v4 `@theme` studio tokens and pixelated utility; composable React 19 Button, IconButton, Input, Select, and Badge primitives; targeted bilingual header, home, wizard, and Studio refactors
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -91,6 +92,7 @@ Last verified: December 4, 2026.
 - `src/store/useLayoutStore.ts`, `layoutState.ts`: persisted dock actions, panel types, defaults, size bounds and saved-layout validation
 - `src/i18n/en.ts`, `src/i18n/fa.ts`, `src/i18n/index.ts`: typed bilingual dictionaries, locale persistence, RTL/font synchronization, and localized preset ramp names
 - `src/ui/`: Global Header, Home, Docs with return-to-Studio navigation, Saved Projects, portalled help, and shared accessible `BaseModal`/delete confirmation
+- `src/ui/primitives/`: typed class merger and React 19 Button, IconButton, Input, Select, and Badge components
 - `src/ui/studio/`: StudioWorkspace, TopBar and viewport/reference controls, accessible recursive ProjectTree, single-column ToolsPanel, PaletteRampsPanel, and LayersPanel
 - `src/ui/studio/MenuBar.tsx`, `MenuDropdown.tsx`, `studioMenus.ts`, `useStudioActions.ts`, `ShortcutsModal.tsx`: desktop menus, shared modal/navigation actions, immediate saves and shortcuts
 - `src/ui/studio/layout/`: panel registry, portalled panel-move menus, tabbed drop-aware dock zones, and RTL-aware resize handles; `useLayoutStore.ts` / `layoutState.ts` persist and validate dock state
@@ -164,16 +166,14 @@ Last verified: December 4, 2026.
 - Milestone 5B Playwright: zero browser console errors throughout fresh-page live QA; canvas readback performance warnings came only from QA pixel inspection
 - Every new or edited source/config/documentation file remains below 180 lines; browser verification artifacts stay local in ignored `.playwright-mcp/`
 - Patch 2A quality gates: 27 Vitest files / 329 tests, lint and production build pass; layout and immediate-save regressions included
-- Patch 2A Playwright: EN/LTR and FA/RTL at 1280×720 and 1440×900; all five menus, hover/keyboard/Escape/outside dismissal, checkmarks, presets, exact IndexedDB saves/toasts, export and shortcuts dialogs pass
-- Patch 2A Playwright: panel moves, pointer/keyboard resizing, layout persistence after reload, reference-loaded toolbar, selection clear, dialog shortcut guards, Docs/Wizard/Home/Close navigation verified in both languages; zero console errors and no toolbar/page overflow
+- Patch 2A Playwright: EN/LTR and FA/RTL at 1280×720 and 1440×900; all five menus, keyboard/Escape/outside dismissal, saves, panel moves/resizing/persistence, reference toolbar, dialogs and navigation pass with zero console errors or overflow
 - Patch 2B: 27 Vitest files / 329 tests, lint and production build pass; Playwright verified EN/LTR and FA/RTL tabs, dock move menu and HTML drag/drop (including empty zones), timeline close/reopen, Focus Canvas/Reset Layout, all three resize directions, localStorage reload persistence, and zero console errors
 - Patch 3 quality gates: 28 Vitest files / 335 tests, lint and production build pass; `npm run presets:build` generated all 42 WebPs at 480×270 and 160×90
-- Patch 3 Playwright: all 21 thumbnails loaded at 16:9 in EN/LTR and FA/RTL; 128px scene rendered at 480×270 and badge updated at 32px/16px; Sprite badge followed the active tile size
-- Patch 3 Playwright: in-place swatch recolored the cached scene, appended distinct swatch received scene pixels, and clean bilingual QA had zero console errors
+- Patch 3 Playwright: all 21 thumbnails loaded at 16:9 in EN/LTR and FA/RTL; 128px scene and Sprite/tile badges updated correctly; in-place swatch edits recolored cached scenes and appended swatches received scene pixels; zero console errors
 - Patch 4A: 335 tests, lint/build pass; EN/FA at 1440×900 and 1280×720 verified menu portals/dismissal, all tool shortcuts, modal focus/Escape, delete confirmation, tooltip clamping, unclipped frames, and zero console errors
-- Patch 4B quality gates: 337 tests in 29 files, lint, build, and `git diff --check` pass
-- Patch 4B Playwright: EN/LTR and FA/RTL verified wizard labels/ramp names/reference clearing, bridge URL validation and LTR isolation, accessible tree names, singular clip labels, tool shortcuts, readable text, true timeline collapse, and translated preview zoom controls; 400% preview scrolls to all canvas edges with no page overflow and zero console errors
-- Refactor 1 verification: 337 tests, lint, build, and separate Wizard/Studio/Docs chunks pass; Playwright verified route titles, header/menu navigation, history, IndexedDB reload, bilingual missing-project fallback, synced MCP active view, and zero current console errors
+- Patch 4B quality gates: 337 tests in 29 files, lint, build, and `git diff --check` pass; Playwright EN/FA verified wizard labels, reference clearing, bridge URL isolation, accessible tree, shortcuts, timeline, 400% export preview, and zero overflow/errors
+- Refactor 1 verification: 337 tests, lint/build and separate Wizard/Studio/Docs chunks pass; Playwright verified routes, navigation, history, IndexedDB reload, bilingual fallback, MCP context sync, and zero console errors
+- Refactor 2: 337 tests, lint/build and `git diff --check` pass; Playwright verified `/`, `/new`, and saved `/studio/:projectId`, Agent/Export modals and New Asset form in EN/LTR and FA/RTL, Vazirmatn, ≥13px text/controls, ≥4.5:1 sampled contrast, interactions, and zero console errors
 
 ## Next Pass
 **Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2B docks and Patch 3 scene previews. Phase 2 remains outside the current scope.
