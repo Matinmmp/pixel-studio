@@ -38,7 +38,7 @@ export function StyleWizard() {
         onSubmit={event => { event.preventDefault(); void submitProject() }}>
         <div className="grid gap-5 p-[22px] max-[460px]:p-[15px]">
           <label className="grid w-[min(420px,100%)] gap-2"><span className="flex min-h-6 items-center gap-2 text-sm font-medium">{t('projectName')}</span>
-             <Input value={draft.name} onChange={event => updateDraft({ name: event.target.value })} placeholder={t('projectNameHint')} /></label>
+             <Input className="min-h-11! px-[13px]! py-2.5! text-sm!" value={draft.name} onChange={event => updateDraft({ name: event.target.value })} placeholder={t('projectNameHint')} /></label>
             <PresetPicker contract={draft.styleContract} onChange={updateContract}
               selected={selectedPreset} onSelect={setSelectedPreset} />
           <ReferenceImageInput onExtract={updateRamps} onPreview={setPreview} previewUrl={draft.referencePreviewUrl} />
@@ -46,16 +46,16 @@ export function StyleWizard() {
           <div className="rounded-lg border border-[#a592ff]/25 bg-[#a592ff]/5 p-3.5">
             <label className="relative flex cursor-pointer items-center gap-2.5 font-semibold"><Bot size={19} className="shrink-0 text-[#c0afff]" /><span>{t('useAiAgent')}</span>
               <input className="peer absolute size-px opacity-0" type="checkbox" role="switch" checked={useAgent} onChange={event => setUseAgent(event.target.checked)}
-                aria-controls="wizard-agent-setup" aria-expanded={useAgent} /><span className="relative ms-auto h-6 w-10 shrink-0 rounded-full bg-studio-border-strong p-[3px] transition-colors duration-200 after:block after:size-[18px] after:rounded-full after:bg-studio-text after:transition-transform after:duration-200 peer-checked:bg-[#7d62d1] peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-accent peer-focus-visible:outline-offset-2" aria-hidden="true" /></label>
+                aria-controls="wizard-agent-setup" aria-expanded={useAgent} /><span className="relative ms-auto h-6 w-10 shrink-0 rounded-full bg-studio-border-strong p-[3px] transition-colors duration-200 after:block after:size-[18px] after:rounded-full after:bg-studio-text after:transition-transform after:duration-200 peer-checked:bg-[#7d62d1] peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-accent peer-focus-visible:outline-offset-2 motion-reduce:transition-none motion-reduce:after:transition-none" aria-hidden="true" /></label>
             <p className="mt-2 text-[13px] text-studio-muted">{t('manualNotice')}</p>
           </div>
-          <div id="wizard-agent-setup" className={`grid transition-[grid-template-rows,opacity] duration-300 ${useAgent ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`} aria-hidden={!useAgent} inert={!useAgent}>
+          <div id="wizard-agent-setup" className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${useAgent ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`} aria-hidden={!useAgent} inert={!useAgent}>
             <div className="min-h-0 overflow-hidden"><AgentWizardPanel contract={draft.styleContract} onChange={updateContract}
               hasReference={Boolean(draft.referencePreviewUrl)} /></div>
           </div>
         </div>
          <div className="flex items-center justify-between border-t border-studio-border px-[22px] py-[15px] max-[460px]:px-3.5"><Button variant="ghost" onClick={() => navigate('/')}>{t('cancel')}</Button>
-           <Button type="submit" variant="primary" className="min-h-12 px-5">{t('createProject')}</Button></div>
+           <Button type="submit" variant="primary" className="min-h-12! px-5!">{t('createProject')}</Button></div>
         </form><RampPreviewPanel contract={draft.styleContract} onChange={updateContract} presetId={selectedPreset} /></div>
     </main></div>
   )

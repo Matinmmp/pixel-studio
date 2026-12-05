@@ -23,12 +23,12 @@ export function GlobalHeader() {
         <div className="flex items-center gap-3.5 max-[850px]:gap-2.5 max-[620px]:gap-2">
           <a className="inline-flex min-h-[34px] items-center gap-1.5 text-[13px] text-studio-muted transition-colors hover:text-studio-text" href="https://github.com/Matinmmp/pixel-studio" target="_blank" rel="noreferrer"><ExternalLink size={16} /><span className="max-[850px]:hidden">{t('github')}</span></a>
           <div className="flex items-center gap-1.5 text-[13px] text-studio-subtle" aria-label={t('languageLabel')}>
-             <Button size="xs" variant="ghost" className={language === 'en' ? 'text-accent' : ''} onClick={() => setLanguage('en')}>EN</Button>
+             <Button size="xs" variant="ghost" className={`min-h-0! border-0! px-0.5! py-[5px] font-normal! hover:text-accent! ${language === 'en' ? 'text-accent!' : 'text-studio-subtle!'}`} onClick={() => setLanguage('en')}>EN</Button>
             <span aria-hidden="true">|</span>
-             <Button size="xs" variant="ghost" className={language === 'fa' ? 'text-accent' : ''} onClick={() => setLanguage('fa')}>فا</Button>
+             <Button size="xs" variant="ghost" className={`min-h-0! border-0! px-0.5! py-[5px] font-normal! hover:text-accent! ${language === 'fa' ? 'text-accent!' : 'text-studio-subtle!'}`} onClick={() => setLanguage('fa')}>فا</Button>
           </div>
-           <Button size="sm" variant="secondary" className={`min-h-[31px] gap-1.5 rounded-full px-2.5 text-[13px] ${mcpConnected ? 'border-accent/30 bg-accent/5 text-accent' : 'border-warning/25 bg-warning/5 text-warning'} max-[620px]:min-h-[29px] max-[620px]:px-2`} onClick={() => setShowAgent(true)}>
-             <Radio size={14} /><span>MCP: {mcpConnected ? t('connected') : t('offline')}</span>
+           <Button size="sm" variant="secondary" className={`min-h-[31px]! gap-1.5! rounded-full! px-2.5! text-[13px] font-medium! whitespace-nowrap ${mcpConnected ? 'border-accent/30! bg-accent/5! text-accent!' : 'border-warning/25! bg-warning/5! text-warning!'} max-[620px]:min-h-[29px]! max-[620px]:px-2!`} onClick={() => setShowAgent(true)}>
+             <Radio size={14} className={mcpConnected ? 'motion-safe:animate-agent-pulse' : ''} /><span>MCP: {mcpConnected ? t('connected') : t('offline')}</span>
            </Button>
         </div>
       </header>

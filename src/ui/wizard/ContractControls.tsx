@@ -1,6 +1,7 @@
 import type { StyleContract } from '../../core/types'
 import { useTranslation, type TranslationKey } from '../../i18n'
 import { HelpTooltip } from '../components/HelpTooltip'
+import { Select } from '../primitives'
 
 interface Props { contract: StyleContract; onChange: (contract: StyleContract) => void }
 type Choice<T extends string | number> = { value: T; label: string }
@@ -17,9 +18,9 @@ export function ContractControls({ contract, onChange }: Props) {
   return (
     <div className="grid grid-cols-2 gap-x-3 gap-y-3.5 max-[460px]:grid-cols-1">{fields.map(field => <div className="grid min-w-0 gap-1.5" key={field.key}>
       <label className="flex min-h-6 items-center gap-2 text-sm font-medium" htmlFor={`contract-${field.key}`}>{t(field.key)} <HelpTooltip helpKey={field.help} /></label>
-      <select className="min-h-[41px] w-full rounded-md border border-studio-border bg-studio-surface px-3 py-[7px] text-[13px] text-studio-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60" id={`contract-${field.key}`} value={contract[field.key]} onChange={event => onChange({ ...contract, [field.key]: field.key === 'baseTileSize' ? Number(event.target.value) as StyleContract['baseTileSize'] : event.target.value } as StyleContract)}>
+      <Select className="min-h-[41px]! py-[7px]! text-sm!" id={`contract-${field.key}`} value={contract[field.key]} onChange={event => onChange({ ...contract, [field.key]: field.key === 'baseTileSize' ? Number(event.target.value) as StyleContract['baseTileSize'] : event.target.value } as StyleContract)}>
         {field.options.map(option => <option key={option.value} value={option.value}>{field.key === 'baseTileSize' ? option.label : t(option.label as TranslationKey)}</option>)}
-      </select>
+      </Select>
     </div>)}
     </div>
   )

@@ -33,6 +33,5 @@
 .studio-topbar .status-pill { min-height: 28px; padding-inline: 9px; gap: 6px; font-size: 13px; }
 .mcp-status-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .studio-topbar .reference-controls { padding: 0; border: 0; }
-.project-import-menu { position: fixed; inset-block-start: 80px; inset-inline-start: 12px; z-index: 45; }
 @media (max-width: 1200px) { .studio-topbar { height: auto; flex-wrap: wrap; padding-block: 6px; } }
 @media (max-width: 760px) { .studio-menu-brand { display: none; } .studio-menu-trigger { padding-inline: 9px; } }

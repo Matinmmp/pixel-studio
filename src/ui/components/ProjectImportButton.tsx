@@ -27,7 +27,7 @@ export function ProjectImportButton({ studio = false, inputRef, menuOnly = false
     } catch { setError(true) }
     finally { setBusy(false) }
   }
-  return <div className={`relative inline-flex shrink-0 items-center gap-1.5 ${menuOnly ? 'fixed start-3 top-20 z-[45]' : ''}`}>
+  return <div className={`inline-flex shrink-0 items-center gap-1.5 ${menuOnly ? 'fixed start-3 top-20 z-[45]' : 'relative'}`}>
     <input ref={input} type="file" accept=".pxproj,application/json" className="sr-only" aria-label={t('importFile')}
       onChange={event => { void upload(event.target.files?.[0]); event.target.value = '' }} />
     {!menuOnly && <><Button type="button" size={studio ? 'xs' : 'md'} variant={studio ? 'secondary' : 'ghost'} className={studio ? 'min-h-[30px] rounded-[5px] border-studio-border px-2 py-1 text-[13px] font-normal' : ''} disabled={busy}

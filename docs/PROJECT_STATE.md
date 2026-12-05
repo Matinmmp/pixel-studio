@@ -1,8 +1,8 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-**Phase 1 (Milestones 1–5), Patch 1, Patches 2A–2B, Patch 3, and Patches 4A–4B Complete** — including live browser/MCP integration, bilingual dock workspace, live preset scene previews, and critical UI audit fixes.
-Last verified: December 4, 2026.
+**Phase 1 (Milestones 1–5), Patches 1–4B, and Modernization Refactors 1–2B-1 Complete** — including live browser/MCP integration, bilingual docks, live preset previews, and Tailwind-only non-Studio pages/shared modals.
+Last verified: December 5, 2026.
 
 ## Completed
 - [x] Vite + React + TypeScript project scaffolded
@@ -126,8 +126,7 @@ Last verified: December 4, 2026.
 - `src/bridge/__tests__/`: 12 lifecycle, worker transport, handler/history, and config tests; `src/App.tsx` mounts the bridge across application views
 
 ## Verification
-- `npm ls vitest --depth=0`: Vitest 5.1.2 installed and declared in devDependencies
-- `npx vitest run`: 27 files, 329 tests passing
+- `npm ls vitest --depth=0`: Vitest 5.1.2 installed; `npx vitest run`: 29 files, 337 tests passing
 - `npm run build`: ES-only core check, application TypeScript check, and production Vite bundle passing
 - `npm run lint`: passing
 - Playwright: English default `en/ltr`; Persian `fa/rtl` and Vazirmatn verified on Home, Wizard, Docs, and Studio; all 21 presets, 128 option, six help buttons, live color preview, and MCP modal verified with no console errors
@@ -171,10 +170,10 @@ Last verified: December 4, 2026.
 - Patches 4A–4B: 337 tests, lint/build and diff checks pass; Playwright EN/FA verified menus, shortcuts, dialogs, tooltips, wizard/reference, timeline and 400% export preview without overflow/errors
 - Refactor 1: 337 tests, lint/build and route chunks pass; Playwright verified navigation, history, IndexedDB reload, bilingual fallback, MCP context sync, and zero console errors
 - Refactor 2 baseline: 337 tests, lint/build and diff checks pass; Playwright verified Home, Wizard, Studio, Agent/Export modals and New Asset form in EN/FA, Vazirmatn, ≥13px text, contrast, interactions, and zero errors
-- Refactor 2B-1: 337 tests, `npm run lint`, `npm run build`, and `git diff --check` pass; Playwright EN/FA on `/`, `/new`, `/docs`, and AgentModal at 1440×900/1280×720 verified Vazirmatn, no text below 13px, no overflow, modal fit, and zero console errors
+- Refactor 2B-1: 337 tests, lint/build/diff checks pass; 16 Playwright EN/FA cases on `/`, `/new`, `/docs`, and AgentModal at 1440×900/1280×720 verify Vazirmatn, ≥13px text, ≥8.09:1 sampled contrast, active/hover states, modal fit/focus restoration, and zero overflow/errors; migrated TSX has no legacy CSS class references
 
 ## Next Pass
-**Final Docs & Screenshots Pass** (`pixel-studio-39n`): finish bilingual user/agent documentation and final EN/FA Home, Wizard, Docs and Studio screenshots, including Patch 2B docks and Patch 3 scene previews. Phase 2 remains outside the current scope.
+**Modernization Refactor 2B-2**: migrate remaining Studio CSS. **Final Docs & Screenshots** (`pixel-studio-39n`) remains queued for bilingual user/agent documentation and final EN/FA screenshots. Phase 2 remains outside the current scope.
 
 ## Open Bugs / Notes
 - No known Phase 1 blockers. The local MCP server owns loopback port 43110; the newest browser tab owns RPC, and disconnected sessions retain manual access. Sprite sheets download PNG and JSON separately; oversized sheets offer a translated error. Canvas zoom is 1x..48x; playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.

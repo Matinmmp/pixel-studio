@@ -32,7 +32,7 @@ export function AgentSetup() {
     <label className="grid min-w-0 gap-2"><span className="flex min-h-6 items-center gap-2 text-sm font-medium">{t('mcpRepoPath')}</span><Input dir="ltr" value={repoPath}
       placeholder="<path-to-repo>" onChange={event => { setRepoPath(event.target.value); setCopied('') }} /></label>
     <div className="grid grid-cols-2 gap-1.5" role="tablist" aria-label={t('mcpClient')}>{agents.map(item =>
-      <Button key={item.id} size="sm" variant="secondary" className={agent === item.id ? 'border-accent bg-accent/5 text-studio-text' : ''} id={`mcp-tab-${item.id}`} role="tab" aria-selected={agent === item.id}
+      <Button key={item.id} size="sm" variant="secondary" className={`min-h-[38px]! p-[7px]! font-normal! ${agent === item.id ? 'border-accent! bg-accent/5! text-studio-text!' : 'bg-studio-bg! text-studio-subtle!'}`} id={`mcp-tab-${item.id}`} role="tab" aria-selected={agent === item.id}
         aria-controls={`mcp-panel-${agent}`} onClick={() => { setAgent(item.id); setCopied(''); setError(false) }}>
         {item.label}</Button>)}</div>
     <div role="tabpanel" id={`mcp-panel-${agent}`} aria-labelledby={`mcp-tab-${agent}`} className="mt-0 grid min-w-0 gap-2.5">

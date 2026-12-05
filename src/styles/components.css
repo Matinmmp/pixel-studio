@@ -6,3 +6,5 @@
 .status-pill:hover { border-color: #806438; background: #c3933719; }
 .status-pill.online { border-color: #b6f36a33; color: var(--accent); background: #b6f36a0c; }
 .status-pill.online svg { color: var(--accent); }
+.status-pill.online > svg { animation: var(--animate-agent-pulse); }
+@media (prefers-reduced-motion: reduce) { .status-pill.online > svg { animation: none; } }
