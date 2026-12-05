@@ -1,15 +1,22 @@
-import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
-import { ExternalLink, Hexagon, Radio } from 'lucide-react'
-import { useStudioStore } from '../../store/useStudioStore'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { useState } from 'react'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { ExternalLink, Hexagon, Radio } from 'lucide-react'
+import { ExternalLink, Hexagon } from 'lucide-react'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { useStudioStore } from '../../store/useStudioStore'
 import { useTranslation, setLanguage } from '../../i18n'
 import { Button } from '../primitives'
-import { AgentModal } from './AgentModal'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { AgentModal } from './AgentModal'
 
 export function GlobalHeader() {
   const { t, language } = useTranslation()
-  const [showAgent, setShowAgent] = useState(false)
-  const mcpConnected = useStudioStore(state => state.mcpConnected)
+  // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+  // const [showAgent, setShowAgent] = useState(false)
+  // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+  // const mcpConnected = useStudioStore(state => state.mcpConnected)
   const nav = [{ to: '/', label: t('home') }, { to: '/new', label: t('newProject') }, { to: '/docs', label: t('docs') }]
   return (
     <>
@@ -27,12 +34,14 @@ export function GlobalHeader() {
             <span aria-hidden="true">|</span>
              <Button size="xs" variant="ghost" className={`min-h-0! border-0! px-0.5! py-[5px] font-normal! hover:text-accent! ${language === 'fa' ? 'text-accent!' : 'text-studio-subtle!'}`} onClick={() => setLanguage('fa')}>فا</Button>
           </div>
+           {/* // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
            <Button size="sm" variant="secondary" className={`min-h-[31px]! gap-1.5! rounded-full! px-2.5! text-[13px] font-medium! whitespace-nowrap ${mcpConnected ? 'border-accent/30! bg-accent/5! text-accent!' : 'border-warning/25! bg-warning/5! text-warning!'} max-[620px]:min-h-[29px]! max-[620px]:px-2!`} onClick={() => setShowAgent(true)}>
              <Radio size={14} className={mcpConnected ? 'motion-safe:animate-agent-pulse' : ''} /><span>MCP: {mcpConnected ? t('connected') : t('offline')}</span>
-           </Button>
+           </Button> */}
         </div>
       </header>
-      <AgentModal open={showAgent} onClose={() => setShowAgent(false)} />
+      {/* // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+      <AgentModal open={showAgent} onClose={() => setShowAgent(false)} /> */}
     </>
   )
 }

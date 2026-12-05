@@ -1,5 +1,6 @@
 import { useTranslation } from '../../i18n'
-import { AgentModal } from '../components/AgentModal'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { AgentModal } from '../components/AgentModal'
 import { ProjectImportButton } from '../components/ProjectImportButton'
 import { useLayoutStore, type DockZone as Zone } from '../../store/useLayoutStore'
 import { DockZone } from './layout/DockZone'
@@ -39,7 +40,8 @@ export function StudioWorkspace() {
     <ProjectImportButton menuOnly inputRef={actions.importInput} />
     {actions.toast && <div className={`pointer-events-none fixed end-[18px] top-[88px] z-[45] rounded-[5px] border px-[13px] py-2 text-[13px] shadow-studio-toast ${actions.toast.key === 'saveFailed' ? 'border-danger/60 bg-studio-error text-danger' : 'border-accent/25 bg-studio-success text-accent'}`}
       role="status" aria-live="polite">{t(actions.toast.key)}</div>}
-    <AgentModal open={actions.modal === 'agent'} onClose={actions.closeModal} />
+    {/* // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+    <AgentModal open={actions.modal === 'agent'} onClose={actions.closeModal} /> */}
     {actions.modal === 'export' && <ExportModal onClose={actions.closeModal} />}
     {actions.modal === 'shortcuts' && <ShortcutsModal onClose={actions.closeModal} />}
   </div>

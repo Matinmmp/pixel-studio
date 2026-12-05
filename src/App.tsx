@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import { AppRouter } from './router'
 import { useStudioStore } from './store/useStudioStore'
-import { startMcpBridge } from './bridge/mcpClient'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { startMcpBridge } from './bridge/mcpClient'
 
 export default function App() {
-  useEffect(() => startMcpBridge(), [])
+  // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+  // useEffect(() => startMcpBridge(), [])
   const activeView = useStudioStore(state => state.activeView)
   const undo = useStudioStore(state => state.undo)
   const redo = useStudioStore(state => state.redo)

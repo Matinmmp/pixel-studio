@@ -1,11 +1,13 @@
 import { useActionState, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Bot } from 'lucide-react'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { Bot } from 'lucide-react'
 import { STYLE_PRESETS } from '../../core/presets'
 import { GlobalHeader } from '../components/GlobalHeader'
 import { useTranslation, type TranslationKey } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
-import { AgentWizardPanel } from './AgentWizardPanel'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { AgentWizardPanel } from './AgentWizardPanel'
 import { PresetPicker } from './PresetPicker'
 import { ContractControls } from './ContractControls'
 import { ReferenceImageInput } from './ReferenceImageInput'
@@ -16,7 +18,8 @@ import { SubmitButton } from '../primitives/SubmitButton'
 export function StyleWizard() {
   const { t, language } = useTranslation()
   const navigate = useNavigate()
-  const [useAgent, setUseAgent] = useState(false)
+  // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+  // const [useAgent, setUseAgent] = useState(false)
   const [selectedPreset, setSelectedPreset] = useState(STYLE_PRESETS[0].id)
   const draft = useStudioStore(state => state.wizardDraft)
   const updateDraft = useStudioStore(state => state.updateWizardDraft)
@@ -53,6 +56,7 @@ export function StyleWizard() {
               selected={selectedPreset} onSelect={setSelectedPreset} />
           <ReferenceImageInput onExtract={updateRamps} onPreview={setPreview} previewUrl={draft.referencePreviewUrl} />
           <div className="h-px bg-studio-border" /><ContractControls contract={draft.styleContract} onChange={updateContract} />
+          {/* // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
           <div className="rounded-lg border border-[#a592ff]/25 bg-[#a592ff]/5 p-3.5">
             <label className="relative flex cursor-pointer items-center gap-2.5 font-semibold"><Bot size={19} className="shrink-0 text-[#c0afff]" /><span>{t('useAiAgent')}</span>
               <input className="peer absolute size-px opacity-0" type="checkbox" role="switch" checked={useAgent} onChange={event => setUseAgent(event.target.checked)}
@@ -62,7 +66,7 @@ export function StyleWizard() {
           <div id="wizard-agent-setup" className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${useAgent ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`} aria-hidden={!useAgent} inert={!useAgent}>
             <div className="min-h-0 overflow-hidden"><AgentWizardPanel contract={draft.styleContract} onChange={updateContract}
               hasReference={Boolean(draft.referencePreviewUrl)} /></div>
-          </div>
+          </div> */}
         </div>
          <div className="flex items-center justify-between border-t border-studio-border px-[22px] py-[15px] max-[460px]:px-3.5"><Button variant="ghost" onClick={() => navigate('/')}>{t('cancel')}</Button>
            <SubmitButton variant="primary" className="min-h-12! px-5!">{t('createProject')}</SubmitButton></div>

@@ -1,3 +1,4 @@
+/* // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
 import { useState } from 'react'
 import { Check, Copy, Radio, Sparkles } from 'lucide-react'
 import type { StyleContract } from '../../core/types'
@@ -50,3 +51,4 @@ export function AgentWizardPanel({ contract, onChange, hasReference }: Props) {
     {error && <p role="status" className="text-[13px] text-danger">{t('mcpCopyError')}</p>}
   </section>
 }
+*/

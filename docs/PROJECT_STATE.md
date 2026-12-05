@@ -157,23 +157,23 @@ Last verified: December 5, 2026.
 - Milestone 5A stdio smoke: compiled server launched from an external working directory; initialize, ten-tool discovery, manual, disconnected session, mock-browser agent execution, JSON-only stdout, and clean EOF exit verified
 - Milestone 5A RPC: ephemeral ports, out-of-order replies, string/object browser errors, malformed replies, timeouts, disconnects, reconnect replacement, repeat shutdown and port conflicts verified
 - Phase 1 — Patch 1 final quality gates: 26 Vitest files / 321 tests, `npm run lint`, `npm run build`, and `npm run mcp:build` pass
-- Milestone 5B Playwright: stopped/restarted the compiled MCP server on 43110; offline status, silent retries, automatic/manual reconnect, and EN/FA build/config clipboard controls verified
-- Milestone 5B Playwright: real MCP stdio -> compiled server -> WebSocket updates changed both wizard-tab previews and created the expected Studio project
-- Milestone 5B Playwright: `actor: agent` DRAW_RECT rendered 48 exact #0088ff pixels; ASCII matched; one Ctrl+Z restored every indexed byte and the full rendered canvas, and redo restored both exactly
-- Milestone 5B Playwright: EN/LTR and FA/RTL switching, physical LTR canvas/frame order, 4 FPS Play/Pause advancement and stable pause, and no page overflow verified
-- Milestone 5B Playwright: both locales downloaded valid 2x 64x64 PNGs, ZIPs with two frame PNGs/metadata, and .pxproj backups restoring 48 painted pixels and native Uint8Array layers; backup scale disabled
-- Milestone 5B Playwright: zero browser console errors throughout fresh-page live QA; canvas readback performance warnings came only from QA pixel inspection
-- Every new or edited source/config/documentation file remains below 180 lines; browser verification artifacts stay local in ignored `.playwright-mcp/`
-- Patches 2A–2B: 27 Vitest files / 329 tests, lint/build pass; Playwright EN/FA at 1280×720 and 1440×900 verified menus, saves, persistent docks, drag/drop, resizing, dialogs, and zero console errors
-- Patch 3: 28 Vitest files / 335 tests, lint/build pass; all 42 preview WebPs built; Playwright verified 21 bilingual previews, 128px scene/sprite updates and live palette recoloring without console errors
-- Patches 4A–4B: 337 tests, lint/build and diff checks pass; Playwright EN/FA verified menus, shortcuts, dialogs, tooltips, wizard/reference, timeline and 400% export preview without overflow/errors
-- Refactor 1: 337 tests, lint/build and route chunks pass; Playwright verified navigation, history, IndexedDB reload, bilingual fallback, MCP context sync, and zero console errors
-- Refactor 2 baseline: 337 tests, lint/build and diff checks pass; Playwright verified Home, Wizard, Studio, Agent/Export modals and New Asset form in EN/FA, Vazirmatn, ≥13px text, contrast, interactions, and zero errors
-- Refactor 2B-1: 337 tests, lint/build/diff checks pass; 16 Playwright EN/FA cases on `/`, `/new`, `/docs`, and AgentModal at 1440×900/1280×720 verify Vazirmatn, ≥13px text, ≥8.09:1 sampled contrast, active/hover states, modal fit/focus restoration, and zero overflow/errors; migrated TSX has no legacy CSS class references
-- Refactor 2B-2: 337 tests, lint/build and source audit pass; Studio EN/FA menus, docks, timeline, and export pass. Refactor 3 final closeout: 29 Vitest files / 337 tests, lint/build and diff checks pass with Vite React plugin v6 `compiler: true` and OXC, including the asset-input preservation tweak. Prior EN/FA Playwright verified wizard and asset validation, bridge save/reset, canvas resizing, modal focus trap/Escape, and zero console errors/warnings
+- Milestone 5B Playwright: reconnect/config flows, live server-to-browser RPC, wizard previews, Studio creation, exact draw/ASCII/undo/redo, EN/FA direction, playback, PNG/ZIP/.pxproj exports and byte round trips passed; zero console errors
+- Temporary UI-hide verification: 338 tests, lint and build pass; EN/FA `/`, `/new`, `/studio/:projectId`, `/docs` and Help-menu body scans found no requested terms. Project creation, canvas paint/undo and ExportModal passed; zero browser console errors/warnings. Temporary QA project removed.
+- Patches 2A–3: 329/335 tests, lint/build, EN/FA menus/docks, 21 bilingual previews, 128px scene/sprite updates, and live palette recoloring passed
+- Patches 4A–4B and Refactor 1: 337 tests, lint/build, EN/FA menus/navigation/history/context sync/timeline/export and zero-console-error checks passed
+- Refactors 2–3: 337 tests, lint/build, EN/FA Home/Wizard/Studio/Docs, accessibility, menus, asset validation, dialogs, canvas and export checks passed
 
 ## Next Pass
 **Next:** Publish `@matinmmp1381/pixel-studio-mcp` manually after final review. **Final Docs & Screenshots** (`pixel-studio-39n`) remains queued for bilingual user/agent documentation and final EN/FA screenshots. Phase 2 remains outside the current scope.
 
 ## Open Bugs / Notes
 - No known Phase 1 blockers. The local MCP server owns loopback port 43110; the newest browser tab owns RPC, and disconnected sessions retain manual access. Sprite sheets download PNG and JSON separately; oversized sheets offer a translated error. Canvas zoom is 1x..48x; playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.
+
+## Temporarily Disabled MCP / AI Agent UI Inventory
+- `src/App.tsx`: tagged bridge import and mount hook are commented; application startup no longer connects to the loopback WebSocket.
+- `src/ui/components/GlobalHeader.tsx`: tagged state/store/imports, status pill and modal render are commented.
+- `src/ui/HomePage.tsx`: tagged Bot import/feature-card entry are commented; card count/layout is now three. EN/FA hero and footnote copy is studio-only; all integration translation keys remain intact.
+- `src/ui/wizard/StyleWizard.tsx`: tagged AI toggle/state/import and panel mount are commented. `src/ui/wizard/AgentWizardPanel.tsx` is preserved in a tagged block comment, including prompt-notes UI. `PresetPicker.tsx` tags its custom-note state/import and preset-notes control.
+- `src/ui/studio/TopBar.tsx`: tagged status pill/import are commented. `src/ui/studio/studioMenus.ts`: tagged Help setup item is commented (the item is built here, not in `MenuBar.tsx`). `StudioWorkspace.tsx`: tagged modal import/render are commented. `src/ui/DocsPage.tsx` was audited; no integration setup copy remains.
+- Preservation check: `src/bridge/`, `mcp-server/`, `src/ui/components/AgentModal.tsx`, `docs/AGENT_MANUAL.md`, MCP store actions, i18n keys and MCP unit tests remain present; bridge/server suites pass Vitest. `AgentModal.tsx` remains intact and had EN/FA Playwright coverage (Refactor 2B-1).
+- Re-enable: (1) confirm package publication/readiness; (2) restore each tagged import, state/hook, JSX block and menu item; (3) re-enable the bridge startup and validate connection lifecycle; (4) retain i18n keys and restore intended copy; (5) run Vitest, lint, build and EN/FA Playwright checks before updating this inventory.

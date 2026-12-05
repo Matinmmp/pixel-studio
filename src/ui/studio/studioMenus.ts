@@ -61,7 +61,8 @@ export function useStudioMenus(actions: StudioActions): StudioMenu[] {
     ] },
     { label: 'menuHelp', items: [
       { label: 'menuDocumentation', run: () => { void actions.navigate('docs') } },
-      { label: 'mcpSetup', run: () => actions.openModal('agent') },
+      // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+      // { label: 'mcpSetup', run: () => actions.openModal('agent') },
       { label: 'keyboardShortcuts', run: () => actions.openModal('shortcuts') },
     ] },
   ]

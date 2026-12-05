@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { ArrowDown, ArrowRight, Bot, Braces, Layers3, Palette, Sparkles } from 'lucide-react'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { ArrowDown, ArrowRight, Bot, Braces, Layers3, Palette, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowRight, Braces, Layers3, Palette, Sparkles } from 'lucide-react'
 import { GlobalHeader } from './components/GlobalHeader'
 import { SavedProjects } from './SavedProjects'
 import { deleteSavedProject } from '../store/useStudioStore'
@@ -13,7 +15,8 @@ const features = [
   { icon: Layers3, key: 'capabilityHierarchy', number: '01' },
   { icon: Palette, key: 'capabilityPalette', number: '02' },
   { icon: Braces, key: 'capabilityStyle', number: '03' },
-  { icon: Bot, key: 'capabilityAgents', number: '04' },
+  // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+  // { icon: Bot, key: 'capabilityAgents', number: '04' },
 ] as const
 
 export function HomePage() {
@@ -48,8 +51,8 @@ export function HomePage() {
           </div>
           <a className="absolute bottom-[17px] start-[17px] flex items-center gap-2 font-sans text-[13px] tracking-widest text-studio-muted max-[620px]:bottom-[17px]" href="#capabilities"><ArrowDown size={14} />{t('scrollExplore')}</a>
         </section>
-        <section className="border-t border-white/5 px-4 py-[42px] pb-[68px] max-[620px]:px-0 max-[620px]:py-8 max-[620px]:pb-12" id="capabilities"><div className="mb-[21px] flex items-end justify-between"><div><p className="mb-[7px] text-[13px] font-medium uppercase tracking-widest text-studio-muted">{t('toolsEyebrow')}</p><h2 className="text-[22px] font-semibold">{t('capabilities')}</h2></div><span className="font-mono text-[13px] text-studio-muted">01 — 04</span></div>
-           <div className="grid grid-cols-4 gap-3 max-[900px]:grid-cols-2 max-[620px]:gap-[9px]">{features.map(({ icon: Icon, key, number }) => <article className="relative min-h-[145px] rounded-lg border border-studio-border/70 bg-[linear-gradient(145deg,#151923,#10131a)] p-[18px] transition duration-200 hover:-translate-y-[3px] hover:border-accent/30 hover:shadow-[0_9px_26px_#0003,0_0_20px_#b6f36a09] max-[620px]:min-h-[139px] max-[620px]:p-3.5" key={key}><div className="flex items-center justify-between"><span className="grid size-[34px] place-items-center rounded-lg border border-accent/10 bg-accent/5 text-accent"><Icon size={18} /></span><span className="font-mono text-[13px] text-studio-muted">{number}</span></div><h3 className="mt-[17px] max-w-[190px] text-sm font-medium leading-snug text-studio-text">{t(key)}</h3><span className="absolute inset-x-[18px] bottom-[18px] h-px bg-[linear-gradient(90deg,#b6f36a35,transparent_80%)] max-[620px]:inset-x-3.5" /></article>)}</div>
+         <section className="border-t border-white/5 px-4 py-[42px] pb-[68px] max-[620px]:px-0 max-[620px]:py-8 max-[620px]:pb-12" id="capabilities"><div className="mb-[21px] flex items-end justify-between"><div><p className="mb-[7px] text-[13px] font-medium uppercase tracking-widest text-studio-muted">{t('toolsEyebrow')}</p><h2 className="text-[22px] font-semibold">{t('capabilities')}</h2></div><span className="font-mono text-[13px] text-studio-muted">01 — 03</span></div>
+            <div className="grid grid-cols-3 gap-3 max-[900px]:grid-cols-2 max-[620px]:gap-[9px]">{features.map(({ icon: Icon, key, number }) => <article className="relative min-h-[145px] rounded-lg border border-studio-border/70 bg-[linear-gradient(145deg,#151923,#10131a)] p-[18px] transition duration-200 hover:-translate-y-[3px] hover:border-accent/30 hover:shadow-[0_9px_26px_#0003,0_0_20px_#b6f36a09] max-[620px]:min-h-[139px] max-[620px]:p-3.5" key={key}><div className="flex items-center justify-between"><span className="grid size-[34px] place-items-center rounded-lg border border-accent/10 bg-accent/5 text-accent"><Icon size={18} /></span><span className="font-mono text-[13px] text-studio-muted">{number}</span></div><h3 className="mt-[17px] max-w-[190px] text-sm font-medium leading-snug text-studio-text">{t(key)}</h3><span className="absolute inset-x-[18px] bottom-[18px] h-px bg-[linear-gradient(90deg,#b6f36a35,transparent_80%)] max-[620px]:inset-x-3.5" /></article>)}</div>
         </section>
           <SavedProjects refreshKey={savedProjectsVersion} onDelete={setPendingDelete} onOpen={id => navigate(`/studio/${id}`)} />
       </main>

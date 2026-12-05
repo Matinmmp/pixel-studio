@@ -6,6 +6,7 @@
 3. Track atomic tasks using `beads` (`bd` CLI). Mark tasks in-progress before coding and closed after verification.
 
 ## Hard Architectural Rules (Never Violate)
+- **DO NOT DELETE Temporarily Disabled MCP/Agent Code:** All blocks tagged `// [TEMP-DISABLED:MCP-UI] DO NOT DELETE`, plus `mcp-server/`, `src/bridge/`, `src/ui/components/AgentModal.tsx`, `docs/AGENT_MANUAL.md`, and unused MCP i18n keys are intentionally retained for future re-enablement. Never remove them during refactors or dead-code cleanups.
 - **Small Atomic Edits (Anti-Timeout):** Never write or patch more than ~180 lines in a single tool call. Split large dictionaries, UI pages, and panels into small focused files.
 - **Headless Core:** `src/core` must have ZERO imports from React, DOM, or browser APIs.
 - **Single Mutation Path:** Neither UI buttons nor MCP tools may mutate pixel buffers directly. Every change must pass through `src/core/command-bus.ts` as a serializable JSON Command.

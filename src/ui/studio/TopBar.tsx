@@ -1,4 +1,6 @@
-import { Download, Hexagon, Radio, Redo2, Undo2 } from 'lucide-react'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { Download, Hexagon, Radio, Redo2, Undo2 } from 'lucide-react'
+import { Download, Hexagon, Redo2, Undo2 } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
@@ -30,10 +32,11 @@ export function TopBar({ openModal }: { openModal(modal: StudioModal): void }) {
         <span aria-hidden="true">|</span>
          <Button size="xs" variant="ghost" aria-pressed={language === 'fa'} className="min-h-0! border-0! px-0.5! py-[5px] font-normal! hover:text-accent! aria-pressed:text-accent!" onClick={() => setLanguage('fa')}>فا</Button>
       </div>
-       <Button size="xs" variant="ghost" className={`gap-1.5! rounded-full! px-[9px]! font-medium! ${s.mcpConnected ? 'border-accent/20! bg-accent/5! text-accent!' : 'border-warning/25! bg-warning/5! text-warning!'}`} aria-label={t('mcpSetup')}
-         title={`${t('mcpSetup')} · ${s.mcpConnected ? t('connected') : t('offline')}`} onClick={() => openModal('agent')}>
-         <Radio size={14} className={s.mcpConnected ? 'motion-safe:animate-agent-pulse' : ''} /><span>MCP</span><span className="size-[5px] rounded-full bg-current" aria-hidden="true" />
-       </Button>
+        {/* // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+        <Button size="xs" variant="ghost" className={`gap-1.5! rounded-full! px-[9px]! font-medium! ${s.mcpConnected ? 'border-accent/20! bg-accent/5! text-accent!' : 'border-warning/25! bg-warning/5! text-warning!'}`} aria-label={t('mcpSetup')}
+          title={`${t('mcpSetup')} · ${s.mcpConnected ? t('connected') : t('offline')}`} onClick={() => openModal('agent')}>
+          <Radio size={14} className={s.mcpConnected ? 'motion-safe:animate-agent-pulse' : ''} /><span>MCP</span><span className="size-[5px] rounded-full bg-current" aria-hidden="true" />
+        </Button> */}
     </div>
   </header>
 }

@@ -4,9 +4,13 @@ import { STYLE_PRESETS } from '../../core/presets'
 import { getPresetPreviewSlug } from '../../core/presetPreview'
 import type { StyleContract } from '../../core/types'
 import { getPresetLabel, useTranslation } from '../../i18n'
-import { applyStylePreset, hasCustomNotes } from './presetSelection'
+import { applyStylePreset } from './presetSelection'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { hasCustomNotes } from './presetSelection'
 import { perspectiveLabels } from './contractLabels'
-import { Button, Input } from '../primitives'
+// [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+// import { Button, Input } from '../primitives'
+import { Input } from '../primitives'
 
 interface Props { contract: StyleContract; onChange: (contract: StyleContract) => void; selected: string; onSelect: (id: string) => void }
 
@@ -14,7 +18,8 @@ export function PresetPicker({ contract, onChange, selected, onSelect }: Props) 
   const { t, language } = useTranslation()
   const [query, setQuery] = useState('')
   const previous = STYLE_PRESETS.find(preset => preset.id === selected)!
-  const custom = hasCustomNotes(contract.promptNotes, previous.styleContract.promptNotes)
+  // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
+  // const custom = hasCustomNotes(contract.promptNotes, previous.styleContract.promptNotes)
   const filtered = STYLE_PRESETS.filter(preset => `${preset.name} ${getPresetLabel(preset.id, preset.name)}`
     .toLocaleLowerCase(language).includes(query.toLocaleLowerCase(language)))
   function apply(preset: typeof STYLE_PRESETS[number]) {
@@ -33,8 +38,8 @@ export function PresetPicker({ contract, onChange, selected, onSelect }: Props) 
       <span className="max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-sm text-studio-muted">{preset.styleContract.baseTileSize}px · {t(perspectiveLabels[preset.styleContract.perspective])}</span>
       {selected === preset.id && <span className="absolute end-[7px] top-[7px] grid size-[17px] place-items-center rounded-full bg-accent text-accent-ink"><Check size={12} /></span>}
     </button>)}{!filtered.length && <p className="col-span-full px-0.5 py-3 text-sm text-studio-muted">{t('noStyleResults')}</p>}</div>
+    {/* // [TEMP-DISABLED:MCP-UI] DO NOT DELETE — re-enable when MCP npm package is published
     {custom && <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><span className="text-[13px] text-studio-muted">{t('customNotesKept')}</span>
-      <Button type="button" size="xs" variant="secondary"
-        onClick={() => onChange({ ...contract, promptNotes: previous.styleContract.promptNotes })}>{t('loadPresetNotes')}</Button></div>}
+      <Button type="button" size="xs" variant="secondary" onClick={() => onChange({ ...contract, promptNotes: previous.styleContract.promptNotes })}>{t('loadPresetNotes')}</Button></div>} */}
   </div>
 }

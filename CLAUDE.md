@@ -73,6 +73,8 @@ Read `AGENTS.md`, `docs/PROJECT_STATE.md`, and `docs/ARCHITECTURE.md` first. Fol
 
 ## Conventions & Patterns
 
+**DO NOT DELETE Temporarily Disabled MCP/Agent Code:** Preserve every `// [TEMP-DISABLED:MCP-UI] DO NOT DELETE` block, `mcp-server/`, `src/bridge/`, `src/ui/components/AgentModal.tsx`, `docs/AGENT_MANUAL.md`, and unused MCP i18n keys for future re-enablement. Never remove them as dead code.
+
 **Small Atomic Edits (Anti-Timeout):** Never write or patch more than ~180 lines in a single tool call. Split large dictionaries, UI pages, and panels into small focused files.
 
 The entire application (Homepage, Wizard, Docs, Studio) is bilingual: EN is default with `dir="ltr"`; FA uses `dir="rtl"`. Use Dark Mode throughout. Use Beads for atomic tasks and codebase-memory for targeted lookups. Verify tests and build, update project state, and follow the active authorization for commits and pushes.
