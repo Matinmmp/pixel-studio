@@ -13,6 +13,8 @@ interface Props {
   onClose(): void
 }
 
+const menuItem = 'rounded-[3px] border-0 bg-transparent px-2 py-1.5 text-start text-[13px] whitespace-nowrap text-studio-muted hover:bg-accent/10 hover:text-accent focus-visible:bg-accent/10 focus-visible:outline-1 focus-visible:outline-accent'
+
 export function DockMoveMenu({ panelId, zone, anchor, onMove, onHide, onClose }: Props) {
   const { t } = useTranslation()
   const menuRef = useRef<HTMLDivElement>(null)
@@ -58,11 +60,11 @@ export function DockMoveMenu({ panelId, zone, anchor, onMove, onHide, onClose }:
   }, [anchor, onClose, placeMenu])
 
   return createPortal(
-    <div ref={menuRef} id={`move-menu-${zone}-${panelId}`} className="dock-tab-menu-items" role="menu"
+    <div ref={menuRef} id={`move-menu-${zone}-${panelId}`} className="z-[80] grid max-h-[calc(100dvh-16px)] min-w-[154px] max-w-[calc(100vw-16px)] overflow-auto rounded-[5px] border border-studio-border-strong/70 bg-studio-dropdown p-1 shadow-studio-popover" role="menu"
       aria-label={`${t('movePanel')}: ${t(panelRegistryLabel(panelId))}`} style={position}>
-      {DOCK_ZONES.map(target => <button type="button" role="menuitem" key={target}
+      {DOCK_ZONES.map(target => <button type="button" className={menuItem} role="menuitem" key={target}
         onClick={() => { onMove(target); onClose() }}>{t(dockLabels[target])}</button>)}
-      <button type="button" role="menuitem" onClick={() => { onHide(); onClose() }}>{t('close')}</button>
+      <button type="button" className={menuItem} role="menuitem" onClick={() => { onHide(); onClose() }}>{t('close')}</button>
     </div>, document.body)
 }
 

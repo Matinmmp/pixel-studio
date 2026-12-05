@@ -32,7 +32,7 @@ export function MenuBar({ actions }: { actions: StudioActions }) {
       window.removeEventListener('keydown', focusMenu)
     }
   }, [])
-  return <nav ref={root} className="studio-menubar h-8" aria-label={t('menuBar')}
+  return <nav ref={root} className="relative z-30 flex h-8 shrink-0 items-center border-b border-studio-border/80 bg-studio-menu pe-3.5 ps-2 [&_button:focus-visible]:outline-1 [&_button:focus-visible]:outline-accent [&_button:focus-visible]:outline-offset-[-2px]" aria-label={t('menuBar')}
     onKeyDown={event => {
       const triggerIndex = triggers.current.findIndex(element => element === event.target)
       const current = open ?? Math.max(0, triggerIndex)
@@ -55,18 +55,18 @@ export function MenuBar({ actions }: { actions: StudioActions }) {
         : (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
       items[next]?.focus()
     }}>
-    <div className="studio-menu-triggers" role="menubar" aria-label={t('menuBar')}>
+    <div className="flex h-full items-center gap-0.5" role="menubar" aria-label={t('menuBar')}>
       {menus.map((menu, index) => {
         const id = `studio-menu-${index}`
-        return <div className="studio-menu-root" key={menu.label} onMouseEnter={() => { if (open !== null) setOpen(index) }}>
+        return <div className="relative h-full" key={menu.label} onMouseEnter={() => { if (open !== null) setOpen(index) }}>
           <button ref={element => { triggers.current[index] = element }} id={`${id}-trigger`} role="menuitem"
             tabIndex={open === null ? index === 0 ? 0 : -1 : index === open ? 0 : -1}
-            className="studio-menu-trigger" aria-haspopup="menu" aria-expanded={open === index} aria-controls={open === index ? id : undefined}
+            className="h-full rounded-[3px] border-0 bg-transparent px-[11px] text-[13px] text-studio-muted hover:bg-studio-hover hover:text-studio-text aria-expanded:bg-studio-hover aria-expanded:text-studio-text max-[760px]:px-[9px]" aria-haspopup="menu" aria-expanded={open === index} aria-controls={open === index ? id : undefined}
             onClick={() => open === index ? close() : openMenu(index)}>{t(menu.label)}</button>
           {open === index && <MenuDropdown menu={menu} id={id} onClose={() => close(true)} />}
         </div>
       })}
     </div>
-    <span className="studio-menu-brand" aria-hidden="true">PIXEL STUDIO</span>
+    <span className="ms-auto text-[13px] tracking-[.14em] text-studio-subtle max-[760px]:hidden" aria-hidden="true">PIXEL STUDIO</span>
   </nav>
 }

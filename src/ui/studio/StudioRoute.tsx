@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router'
 import { useTranslation } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
 import { StudioWorkspace } from './StudioWorkspace'
+import { Button } from '../primitives'
 
 export default function StudioRoute() {
   const { projectId } = useParams()
@@ -23,15 +24,15 @@ export default function StudioRoute() {
   }, [projectId, openProject])
 
   if (project?.id === projectId) return <StudioWorkspace />
-  if (!projectId || notFoundId === projectId) return <main className="route-state" dir={language === 'fa' ? 'rtl' : 'ltr'}>
+  if (!projectId || notFoundId === projectId) return <main className="grid min-h-dvh place-items-center bg-studio-bg p-6 text-studio-text" dir={language === 'fa' ? 'rtl' : 'ltr'}>
     <title>{language === 'fa' ? 'پروژه پیدا نشد — پیکسل استودیو' : 'Project Not Found — Pixel Studio'}</title>
-    <section className="project-missing-card">
-      <h1>{t('projectNotFound')}</h1>
-      <button className="button button-primary" onClick={() => navigate('/')}>{t('backHome')}</button>
+    <section className="flex max-w-[420px] flex-col items-center justify-center gap-3.5 rounded-2xl border border-studio-border bg-studio-surface p-8 text-center text-studio-muted">
+      <h1 className="text-xl font-semibold text-studio-text">{t('projectNotFound')}</h1>
+      <Button variant="primary" onClick={() => navigate('/')}>{t('backHome')}</Button>
     </section>
   </main>
-  return <main className="route-state" role="status" dir={language === 'fa' ? 'rtl' : 'ltr'}>
+  return <main className="grid min-h-dvh place-items-center bg-studio-bg p-6 text-studio-text" role="status" dir={language === 'fa' ? 'rtl' : 'ltr'}>
     <title>{language === 'fa' ? 'در حال بارگذاری پروژه — پیکسل استودیو' : 'Loading Project — Pixel Studio'}</title>
-    <div className="route-loading-card"><span className="route-spinner" aria-hidden="true" />{t('loadingProject')}</div>
+    <div className="flex items-center justify-center gap-3.5 rounded-2xl border border-studio-border bg-studio-surface px-[26px] py-[22px] text-studio-muted"><span className="size-5 rounded-full border-2 border-studio-border border-t-studio-purple motion-safe:animate-spin" aria-hidden="true" />{t('loadingProject')}</div>
   </main>
 }

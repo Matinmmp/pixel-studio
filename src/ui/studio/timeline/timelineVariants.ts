@@ -1,0 +1,5 @@
+export const controlGroup = 'inline-flex shrink-0 items-center gap-[7px] not-first:border-s not-first:border-studio-dock-border not-first:ps-3 max-[900px]:not-first:ps-[9px]'
+export const transport = 'inline-flex shrink-0 items-center gap-0.5'
+export const timelineField = 'h-7 min-h-0! rounded! border-studio-border! bg-studio-bg! px-1.5! py-[3px]! text-[13px]'
+export const frameAction = 'min-h-[26px]! rounded-[5px]! px-2! py-0.5! font-normal!'
+export const frameIcon = 'size-[26px]! rounded-[5px]! text-studio-subtle hover:border-studio-border-strong'

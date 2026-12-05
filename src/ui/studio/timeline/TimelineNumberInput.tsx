@@ -1,3 +1,6 @@
+import { Input } from '../../primitives'
+import { timelineField } from './timelineVariants'
+
 interface Props {
   label: string
   value: number
@@ -8,8 +11,8 @@ interface Props {
 }
 
 export function TimelineNumberInput({ label, value, min, max, step = 1, onCommit }: Props) {
-  return <label className="timeline-number"><span>{label}</span>
-    <input key={value} type="number" aria-label={label} defaultValue={value} min={min} max={max} step={step} dir="ltr"
+  return <label className="inline-flex items-center gap-[5px] text-[13px] whitespace-nowrap text-studio-muted"><span>{label}</span>
+    <Input className={`${timelineField} w-[57px]!`} key={value} type="number" aria-label={label} defaultValue={value} min={min} max={max} step={step} dir="ltr"
       onBlur={event => {
         const input = event.currentTarget
         const number = input.valueAsNumber

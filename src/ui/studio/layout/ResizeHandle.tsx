@@ -11,7 +11,7 @@ export function ResizeHandle({ zone, size }: { zone: DockZone; size: number }) {
   const direction = () => document.documentElement.dir === 'rtl' ? -1 : 1
   const factor = () => bottom ? -1 : direction() * (zone === 'left' ? 1 : -1)
 
-  return <div className={`dock-resizer dock-resizer-${zone}`} role="separator" tabIndex={0}
+  return <div className={`relative z-[8] basis-1 shrink-0 touch-none bg-transparent after:absolute after:inset-0 after:m-auto after:rounded-[3px] after:bg-accent after:opacity-0 after:transition-opacity after:duration-150 after:content-[''] hover:after:opacity-75 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-accent focus-visible:after:opacity-75 ${bottom ? 'h-1 w-full cursor-row-resize after:h-0.5' : 'w-1 cursor-col-resize after:w-0.5'}`} role="separator" tabIndex={0}
     aria-label={`${t('resizeDock')}: ${t(dockLabels[zone])}`} aria-orientation={bottom ? 'horizontal' : 'vertical'}
     aria-valuemin={bottom ? 120 : 180} aria-valuemax={bottom ? 360 : 480} aria-valuenow={size}
     onPointerDown={event => {

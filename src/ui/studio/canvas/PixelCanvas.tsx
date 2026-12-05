@@ -8,7 +8,8 @@ import { useActiveContext } from '../useActiveContext'
 import { canvasOrigin } from './canvasGeometry'
 import { useCanvasInteraction } from './useCanvasInteraction'
 import { useCanvasPaint, useCanvasSize } from './useCanvasPaint'
-import '../../../styles/studio-canvas.css'
+
+const hudNumber = 'text-[13px] whitespace-nowrap [unicode-bidi:isolate]'
 
 function CanvasSurface({ asset, clip, frame }: { asset: Asset; clip: Clip; frame: Frame }) {
   const { t } = useTranslation()
@@ -33,30 +34,30 @@ function CanvasSurface({ asset, clip, frame }: { asset: Asset; clip: Clip; frame
   const cursor = interaction.panning ? 'grabbing' : interaction.space ? 'grab' : layer?.locked
     && !['eyedropper', 'marquee'].includes(s.activeTool) ? 'not-allowed' : 'crosshair'
   return <>
-    <div className="pixel-canvas-stage" data-canvas-stage ref={stage} dir="ltr" tabIndex={0}
+    <div className="relative min-h-[120px] w-full flex-1 touch-none overflow-hidden outline-none select-none focus-visible:shadow-[inset_0_0_0_1px_#b6f36a66]" data-canvas-stage ref={stage} dir="ltr" tabIndex={0}
       role="region" aria-label={t('pixelCanvas')} aria-describedby="canvas-gestures" style={{ cursor }} {...interaction.handlers}>
-      <canvas ref={canvas} className="pixel-canvas-art" data-pixel-canvas aria-label={t('pixelCanvas')} />
-      {reference?.visible && <img className="canvas-reference" src={reference.imageUrl} alt={t('referenceAlt')} draggable={false}
+      <canvas ref={canvas} className="pointer-events-none absolute inset-0 block size-full pixelated" data-pixel-canvas aria-label={t('pixelCanvas')} />
+      {reference?.visible && <img className="pointer-events-none absolute z-[1] block object-fill pixelated" src={reference.imageUrl} alt={t('referenceAlt')} draggable={false}
         style={{ left: origin.x, top: origin.y, width: asset.width * s.zoom, height: asset.height * s.zoom, opacity: reference.opacity }} />}
-      <canvas ref={overlay} className="pixel-canvas-overlays" aria-hidden="true" />
+      <canvas ref={overlay} className="pointer-events-none absolute inset-0 z-[2] block size-full" aria-hidden="true" />
     </div>
-    <footer className="canvas-hud" aria-label={t('canvasStatus')}>
-      <span dir="ltr" className="canvas-numbers" aria-label={t('coordinates')}>X: {interaction.hovered?.x ?? '—'} · Y: {interaction.hovered?.y ?? '—'}</span>
-      <span dir="ltr" className="canvas-numbers" aria-label={t('dimensions')}>{asset.width} × {asset.height}</span>
-      <span dir="ltr" className="canvas-numbers" aria-label={t('zoomLevel')}>{Math.round(s.zoom * 100)}%</span>
-      <span className="canvas-layer-status">{layer?.locked && <LockKeyhole size={13} />}<bdi>{layer?.name}</bdi></span>
+    <footer className="flex w-full shrink-0 items-center gap-3 border-t border-white/5 bg-studio-canvas-hud px-3.5 py-[9px] text-[13px] text-studio-muted" aria-label={t('canvasStatus')}>
+      <span dir="ltr" className={hudNumber} aria-label={t('coordinates')}>X: {interaction.hovered?.x ?? '—'} · Y: {interaction.hovered?.y ?? '—'}</span>
+      <span dir="ltr" className={hudNumber} aria-label={t('dimensions')}>{asset.width} × {asset.height}</span>
+      <span dir="ltr" className={hudNumber} aria-label={t('zoomLevel')}>{Math.round(s.zoom * 100)}%</span>
+      <span className="ms-auto inline-flex min-w-0 items-center gap-[5px] text-studio-subtle">{layer?.locked && <LockKeyhole size={13} className="shrink-0" />}<bdi className="truncate">{layer?.name}</bdi></span>
     </footer>
-    <p id="canvas-gestures" className="canvas-gesture-hint">{t('canvasGestures')}</p>
+    <p id="canvas-gestures" className="w-full shrink-0 bg-studio-canvas-hint px-3.5 py-1.5 text-[13px] leading-normal text-studio-subtle">{t('canvasGestures')}</p>
   </>
 }
 
 export function PixelCanvas() {
   const { t } = useTranslation()
   const { state: s, asset, clip, frame } = useActiveContext()
-  return <main className="studio-viewport pixel-viewport" data-studio-viewport aria-label={t('viewport')}>
-    <div className="viewport-heading"><span><FrameIcon size={16} />{asset?.name ?? t('noActiveAsset')}</span>
-      <span className="studio-dimensions">{t(s.activeTool)}</span></div>
+  return <main className="relative flex min-h-0 min-w-0 flex-1 flex-col items-center overflow-hidden bg-studio-canvas bg-[radial-gradient(ellipse_at_50%_32%,#1b243222,transparent_65%)]" data-studio-viewport aria-label={t('viewport')}>
+    <div className="flex min-h-[43px] w-full shrink-0 items-center justify-between gap-3 border-b border-white/[.025] bg-studio-menu px-[18px] text-[13px] text-studio-muted"><span className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]"><FrameIcon size={16} className="shrink-0" />{asset?.name ?? t('noActiveAsset')}</span>
+      <span className="text-[13px] whitespace-nowrap text-studio-subtle">{t(s.activeTool)}</span></div>
     {asset && clip && frame ? <CanvasSurface key={`${s.project?.id}:${asset.id}:${asset.width}:${asset.height}:${clip.id}`}
-      asset={asset} clip={clip} frame={frame} /> : <div className="canvas-empty">{t('noActiveAsset')}</div>}
+      asset={asset} clip={clip} frame={frame} /> : <div className="grid flex-1 place-items-center p-6 text-studio-subtle">{t('noActiveAsset')}</div>}
   </main>
 }

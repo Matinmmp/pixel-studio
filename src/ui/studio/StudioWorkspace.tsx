@@ -12,8 +12,6 @@ import { ExportModal } from './export/ExportModal'
 import { usePlaybackTimer } from './timeline/usePlaybackTimer'
 import { useStudioStore } from '../../store/useStudioStore'
 import { useStudioActions } from './useStudioActions'
-import '../../styles/studio-menu.css'
-import '../../styles/studio-docks.css'
 
 export function StudioWorkspace() {
   usePlaybackTimer()
@@ -22,24 +20,24 @@ export function StudioWorkspace() {
   const actions = useStudioActions()
   const layout = useLayoutStore()
   const hasPanels = (zone: Zone) => layout[zone].panelIds.some(id => !layout.hiddenPanels.includes(id))
-  return <div className="studio-workspace h-screen w-screen overflow-hidden flex flex-col" dir={language === 'fa' ? 'rtl' : 'ltr'} aria-label={t('studioTitle')}>
+  return <div className="flex h-dvh w-full flex-col overflow-hidden bg-studio-workspace text-sm text-studio-text" dir={language === 'fa' ? 'rtl' : 'ltr'} aria-label={t('studioTitle')}>
     <title>{`${projectName} — Pixel Studio`}</title>
     <meta name="description" content={`${projectName} — Pixel Studio project workspace.`} />
     <MenuBar actions={actions} />
     <TopBar openModal={actions.openModal} />
-    <div className="studio-body">
+    <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
       <DockZone zone="left" />
       {hasPanels('left') && <ResizeHandle zone="left" size={layout.left.size} />}
       <PixelCanvas />
       {hasPanels('right') && <ResizeHandle zone="right" size={layout.right.size} />}
       <DockZone zone="right" />
     </div>
-    <div className="studio-bottom-row">
+    <div className="flex min-w-0 shrink-0 flex-col">
       {hasPanels('bottom') && <ResizeHandle zone="bottom" size={layout.bottom.size} />}
       <DockZone zone="bottom" />
     </div>
     <ProjectImportButton menuOnly inputRef={actions.importInput} />
-    {actions.toast && <div className={`studio-save-toast ${actions.toast.key === 'saveFailed' ? 'is-error' : ''}`}
+    {actions.toast && <div className={`pointer-events-none fixed end-[18px] top-[88px] z-[45] rounded-[5px] border px-[13px] py-2 text-[13px] shadow-studio-toast ${actions.toast.key === 'saveFailed' ? 'border-danger/60 bg-studio-error text-danger' : 'border-accent/25 bg-studio-success text-accent'}`}
       role="status" aria-live="polite">{t(actions.toast.key)}</div>}
     <AgentModal open={actions.modal === 'agent'} onClose={actions.closeModal} />
     {actions.modal === 'export' && <ExportModal onClose={actions.closeModal} />}

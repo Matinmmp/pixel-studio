@@ -1,7 +1,7 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-**Phase 1 (Milestones 1–5), Patches 1–4B, and Modernization Refactors 1–2B-1 Complete** — including live browser/MCP integration, bilingual docks, live preset previews, and Tailwind-only non-Studio pages/shared modals.
+**Phase 1 (Milestones 1–5), Patches 1–4B, and Modernization Refactors 1–2B-2 Complete** — including live browser/MCP integration, bilingual docks, live preset previews, and a fully Tailwind v4 interface with one source stylesheet.
 Last verified: December 5, 2026.
 
 ## Completed
@@ -17,7 +17,6 @@ Last verified: December 5, 2026.
 - [x] Immutable raster operations, locked-layer enforcement, exact inverse patches, and bounded shared Undo/Redo
 - [x] Raster primitives, even/odd symmetry, selective outline, region shifting, and visible-layer compositing
 - [x] Four advisory linter rules, absolute ASCII ROI rulers/legend pages, and nearest-neighbor RGBA reference mapping
-- [x] Twenty-four focused Vitest suites, each under 180 lines; 307 passing tests
 - [x] ES-only core type boundary and production TypeScript/Vite build
 - [x] Permanent Small Atomic Edits (Anti-Timeout) rule in `AGENTS.md`, mirrored in `CLAUDE.md`
 - [x] IndexedDB project persistence with native structured-clone `Uint8Array` buffers and Zustand + Immer command/history store
@@ -77,6 +76,7 @@ Last verified: December 5, 2026.
 - [x] Modernization Refactor 1: React Router v7 routes, lazy Wizard/Studio/Docs chunks, deep-link IndexedDB restore, route-synced MCP context, native localized document metadata, and SPA redirects; see `src/router.tsx`, `src/ui/studio/StudioRoute.tsx`, and `public/_redirects`
 - [x] Modernization Refactor 2: Tailwind v4 `@theme` studio tokens and pixelated utility; composable React 19 Button, IconButton, Input, Select, and Badge primitives; targeted bilingual header, home, wizard, and Studio refactors
 - [x] Modernization Refactor 2B-1: Tailwind-only primitives, Home/saved projects, Wizard, Docs, Global Header, Help Tooltip, and shared modal flows; removed Home/Wizard/Docs/Agent-only CSS
+- [x] Modernization Refactor 2B-2: Tailwind-only Studio shell, menus, docks, panels, canvas HUD, timeline and export; removed all legacy styles and unused shells; retained 13px typography, portal/drag/resize feedback and bilingual mirroring
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -97,7 +97,6 @@ Last verified: December 5, 2026.
 - `src/ui/studio/`: StudioWorkspace, TopBar and viewport/reference controls, accessible recursive ProjectTree, single-column ToolsPanel, PaletteRampsPanel, and LayersPanel
 - `src/ui/studio/MenuBar.tsx`, `MenuDropdown.tsx`, `studioMenus.ts`, `useStudioActions.ts`, `ShortcutsModal.tsx`: desktop menus, shared modal/navigation actions, immediate saves and shortcuts
 - `src/ui/studio/layout/`: panel registry, portalled panel-move menus, tabbed drop-aware dock zones, and RTL-aware resize handles; `useLayoutStore.ts` / `layoutState.ts` persist and validate dock state
-- `src/ui/studio/MenuBar.tsx`, `studioMenus.ts`, `panelLabels.ts`, `studioViewport.ts`: bilingual window actions, dock labels, and shared fit/100% viewport actions; `studio-menu.css` / `studio-docks.css` style them
 - `src/ui/studio/canvas/`: PixelCanvas, canvasRenderer, canvasBuffer, canvasOverlays, canvasGeometry, canvasCommands, and small interaction/navigation/paint hooks
 - `src/ui/studio/timeline/`: collapsible TimelinePanel, clip/transport/pivot controls, vertically unclipped frame strip, bounded numeric fields, and playback clock/timer
 - `src/ui/studio/export/`: exportEngine, disposable exportCanvas, exportLayout metadata/paths, exportDownload, ExportModal, and zoomable scrollable ExportPreview
@@ -106,7 +105,7 @@ Last verified: December 5, 2026.
 - `src/ui/wizard/`: unified wizard, optional AI panel, shared controls, preset selection, reference extraction, palette/preview panel, and wizard container
 - `src/ui/wizard/useScenePreview.ts`, `scenePreviewAssets.ts`: structure-keyed indexed scene buffers and in-memory master RGBA cache
 - `public/presets/master/`, `public/presets/thumbs/`: 21 source masters and 21 default-palette pixelated thumbnails
-- `src/styles/`: shared dark-theme base and remaining Studio/router styles; Home, Wizard, Docs, Header, and shared modal surfaces use Tailwind utilities
+- `src/index.css`: sole source stylesheet (80 lines), containing Tailwind import, semantic theme/shadow/font tokens, base/RTL/scrollbar rules, pixelated utility and subtle keyframes; compact Studio utilities live in `studioVariants.ts` and `timeline/timelineVariants.ts`
 - `src/core/__tests__/core.test.ts`, `palette-presets.test.ts`, `presets.test.ts`: schema, quantization, stable palette allocations, and all 21 presets
 - `src/core/__tests__/dsl.test.ts`, `regions.test.ts`, `dsl-linter.test.ts`: exact raster coverage, symmetry, region transforms, compositing, and diagnostics
 - `src/core/__tests__/command-bus.test.ts`, `command-validation.test.ts`, `agent-tools.test.ts`: structural/drawing inverses, invalid command isolation, multi-asset recolor history, all 255 ASCII indices, and 128px reference mapping; `fixtures.ts` supplies shared data
@@ -171,9 +170,10 @@ Last verified: December 5, 2026.
 - Refactor 1: 337 tests, lint/build and route chunks pass; Playwright verified navigation, history, IndexedDB reload, bilingual fallback, MCP context sync, and zero console errors
 - Refactor 2 baseline: 337 tests, lint/build and diff checks pass; Playwright verified Home, Wizard, Studio, Agent/Export modals and New Asset form in EN/FA, Vazirmatn, ≥13px text, contrast, interactions, and zero errors
 - Refactor 2B-1: 337 tests, lint/build/diff checks pass; 16 Playwright EN/FA cases on `/`, `/new`, `/docs`, and AgentModal at 1440×900/1280×720 verify Vazirmatn, ≥13px text, ≥8.09:1 sampled contrast, active/hover states, modal fit/focus restoration, and zero overflow/errors; migrated TSX has no legacy CSS class references
+- Refactor 2B-2: 337 tests, lint/build and source audit pass; 176 legacy selectors checked with no class references or broken CSS imports, no `src/styles/`, and every edited file below 180 lines. Four EN/FA Studio cases at 1440×900/1280×720 verify menus, dock portals, ≥13px/Vazirmatn, HUD, 24 unclipped scrollable frames, and 8x/400% export/footer fit; drag/drop feedback, pointer/keyboard resizing and timeline collapse pass in both languages with zero console errors
 
 ## Next Pass
-**Modernization Refactor 2B-2**: migrate remaining Studio CSS. **Final Docs & Screenshots** (`pixel-studio-39n`) remains queued for bilingual user/agent documentation and final EN/FA screenshots. Phase 2 remains outside the current scope.
+**Final Docs & Screenshots** (`pixel-studio-39n`) remains queued for bilingual user/agent documentation and final EN/FA screenshots. Phase 2 remains outside the current scope.
 
 ## Open Bugs / Notes
 - No known Phase 1 blockers. The local MCP server owns loopback port 43110; the newest browser tab owns RPC, and disconnected sessions retain manual access. Sprite sheets download PNG and JSON separately; oversized sheets offer a translated error. Canvas zoom is 1x..48x; playback is 1..60 FPS. Browser artifacts remain ignored in `.playwright-mcp/`.

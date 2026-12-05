@@ -26,10 +26,10 @@ export function NewAssetModal({ onClose }: { onClose(): void }) {
          <option value="">{t('rootFolder')}</option>{s.project?.folders.map(folder => <option key={folder.id} value={folder.id}>{folder.name}</option>)}
        </Select></label>
       <div className="grid grid-cols-2 gap-3">
-          <label className="grid gap-1.5"><span className="text-sm font-medium">{t('width')}</span><Input type="number" required min="8" max="128" step="1" value={width} onChange={e => setWidth(e.target.value)} /></label>
-          <label className="grid gap-1.5"><span className="text-sm font-medium">{t('height')}</span><Input type="number" required min="8" max="128" step="1" value={height} onChange={e => setHeight(e.target.value)} /></label>
+          <label className="grid gap-1.5"><span className="text-sm font-medium">{t('width')}</span><Input dir="ltr" type="number" required min="8" max="128" step="1" value={width} onChange={e => setWidth(e.target.value)} /></label>
+          <label className="grid gap-1.5"><span className="text-sm font-medium">{t('height')}</span><Input dir="ltr" type="number" required min="8" max="128" step="1" value={height} onChange={e => setHeight(e.target.value)} /></label>
       </div>
-        <footer className="flex justify-end gap-2"><Button size="xs" variant="secondary" className="min-h-[30px] rounded-[5px] px-2 py-1 text-[13px]" onClick={onClose}>{t('cancel')}</Button><Button size="xs" variant="primary" className="min-h-[30px] rounded-[5px] px-2 py-1 text-[13px]" disabled={!valid}>{t('createAsset')}</Button></footer>
+        <footer className="flex justify-end gap-2"><Button size="xs" variant="secondary" className="min-h-[30px] rounded-[5px] px-2 py-1 text-[13px]" onClick={onClose}>{t('cancel')}</Button><Button type="submit" size="xs" variant="primary" className="min-h-[30px] rounded-[5px] px-2 py-1 text-[13px]" disabled={!valid}>{t('createAsset')}</Button></footer>
     </form>
   </BaseModal>
 }

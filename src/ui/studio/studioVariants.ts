@@ -1,0 +1,10 @@
+// Shared Tailwind utilities for compact Studio controls and docked panels.
+export const panel = 'min-h-full w-full flex-[1_0_100%] pb-3.5'
+export const panelHeader = 'flex min-h-12 shrink-0 items-center gap-[9px] px-3.5'
+export const panelTitle = 'flex flex-1 items-center gap-2 text-sm font-medium leading-tight [&>svg]:text-studio-subtle'
+export const panelBadge = 'h-6 min-h-6! min-w-6 rounded! border-studio-border px-[5px]! font-normal! text-studio-subtle'
+export const panelEmpty = 'px-3.5 py-3 text-[13px] text-studio-subtle'
+export const compactButton = 'min-h-[30px]! gap-1.5! rounded-[5px]! px-2! py-1 font-normal! leading-[1.4]'
+export const compactIcon = 'size-[30px]! rounded-[5px]! text-studio-subtle hover:border-studio-border-strong aria-pressed:border-accent/15 aria-pressed:bg-accent/5 aria-pressed:text-accent'
+export const dangerIcon = 'hover:border-danger/30! hover:bg-danger/5! hover:text-danger!'
+export const toolbarGroup = 'flex shrink-0 items-center gap-[3px] border-e border-studio-border pe-[7px]'
