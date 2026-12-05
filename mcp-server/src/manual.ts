@@ -3,8 +3,13 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 
 export const MANUAL_URI = 'pixel://manual/workflow'
 
-export function readAgentManual(): Promise<string> {
-  return readFile(new URL('../../docs/AGENT_MANUAL.md', import.meta.url), 'utf8')
+export async function readAgentManual(moduleUrl: string | URL = import.meta.url): Promise<string> {
+  try {
+    return await readFile(new URL('./AGENT_MANUAL.md', moduleUrl), 'utf8')
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+    return readFile(new URL('../../docs/AGENT_MANUAL.md', moduleUrl), 'utf8')
+  }
 }
 
 export function registerManualResource(server: McpServer): void {

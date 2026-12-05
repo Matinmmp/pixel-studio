@@ -1,27 +1,23 @@
-export const MCP_BUILD_COMMAND = 'npm run mcp:build'
+export const MCP_PACKAGE_NAME = '@matinmmp1381/pixel-studio-mcp'
 export type McpAgent = 'opencode' | 'claude' | 'cursor' | 'generic'
 
-export function stdioConfig(repoPath: string) {
-  const root = repoPath.trim().replace(/\\/g, '/').replace(/\/+$/, '') || '<path-to-repo>'
-  return { command: 'node', args: [`${root}/mcp-server/dist/index.js`] }
+function npxServer() {
+  return { command: 'npx', args: ['-y', MCP_PACKAGE_NAME] }
 }
 
-export function openCodeConfig(repoPath: string): string {
-  const { command, args } = stdioConfig(repoPath)
+export function openCodeConfig(): string {
   return JSON.stringify({
     $schema: 'https://opencode.ai/config.json',
-    mcp: { servers: { 'pixel-studio': { type: 'local', command: [command, ...args] } } },
+    mcp: { servers: { 'pixel-studio': { type: 'local', command: ['npx', '-y', MCP_PACKAGE_NAME] } } },
   }, null, 2)
 }
 
-export function agentConfig(repoPath: string, agent: McpAgent): string {
-  if (agent === 'opencode') return openCodeConfig(repoPath)
-  const server = stdioConfig(repoPath)
+export function agentConfig(agent: McpAgent): string {
+  if (agent === 'opencode') return openCodeConfig()
+  const server = npxServer()
   return JSON.stringify(agent === 'generic' ? server : { mcpServers: { 'pixel-studio': server } }, null, 2)
 }
 
-export function claudeMcpCommand(repoPath: string, shell: 'posix' | 'powershell' = 'posix'): string {
-  const path = stdioConfig(repoPath).args[0]
-  const quoted = "'" + path.replace(/'/g, shell === 'powershell' ? "''" : "'\"'\"'") + "'"
-  return `claude mcp add --transport stdio pixel-studio -- node ${quoted}`
+export function claudeMcpCommand(): string {
+  return `claude mcp add --transport stdio pixel-studio -- npx -y ${MCP_PACKAGE_NAME}`
 }

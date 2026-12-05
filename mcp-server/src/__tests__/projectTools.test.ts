@@ -1,4 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { MANUAL_URI, readAgentManual } from '../manual.js'
 import { createToolFixture } from './toolFixture.js'
 
@@ -26,6 +30,24 @@ describe('project MCP tools and manual resource', () => {
       manual: await readAgentManual(), browserConnected: false, projectBrief: null,
     })
     expect(fixture.requests).toEqual([])
+  })
+
+  it('loads a module-bundled manual with an unrelated working directory', async () => {
+    const previousDirectory = process.cwd()
+    const directory = mkdtempSync(join(tmpdir(), 'pixel-studio-mcp-'))
+    const modulePath = join(directory, 'dist', 'manual.js')
+    const manualPath = join(directory, 'dist', 'AGENT_MANUAL.md')
+    try {
+      mkdirSync(join(directory, 'dist'))
+      copyFileSync(new URL('../../../docs/AGENT_MANUAL.md', import.meta.url), manualPath)
+      writeFileSync(modulePath, '')
+      process.chdir(tmpdir())
+      expect(await readAgentManual(pathToFileURL(modulePath)))
+        .toContain('AI Agent Workflow Manual')
+    } finally {
+      process.chdir(previousDirectory)
+      rmSync(directory, { recursive: true, force: true })
+    }
   })
 
   it('initializes with the connected project brief', async () => {
