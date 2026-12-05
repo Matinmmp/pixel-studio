@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useCallback, useId, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { useTranslation } from '../../i18n'
@@ -16,13 +16,10 @@ const focusable = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 export function BaseModal({ children, onClose, title, labelledBy, ariaLabel, className = '' }: Props) {
   const { t } = useTranslation()
-  const dialogRef = useRef<HTMLElement>(null)
-  const closeRef = useRef(onClose)
   const titleId = useId()
-  useLayoutEffect(() => { closeRef.current = onClose }, [onClose])
-
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current
+  // Keep the focus/listener callback ref stable while its node remains mounted.
+  const dialogRef = useCallback((dialog: HTMLElement | null) => {
+    if (!dialog) return
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const focusables = () => Array.from(dialog?.querySelectorAll<HTMLElement>(focusable) ?? [])
       .filter(element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden')
@@ -33,7 +30,7 @@ export function BaseModal({ children, onClose, title, labelledBy, ariaLabel, cla
       if (event.key === 'Escape') {
         event.preventDefault()
         event.stopPropagation()
-        closeRef.current()
+        onClose()
         return
       }
       if (event.key !== 'Tab') return
@@ -57,7 +54,7 @@ export function BaseModal({ children, onClose, title, labelledBy, ariaLabel, cla
       document.removeEventListener('keydown', onKeyDown, true)
       if (previous?.isConnected) previous.focus({ preventScroll: true })
     }
-  }, [])
+  }, [onClose])
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#05060b]/75 p-4 backdrop-blur-sm motion-safe:animate-fade-in" role="presentation" onClick={event => { if (event.target === event.currentTarget) onClose() }}>

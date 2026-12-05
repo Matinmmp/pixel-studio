@@ -2,6 +2,8 @@ const en = {
   brand: 'Pixel Studio', home: 'Home', newProject: 'New Project', docs: 'Docs', github: 'GitHub',
   offline: 'Offline', connected: 'Connected', mcpTitle: 'Connect an AI agent', mcpBody: 'Pixel Studio works with any MCP-enabled AI coding agent over stdio.',
   mcpWizard: 'You can connect during project setup or any time from the Studio.', close: 'Close', cancel: 'Cancel', createProject: 'Create Project',
+  processing: 'Working…', projectNameRequired: 'Enter a project name.', projectCreateError: 'Unable to save the project. Please try again.',
+  assetNameRequired: 'Enter an asset name.', assetDimensionsError: 'Width and height must each be a whole number from 8 to 128.',
   heroEyebrow: 'A focused workspace for game artists and agents', heroTitle: 'Pixel art, built with intention.',
   heroBody: 'Shape a consistent visual style, build indexed art, and work side by side with an AI agent.',
   startCreating: 'Start creating', viewDocs: 'Explore docs', capabilities: 'A complete pixel-art workflow',

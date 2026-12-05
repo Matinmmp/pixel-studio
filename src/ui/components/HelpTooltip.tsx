@@ -1,4 +1,4 @@
-import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation, type TranslationKey } from '../../i18n'
@@ -12,23 +12,22 @@ export function HelpTooltip({ helpKey, placement }: Props) {
   const popoverRef = useRef<HTMLSpanElement>(null)
   const [open, setOpen] = useState(false)
   const [position, setPosition] = useState<CSSProperties | null>(null)
-  const place = useCallback(() => {
-    const anchor = wrapperRef.current?.getBoundingClientRect()
-    const popover = popoverRef.current?.getBoundingClientRect()
-    if (!anchor || !popover) return
-    const margin = 12
-    const rtl = language === 'fa'
-    const intendedLeft = rtl ? anchor.right - popover.width : anchor.left
-    const left = Math.max(margin, Math.min(intendedLeft, window.innerWidth - popover.width - margin))
-    const below = anchor.bottom + 9
-    const intendedTop = placement === 'top' ? anchor.top - popover.height - 9
-      : below + popover.height > window.innerHeight - margin ? anchor.top - popover.height - 9 : below
-    const top = Math.max(margin, Math.min(intendedTop, window.innerHeight - popover.height - margin))
-    setPosition({ position: 'fixed', left, top, opacity: 1, transform: 'none', pointerEvents: 'none' })
-  }, [language, placement])
-
   useLayoutEffect(() => {
     if (!open) return
+    const place = () => {
+      const anchor = wrapperRef.current?.getBoundingClientRect()
+      const popover = popoverRef.current?.getBoundingClientRect()
+      if (!anchor || !popover) return
+      const margin = 12
+      const rtl = language === 'fa'
+      const intendedLeft = rtl ? anchor.right - popover.width : anchor.left
+      const left = Math.max(margin, Math.min(intendedLeft, window.innerWidth - popover.width - margin))
+      const below = anchor.bottom + 9
+      const intendedTop = placement === 'top' ? anchor.top - popover.height - 9
+        : below + popover.height > window.innerHeight - margin ? anchor.top - popover.height - 9 : below
+      const top = Math.max(margin, Math.min(intendedTop, window.innerHeight - popover.height - margin))
+      setPosition({ position: 'fixed', left, top, opacity: 1, transform: 'none', pointerEvents: 'none' })
+    }
     place()
     window.addEventListener('resize', place)
     window.addEventListener('scroll', place, true)
@@ -36,7 +35,7 @@ export function HelpTooltip({ helpKey, placement }: Props) {
       window.removeEventListener('resize', place)
       window.removeEventListener('scroll', place, true)
     }
-  }, [open, place])
+  }, [open, language, placement])
 
   return (
     <span ref={wrapperRef} className="relative inline-flex items-center"

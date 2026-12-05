@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import type { RefObject } from 'react'
 import { useStudioStore } from '../../../store/useStudioStore'
 import type { StudioTool } from '../../../store/studioUiState'
@@ -19,13 +19,14 @@ function hasVisibleDialogOrMenu(): boolean {
 
 export function useCanvasKeys(cancel: () => void): boolean {
   const [space, setSpace] = useState(false)
+  const cancelGesture = useEffectEvent(cancel)
   useEffect(() => {
-    const release = () => { setSpace(false); cancel() }
+    const release = () => { setSpace(false); cancelGesture() }
     const down = (event: KeyboardEvent) => {
       const element = event.target
       if (element instanceof HTMLElement && (element.isContentEditable || element.closest('input, textarea, select'))) return
       if (hasVisibleDialogOrMenu()) return
-      if (event.key === 'Escape') { cancel(); useStudioStore.getState().setSelectionBox(null); return }
+      if (event.key === 'Escape') { cancelGesture(); useStudioStore.getState().setSelectionBox(null); return }
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return
       if (event.code === 'Space') { event.preventDefault(); setSpace(true) }
       const tool = shortcuts[event.key.toLowerCase()]
@@ -36,7 +37,7 @@ export function useCanvasKeys(cancel: () => void): boolean {
     return () => {
       window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); window.removeEventListener('blur', release)
     }
-  }, [cancel])
+  }, [])
   return space
 }
 

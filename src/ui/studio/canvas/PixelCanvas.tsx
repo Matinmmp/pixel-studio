@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useRef } from 'react'
 import { Frame as FrameIcon, LockKeyhole } from 'lucide-react'
 import { flattenRamps } from '../../../core/palette'
 import type { Asset, Clip, Frame } from '../../../core/types'
@@ -14,27 +14,25 @@ const hudNumber = 'text-[13px] whitespace-nowrap [unicode-bidi:isolate]'
 function CanvasSurface({ asset, clip, frame }: { asset: Asset; clip: Clip; frame: Frame }) {
   const { t } = useTranslation()
   const s = useStudioStore()
-  const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const overlay = useRef<HTMLCanvasElement>(null)
-  const size = useCanvasSize(stage)
-  const interaction = useCanvasInteraction(stage, size, asset, frame, clip.id, s.activeLayerId)
-  const palette = useMemo(() => flattenRamps(s.project!.styleContract.ramps), [s.project])
+  const [size, stageRef, attachStage] = useCanvasSize()
+  const interaction = useCanvasInteraction(stageRef, size, asset, frame, clip.id, s.activeLayerId)
+  const palette = flattenRamps(s.project!.styleContract.ramps)
   const layer = frame.layers.find(item => item.id === s.activeLayerId)
   const ghost = layer?.locked ? null : interaction.ghost
-  const options = useMemo(() => ({
+  const options = {
     ...size, asset, frame, palette, ghost, zoom: s.zoom, pan: s.pan,
     previous: s.onionSkin && s.activeFrameIndex > 0 ? clip.frames[s.activeFrameIndex - 1] : undefined,
     showGrid: s.showGrid, symmetry: s.symmetry, showPivot: s.showPivot, selectionBox: s.selectionBox,
-  }), [size, asset, frame, palette, ghost, s.zoom, s.pan, s.onionSkin, s.activeFrameIndex, clip.frames,
-    s.showGrid, s.symmetry, s.showPivot, s.selectionBox])
+  }
   useCanvasPaint(canvas, overlay, options)
   const origin = canvasOrigin(options, asset)
   const reference = s.referenceOverlay
   const cursor = interaction.panning ? 'grabbing' : interaction.space ? 'grab' : layer?.locked
     && !['eyedropper', 'marquee'].includes(s.activeTool) ? 'not-allowed' : 'crosshair'
   return <>
-    <div className="relative min-h-[120px] w-full flex-1 touch-none overflow-hidden outline-none select-none focus-visible:shadow-[inset_0_0_0_1px_#b6f36a66]" data-canvas-stage ref={stage} dir="ltr" tabIndex={0}
+    <div className="relative min-h-[120px] w-full flex-1 touch-none overflow-hidden outline-none select-none focus-visible:shadow-[inset_0_0_0_1px_#b6f36a66]" data-canvas-stage ref={attachStage} dir="ltr" tabIndex={0}
       role="region" aria-label={t('pixelCanvas')} aria-describedby="canvas-gestures" style={{ cursor }} {...interaction.handlers}>
       <canvas ref={canvas} className="pointer-events-none absolute inset-0 block size-full pixelated" data-pixel-canvas aria-label={t('pixelCanvas')} />
       {reference?.visible && <img className="pointer-events-none absolute z-[1] block object-fill pixelated" src={reference.imageUrl} alt={t('referenceAlt')} draggable={false}

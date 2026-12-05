@@ -4,6 +4,8 @@ const fa: Record<keyof typeof en, string> = {
   brand: 'پیکسل استودیو', home: 'خانه', newProject: 'پروژه جدید', docs: 'راهنما', github: 'گیت‌هاب',
   offline: 'آفلاین', connected: 'متصل', mcpTitle: 'اتصال ایجنت هوش مصنوعی', mcpBody: 'پیکسل استودیو با هر ایجنت برنامه‌نویسی دارای MCP از طریق stdio سازگار است.',
   mcpWizard: 'هنگام ساخت پروژه یا هر زمان در استودیو می‌توانید متصل شوید.', close: 'بستن', cancel: 'لغو', createProject: 'ساخت پروژه',
+  processing: 'در حال انجام…', projectNameRequired: 'نام پروژه را وارد کنید.', projectCreateError: 'ذخیره پروژه ممکن نیست. دوباره تلاش کنید.',
+  assetNameRequired: 'نام دارایی را وارد کنید.', assetDimensionsError: 'عرض و ارتفاع باید عدد صحیحی بین ۸ تا ۱۲۸ باشند.',
   heroEyebrow: 'محیطی متمرکز برای هنرمندان بازی و عامل‌ها', heroTitle: 'پیکسل‌آرت، با هدف و دقت.',
   heroBody: 'سبک بصری یکپارچه بسازید، آثار شاخص‌دار خلق کنید و کنار یک عامل هوشمند کار کنید.',
   startCreating: 'شروع ساخت', viewDocs: 'دیدن راهنما', capabilities: 'جریان کاری کامل پیکسل‌آرت',

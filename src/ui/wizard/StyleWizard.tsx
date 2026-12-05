@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useActionState, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Bot } from 'lucide-react'
 import { STYLE_PRESETS } from '../../core/presets'
 import { GlobalHeader } from '../components/GlobalHeader'
-import { useTranslation } from '../../i18n'
+import { useTranslation, type TranslationKey } from '../../i18n'
 import { useStudioStore } from '../../store/useStudioStore'
 import { AgentWizardPanel } from './AgentWizardPanel'
 import { PresetPicker } from './PresetPicker'
@@ -11,6 +11,7 @@ import { ContractControls } from './ContractControls'
 import { ReferenceImageInput } from './ReferenceImageInput'
 import { RampPreviewPanel } from './RampPreviewPanel'
 import { Button, Input } from '../primitives'
+import { SubmitButton } from '../primitives/SubmitButton'
 
 export function StyleWizard() {
   const { t, language } = useTranslation()
@@ -20,11 +21,20 @@ export function StyleWizard() {
   const draft = useStudioStore(state => state.wizardDraft)
   const updateDraft = useStudioStore(state => state.updateWizardDraft)
   const createNewProject = useStudioStore(state => state.createNewProject)
-  const submitProject = async () => {
-    await createNewProject(draft.name, draft.styleContract)
-    const projectId = useStudioStore.getState().project?.id
-    if (projectId) navigate(`/studio/${projectId}`)
-  }
+  const [error, formAction] = useActionState(async (_error: TranslationKey | null, data: FormData) => {
+    const name = String(data.get('name') ?? '').trim()
+    if (!name) return 'projectNameRequired'
+    updateDraft({ name })
+    try {
+      await createNewProject(name, draft.styleContract)
+      const projectId = useStudioStore.getState().project?.id
+      if (!projectId) return 'projectCreateError'
+      navigate(`/studio/${projectId}`)
+      return null
+    } catch {
+      return 'projectCreateError'
+    }
+  }, null)
   const updateContract = (styleContract: typeof draft.styleContract) => updateDraft({ styleContract })
   const updateRamps = (ramps: typeof draft.styleContract.ramps) => updateContract({ ...draft.styleContract, ramps })
   const setPreview = (referencePreviewUrl: string | null) => updateDraft({ referencePreviewUrl })
@@ -34,11 +44,11 @@ export function StyleWizard() {
       <meta name="description" content={language === 'fa' ? 'یک پروژه پیکسل‌آرت جدید با قرارداد سبک دلخواه بسازید.' : 'Create a new pixel art project with your own style contract.'} />
       <GlobalHeader /><main className="mx-auto w-[min(1160px,calc(100%_-_64px))] pb-14 pt-10 max-[700px]:w-[min(calc(100%_-_36px),560px)] max-[720px]:pt-7">
       <div className="mb-[26px] flex items-end justify-between max-[460px]:mb-[19px]"><div><p className="mb-2 text-[13px] font-medium uppercase tracking-widest text-studio-muted">{t('wizardEyebrow')}</p><h1 className="text-[clamp(32px,4vw,42px)] font-semibold">{t('wizardTitle')}</h1></div></div>
-      <div className="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-4 max-[920px]:grid-cols-[minmax(0,1fr)_280px] max-[920px]:gap-[11px] max-[720px]:grid-cols-1"><form className="min-w-0 overflow-visible rounded-[11px] border border-studio-border bg-studio-surface" aria-label={t('wizardTitle')}
-        onSubmit={event => { event.preventDefault(); void submitProject() }}>
+      <div className="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-4 max-[920px]:grid-cols-[minmax(0,1fr)_280px] max-[920px]:gap-[11px] max-[720px]:grid-cols-1"><form action={formAction} noValidate className="min-w-0 overflow-visible rounded-[11px] border border-studio-border bg-studio-surface" aria-label={t('wizardTitle')}>
         <div className="grid gap-5 p-[22px] max-[460px]:p-[15px]">
           <label className="grid w-[min(420px,100%)] gap-2"><span className="flex min-h-6 items-center gap-2 text-sm font-medium">{t('projectName')}</span>
-             <Input className="min-h-11! px-[13px]! py-2.5! text-sm!" value={draft.name} onChange={event => updateDraft({ name: event.target.value })} placeholder={t('projectNameHint')} /></label>
+              <Input name="name" maxLength={100} className="min-h-11! px-[13px]! py-2.5! text-sm!" value={draft.name} onChange={event => updateDraft({ name: event.target.value })} placeholder={t('projectNameHint')} /></label>
+          {error && <p role="alert" className="text-[13px] text-danger">{t(error)}</p>}
             <PresetPicker contract={draft.styleContract} onChange={updateContract}
               selected={selectedPreset} onSelect={setSelectedPreset} />
           <ReferenceImageInput onExtract={updateRamps} onPreview={setPreview} previewUrl={draft.referencePreviewUrl} />
@@ -55,7 +65,7 @@ export function StyleWizard() {
           </div>
         </div>
          <div className="flex items-center justify-between border-t border-studio-border px-[22px] py-[15px] max-[460px]:px-3.5"><Button variant="ghost" onClick={() => navigate('/')}>{t('cancel')}</Button>
-           <Button type="submit" variant="primary" className="min-h-12! px-5!">{t('createProject')}</Button></div>
+           <SubmitButton variant="primary" className="min-h-12! px-5!">{t('createProject')}</SubmitButton></div>
         </form><RampPreviewPanel contract={draft.styleContract} onChange={updateContract} presetId={selectedPreset} /></div>
     </main></div>
   )

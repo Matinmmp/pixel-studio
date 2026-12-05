@@ -73,3 +73,11 @@ Phase 1 has exactly five milestones: (1) Headless Core, (2) Store/i18n/Homepage/
 Run Vitest and the production TypeScript/Vite build. A dedicated ES-only TypeScript configuration enforces the headless boundary. Verify UI milestones with Playwright and zero console errors. Track atomic work in Beads and update `docs/PROJECT_STATE.md` at milestone completion.
 
 Repository: https://github.com/Matinmmp/pixel-studio
+
+## 9. Modern Frontend Architecture (React 19, Compiler, Router v7 & Tailwind v4)
+
+React 19 uses `@vitejs/plugin-react` v6 with `react({ compiler: true })` in `vite.config.ts`, the OXC React transform (`oxc-transform-react`), and `babel-plugin-react-compiler`. UI code relies on compiler memoization rather than manual `useMemo`, `useCallback`, or `memo`.
+
+React 19 form Actions and `useActionState` handle validated `FormData` submissions, while `useFormStatus` owns submit pending feedback. Callback-ref cleanup keeps canvas observers and modal focus/listener lifetimes attached to their DOM nodes.
+
+React Router v7 owns route transitions. Tailwind v4 is the sole styling system, with studio design tokens declared through `@theme` in `src/index.css`. Locale remains a `useSyncExternalStore` subscription, so no context or `use()` wrapper is needed. `useOptimistic` and TanStack Query are intentionally omitted: there is no remote mutation latency or backend cache in this local IndexedDB + Zustand application.

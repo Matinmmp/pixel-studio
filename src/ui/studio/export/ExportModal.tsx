@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Download } from 'lucide-react'
 import { flattenRamps } from '../../../core/palette'
 import { useTranslation, type TranslationKey } from '../../../i18n'
@@ -24,7 +24,7 @@ export function ExportModal({ onClose }: { onClose(): void }) {
   const [scale, setScale] = useState<ExportScale>(1)
   const [previewZoom, setPreviewZoom] = useState<'fit' | 1 | 2 | 4>('fit')
   const [status, setStatus] = useState<'idle' | 'busy' | 'done' | 'error'>('idle')
-  const palette = useMemo(() => flattenRamps(project.styleContract.ramps), [project.styleContract.ramps])
+  const palette = flattenRamps(project.styleContract.ramps)
   const request = { project, asset, clipId: s.activeClipId, frameIndex: s.activeFrameIndex, palette, scale, format }
   const busy = status === 'busy'
   return <StudioDialog title={t('exportTitle')} onClose={onClose}>

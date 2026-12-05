@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type DragEvent } from 'react'
+import { useEffect, useState, type DragEvent } from 'react'
 import { X } from 'lucide-react'
 import { useTranslation } from '../../../i18n'
 import { PANEL_IDS } from '../../../store/layoutState'
@@ -24,7 +24,7 @@ export function DockZone({ zone }: { zone: Zone }) {
   const [dragging, setDragging] = useState(false)
   const [over, setOver] = useState(false)
   const [menu, setMenu] = useState<{ panelId: PanelId; anchor: HTMLButtonElement } | null>(null)
-  const closeMenu = useCallback(() => setMenu(null), [])
+  const closeMenu = () => setMenu(null)
   useEffect(() => {
     const listen = (event: Event) => setDragging((event as CustomEvent<boolean>).detail)
     window.addEventListener(dragEvent, listen)

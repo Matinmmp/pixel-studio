@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { MouseEvent, PointerEvent, RefObject } from 'react'
 import type { Asset, Frame, Point, Region } from '../../../core/types'
 import { useStudioStore } from '../../../store/useStudioStore'
@@ -21,7 +21,7 @@ export function useCanvasInteraction(stage: RefObject<HTMLDivElement | null>, si
   const [ghost, setGhost] = useState<CanvasGhost | null>(null)
   const [hovered, setHovered] = useState<Point | null>(null)
   const [panning, setPanning] = useState(false)
-  const cancel = useCallback(() => {
+  const cancel = () => {
     const current = gesture.current
     gesture.current = null
     const s = useStudioStore.getState()
@@ -29,8 +29,9 @@ export function useCanvasInteraction(stage: RefObject<HTMLDivElement | null>, si
     if (current?.kind === 'marquee' && s.activeAssetId === asset.id && s.activeClipId === clipId && selectedFrame?.id === frame.id) s.setSelectionBox(current.previous)
     if (current && stage.current?.hasPointerCapture(current.pointerId)) stage.current.releasePointerCapture(current.pointerId)
     setGhost(null); setPanning(false)
-  }, [stage, asset.id, clipId, frame.id])
-  useEffect(() => cancel, [cancel, layerId])
+  }
+  const cancelForCleanup = useEffectEvent(cancel)
+  useEffect(() => () => cancelForCleanup(), [layerId])
   const space = useCanvasKeys(cancel)
   useWheelZoom(stage, size, asset)
   const screenPoint = (event: PointerEvent<HTMLDivElement>): Point => {

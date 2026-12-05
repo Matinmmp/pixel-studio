@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from '../../../i18n'
 import { DOCK_ZONES, type DockZone, type PanelId } from '../../../store/layoutState'
@@ -19,22 +19,21 @@ export function DockMoveMenu({ panelId, zone, anchor, onMove, onHide, onClose }:
   const { t } = useTranslation()
   const menuRef = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState<CSSProperties>({ position: 'fixed', visibility: 'hidden' })
-  const placeMenu = useCallback(() => {
-    const menu = menuRef.current
-    if (!menu || !anchor.isConnected) return
-    const bounds = menu.getBoundingClientRect()
-    const trigger = anchor.getBoundingClientRect()
-    const margin = 8
-    const rtl = document.documentElement.dir === 'rtl'
-    const intendedLeft = rtl ? trigger.left : trigger.right - bounds.width
-    const left = Math.max(margin, Math.min(intendedLeft, innerWidth - bounds.width - margin))
-    const below = trigger.bottom + 4
-    const intendedTop = below + bounds.height > innerHeight - margin ? trigger.top - bounds.height - 4 : below
-    const top = Math.max(margin, Math.min(intendedTop, innerHeight - bounds.height - margin))
-    setPosition({ position: 'fixed', left, top, visibility: 'visible' })
-  }, [anchor])
-
   useLayoutEffect(() => {
+    const placeMenu = () => {
+      const menu = menuRef.current
+      if (!menu || !anchor.isConnected) return
+      const bounds = menu.getBoundingClientRect()
+      const trigger = anchor.getBoundingClientRect()
+      const margin = 8
+      const rtl = document.documentElement.dir === 'rtl'
+      const intendedLeft = rtl ? trigger.left : trigger.right - bounds.width
+      const left = Math.max(margin, Math.min(intendedLeft, innerWidth - bounds.width - margin))
+      const below = trigger.bottom + 4
+      const intendedTop = below + bounds.height > innerHeight - margin ? trigger.top - bounds.height - 4 : below
+      const top = Math.max(margin, Math.min(intendedTop, innerHeight - bounds.height - margin))
+      setPosition({ position: 'fixed', left, top, visibility: 'visible' })
+    }
     placeMenu()
     const outside = (event: PointerEvent) => {
       const target = event.target
@@ -57,7 +56,7 @@ export function DockMoveMenu({ panelId, zone, anchor, onMove, onHide, onClose }:
       window.removeEventListener('resize', onClose)
       window.removeEventListener('scroll', onClose, true)
     }
-  }, [anchor, onClose, placeMenu])
+  }, [anchor, onClose])
 
   return createPortal(
     <div ref={menuRef} id={`move-menu-${zone}-${panelId}`} className="z-[80] grid max-h-[calc(100dvh-16px)] min-w-[154px] max-w-[calc(100vw-16px)] overflow-auto rounded-[5px] border border-studio-border-strong/70 bg-studio-dropdown p-1 shadow-studio-popover" role="menu"

@@ -1,7 +1,7 @@
 ﻿# Project State — Pixel Studio
 
 ## Current Phase
-**Phase 1 (Milestones 1–5), Patches 1–4B, and Modernization Refactors 1–2B-2 Complete** — including live browser/MCP integration, bilingual docks, live preset previews, and a fully Tailwind v4 interface with one source stylesheet.
+**Phase 1 (Milestones 1–5), Patches 1–4B, and Modernization Refactors 1–3 Complete** — including live browser/MCP integration, bilingual docks, live preset previews, and a fully Tailwind v4 interface with one source stylesheet.
 Last verified: December 5, 2026.
 
 ## Completed
@@ -76,7 +76,7 @@ Last verified: December 5, 2026.
 - [x] Modernization Refactor 1: React Router v7 routes, lazy Wizard/Studio/Docs chunks, deep-link IndexedDB restore, route-synced MCP context, native localized document metadata, and SPA redirects; see `src/router.tsx`, `src/ui/studio/StudioRoute.tsx`, and `public/_redirects`
 - [x] Modernization Refactor 2: Tailwind v4 `@theme` studio tokens and pixelated utility; composable React 19 Button, IconButton, Input, Select, and Badge primitives; targeted bilingual header, home, wizard, and Studio refactors
 - [x] Modernization Refactor 2B-1: Tailwind-only primitives, Home/saved projects, Wizard, Docs, Global Header, Help Tooltip, and shared modal flows; removed Home/Wizard/Docs/Agent-only CSS
-- [x] Modernization Refactor 2B-2: Tailwind-only Studio shell, menus, docks, panels, canvas HUD, timeline and export; removed all legacy styles and unused shells; retained 13px typography, portal/drag/resize feedback and bilingual mirroring
+- [x] Modernization Refactor 2B-2: Tailwind-only Studio shell, menus, docks, panels, canvas HUD, timeline and export; Modernization Refactor 3: React Compiler activation, React 19 action forms and callback-ref cleanup, bilingual validation, and removal of redundant memoization
 
 ## Current Core Files
 - `src/core/types.ts`: schema, validation helpers, and indexed JSON serialization/hydration
@@ -93,11 +93,11 @@ Last verified: December 5, 2026.
 - `src/store/useLayoutStore.ts`, `layoutState.ts`: persisted dock actions, panel types, defaults, size bounds and saved-layout validation
 - `src/i18n/en.ts`, `src/i18n/fa.ts`, `src/i18n/index.ts`: typed bilingual dictionaries, locale persistence, RTL/font synchronization, and localized preset ramp names
 - `src/ui/`: Global Header, Home, Docs with return-to-Studio navigation, Saved Projects, portalled help, and shared accessible `BaseModal`/delete confirmation
-- `src/ui/primitives/`: typed class merger and React 19 Button, IconButton, Input, Select, and Badge components
+- `src/ui/primitives/`: typed class merger and React 19 Button, IconButton, Input, Select, Badge, and useFormStatus-backed SubmitButton components
 - `src/ui/studio/`: StudioWorkspace, TopBar and viewport/reference controls, accessible recursive ProjectTree, single-column ToolsPanel, PaletteRampsPanel, and LayersPanel
 - `src/ui/studio/MenuBar.tsx`, `MenuDropdown.tsx`, `studioMenus.ts`, `useStudioActions.ts`, `ShortcutsModal.tsx`: desktop menus, shared modal/navigation actions, immediate saves and shortcuts
 - `src/ui/studio/layout/`: panel registry, portalled panel-move menus, tabbed drop-aware dock zones, and RTL-aware resize handles; `useLayoutStore.ts` / `layoutState.ts` persist and validate dock state
-- `src/ui/studio/canvas/`: PixelCanvas, canvasRenderer, canvasBuffer, canvasOverlays, canvasGeometry, canvasCommands, and small interaction/navigation/paint hooks
+- `src/ui/studio/canvas/`: PixelCanvas, callback-ref ResizeObserver, canvasRenderer, canvasBuffer, canvasOverlays, canvasGeometry, canvasCommands, and small interaction/navigation/paint hooks
 - `src/ui/studio/timeline/`: collapsible TimelinePanel, clip/transport/pivot controls, vertically unclipped frame strip, bounded numeric fields, and playback clock/timer
 - `src/ui/studio/export/`: exportEngine, disposable exportCanvas, exportLayout metadata/paths, exportDownload, ExportModal, and zoomable scrollable ExportPreview
 - `src/ui/studio/export/projectArchive.ts`, `archiveShape.ts`: validated Base64 archive boundary and schema-only portable project shape
@@ -170,7 +170,7 @@ Last verified: December 5, 2026.
 - Refactor 1: 337 tests, lint/build and route chunks pass; Playwright verified navigation, history, IndexedDB reload, bilingual fallback, MCP context sync, and zero console errors
 - Refactor 2 baseline: 337 tests, lint/build and diff checks pass; Playwright verified Home, Wizard, Studio, Agent/Export modals and New Asset form in EN/FA, Vazirmatn, ≥13px text, contrast, interactions, and zero errors
 - Refactor 2B-1: 337 tests, lint/build/diff checks pass; 16 Playwright EN/FA cases on `/`, `/new`, `/docs`, and AgentModal at 1440×900/1280×720 verify Vazirmatn, ≥13px text, ≥8.09:1 sampled contrast, active/hover states, modal fit/focus restoration, and zero overflow/errors; migrated TSX has no legacy CSS class references
-- Refactor 2B-2: 337 tests, lint/build and source audit pass; 176 legacy selectors checked with no class references or broken CSS imports, no `src/styles/`, and every edited file below 180 lines. Four EN/FA Studio cases at 1440×900/1280×720 verify menus, dock portals, ≥13px/Vazirmatn, HUD, 24 unclipped scrollable frames, and 8x/400% export/footer fit; drag/drop feedback, pointer/keyboard resizing and timeline collapse pass in both languages with zero console errors
+- Refactor 2B-2: 337 tests, lint/build and source audit pass; Studio EN/FA menus, docks, timeline, and export pass. Refactor 3 final closeout: 29 Vitest files / 337 tests, lint/build and diff checks pass with Vite React plugin v6 `compiler: true` and OXC, including the asset-input preservation tweak. Prior EN/FA Playwright verified wizard and asset validation, bridge save/reset, canvas resizing, modal focus trap/Escape, and zero console errors/warnings
 
 ## Next Pass
 **Final Docs & Screenshots** (`pixel-studio-39n`) remains queued for bilingual user/agent documentation and final EN/FA screenshots. Phase 2 remains outside the current scope.
